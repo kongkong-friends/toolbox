@@ -146,7 +146,9 @@ img.e{width:6rem;height:6rem;object-fit:cover;border-radius:.9rem;display:block;
 .mwrap.sk2 .it img.ie{width:2.6rem;height:2.6rem}
 .it b{font-family:G,P;font-size:.85rem}
 .it small{color:#5B6475;font-size:.72rem}
-.it.sold{opacity:.45;filter:grayscale(1)}
+.it.sold>:not(.sold-tag){opacity:.4;filter:grayscale(1)}
+.it .sold-tag{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-12deg);z-index:2;background:#F04452;color:#fff;font-family:G,P;font-size:1.15rem;padding:.25rem .8rem;border-radius:.45rem;border:.15rem solid #fff;box-shadow:0 .15rem .5rem rgba(0,0,0,.3);white-space:nowrap;pointer-events:none}
+.it .sold-tag .ml{display:block;font-size:.6rem;color:#fff}
 .it.sold small{color:#C0392B;font-family:G,P}
 .cartbar{display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;background:#F3F5F8;border-top:2px solid #e7e9ee;font-size:.8rem;position:sticky;bottom:0}
 .cartbar span{flex:1}
@@ -630,7 +632,7 @@ const KZ = (() => {
       const tabsH = st.lv < 3 || m.stores ? '' : `<div class="tabs">${(st.skin === 2 ? tabs.slice().reverse() : tabs).map(t => `<button data-tab="${esc(t)}" class="${t === tab ? 'on' : ''}">${tr(t)}</button>`).join('')}</div>`;
       const PG = st.pgSize || 6, pages = Math.max(1, Math.ceil(items.length / PG)); st.pgN = pages; st.pgOf = {}; items.forEach((x, i) => st.pgOf[x.n] = Math.floor(i / PG)); if (st.pg >= pages) st.pg = 0;   // 12/3 한 쪽 6개 · 회색 점
       const dots = pages > 1 ? `<div class="dots"><button class="pgb pv" data-pg="${Math.max(0, st.pg - 1)}" ${st.pg ? '' : 'disabled'}>◀</button>${[...Array(pages).keys()].map(i => `<button class="dot${i === st.pg ? ' on' : ''}" data-pg="${i}" aria-label="${i + 1}"></button>`).join('')}<button class="pgb nx" data-pg="${Math.min(pages - 1, st.pg + 1)}" ${st.pg < pages - 1 ? '' : 'disabled'}>▶</button></div>` : '';
-      const grid = `<div class="grid">${items.slice(st.pg * PG, st.pg * PG + PG).map(x => { const so = x.sold && st.lv >= 4; return `<button class="it${so ? ' sold' : ''}" ${so ? 'data-sold' : `data-v="${esc(x.n)}"`}>${pic(x.n, x.e)}<b>${tr(x.n)}</b><small>${so ? tr('품절') : won(x.p)}</small></button>` }).join('')}</div>`;
+      const grid = `<div class="grid">${items.slice(st.pg * PG, st.pg * PG + PG).map(x => { const so = x.sold && st.lv >= 4; return `<button class="it${so ? ' sold' : ''}" ${so ? 'data-sold' : `data-v="${esc(x.n)}"`}>${so ? `<span class="sold-tag">${tr('품절')}</span>` : ''}${pic(x.n, x.e)}<b>${tr(x.n)}</b><small>${so ? tr('품절') : won(x.p)}</small></button>` }).join('')}</div>`;
       const bar = st.lv < 2 ? '' : `<div class="cartbar"><span>${tr(lab('장바구니'))} ${cart ? esc(cart) : '0개'}</span><b>${won(st.cart ? total(st) : 0)}</b><button class="pay" disabled>${tr(lab('결제하기'))}</button></div>`;
       return `<div class="mwrap sk${st.skin}">${tabsH}${grid}${dots}</div>${bar}`
     }
