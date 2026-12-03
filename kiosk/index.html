@@ -3,13 +3,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>키오스크 교실</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#4C70E0">
+<meta name="theme-color" content="#3182F6">
 <link rel="icon" href="icons/kc-192.png">
 <style>
 @font-face{font-family:G;src:url(font/GmarketSans-Bold.woff2) format('woff2');font-display:swap}
 @font-face{font-family:P;src:url(font/Paperlogy-SemiBold.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'NotoSansKhmer';src:url(font/NotoSansKhmer.woff2) format('woff2');font-display:swap}
-:root{--ink:#1d2430;--bg:#F2F4FA;--line:#d6dbe7;--tl:#4C70E0;--tld:#3553B0;--hc:#4C70E0}
+:root{--ink:#191F28;--bg:#F9FAFB;--line:#E5E8EB;--tl:#3182F6;--tld:#1B64DA;--hc:#3182F6}
 html{font-size:calc(min(4vw,2.45vh) * var(--fs,1))}
 @media (orientation:landscape){html{font-size:calc(min(2.6vw,2.6vh) * var(--fs,1))}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -17,10 +17,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:P,'Noto Sans',sy
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 #app{max-width:64rem;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:.6rem .7rem calc(.6rem + env(safe-area-inset-bottom));overflow:auto}
 h1,h2,h3{font-family:G,P,sans-serif}
-.big{display:flex;align-items:center;gap:.8rem;width:100%;padding:.95rem 1.1rem;border-radius:1.1rem;background:#fff;background:color-mix(in srgb,var(--c,var(--tl)) 24%,#fff);border:.19rem solid var(--c,var(--tl));color:#1d2430;font-family:G,P;font-size:1.25rem;box-shadow:0 .35rem 0 var(--cd,var(--tld));margin:.45rem 0;text-align:left}
-.big:active{transform:translateY(.3rem);box-shadow:0 .05rem 0 var(--cd,var(--tld))}
-.big .i{font-size:2.3rem;line-height:1}
-.big small{display:block;font-family:P;font-size:.78rem;color:#3E4553;margin-top:.15rem}
+.big{display:flex;align-items:center;gap:.8rem;width:100%;padding:.95rem 1.1rem;border-radius:1.1rem;background:var(--p,#fff);border:.15rem solid var(--c,var(--tl));color:#191F28;font-family:G,P;font-size:1.25rem;box-shadow:0 .15rem .5rem rgba(0,23,51,.06);margin:.5rem 0;text-align:left;transition:transform .08s}
+.big:active{transform:scale(.97);filter:brightness(.96)}
+.big .i{flex:none;display:flex;align-items:center;justify-content:center;width:3.4rem;height:3.4rem;border-radius:50%;background:#fff;font-size:1.9rem;line-height:1;box-shadow:0 0 0 .12rem var(--c,var(--tl)) inset}
+.big small{display:block;font-family:P;font-size:.78rem;color:#4E5968;margin-top:.15rem}
 .big .lvb{margin-left:auto;background:#fff;border:2px solid var(--c,var(--tl));border-radius:2rem;padding:.15rem .6rem;font-size:.8rem;white-space:nowrap}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:0 .7rem}
 .top{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
@@ -277,7 +277,7 @@ const KZ = (() => {
   const I = (n, p, e, u, o, x = {}) => Object.assign({ n, p, e, u, o: o || [] }, x);
   const MACH = {
     burger: {
-      kind: 'food', name: '햄버거 가게 주문', sub: '세트 · 사이드 · 음료 고르기', icon: '🍔', color: '#DC4F43', dark: '#A9372E', shop: '든든버거',
+      kind: 'food', name: '햄버거 가게 주문', sub: '세트 · 사이드 · 음료 고르기', icon: '🍔', color: '#DC4F43', pc: '#F04452', pb: '#FFEEEF', dark: '#A9372E', shop: '든든버거',
       menu: {
         '버거': [I('불고기버거', 4500, '🍔', '개', ['set']), I('치킨버거', 5000, '🍔', '개', ['set']), I('새우버거', 5000, '🍤', '개', ['set']), I('치즈버거', 4500, '🍔', '개', ['set'])],
         '사이드': [I('감자튀김', 2000, '🍟', '개'), I('치즈스틱', 2500, '🧀', '개'), I('너겟', 2500, '🍗', '개', [], { sold: 1 }), I('아이스크림', 1500, '🍦', '개')],
@@ -286,7 +286,7 @@ const KZ = (() => {
       up: { t: '이 메뉴는 어떠세요?', always: 1, ch: [['아이스크림', '+1,500원'], ['치즈스틱', '+2,500원'], ['선택 안 함', '']] },
     },
     cafe: {
-      kind: 'food', name: '카페 주문', sub: '커피 · 차 · 빵', icon: '☕', color: '#A06B45', dark: '#774C2E', shop: '햇살 카페',
+      kind: 'food', name: '카페 주문', sub: '커피 · 차 · 빵', icon: '☕', color: '#A06B45', pc: '#F5A623', pb: '#FFF6DB', dark: '#774C2E', shop: '햇살 카페',
       menu: {
         '커피': [I('아메리카노', 3000, '☕', '잔', ['temp', 'size']), I('카페라테', 3500, '☕', '잔', ['temp', 'size']), I('바닐라라테', 4000, '🥛', '잔', ['temp', 'size'], { sold: 1 }), I('카푸치노', 3500, '☕', '잔', ['temp', 'size'])],
         '차 · 음료': [I('유자차', 3500, '🍋', '잔', ['temp', 'size']), I('쌍화차', 4000, '🍵', '잔', ['size']), I('생강차', 3500, '🍵', '잔', ['temp', 'size']), I('딸기주스', 4500, '🍓', '잔', ['size'])],
@@ -295,7 +295,7 @@ const KZ = (() => {
       up: { t: '함께 드시면 좋아요', ch: [['카스텔라', '+2,500원'], ['쿠키', '+1,500원'], ['선택 안 함', '']] },
     },
     meal: {
-      kind: 'food', name: '식당 · 분식 주문', sub: '국수 · 김밥 · 떡볶이 · 식혜', icon: '🍜', color: '#E8773A', dark: '#B45726', shop: '다 함께 분식',
+      kind: 'food', name: '식당 · 분식 주문', sub: '국수 · 김밥 · 떡볶이 · 식혜', icon: '🍜', color: '#E8773A', pc: '#FE9800', pb: '#FFF3E0', dark: '#B45726', shop: '다 함께 분식',
       menu: {
         '국수 · 밥': [I('잔치국수', 5000, '🍜', '그릇', ['amt']), I('칼국수', 7000, '🍜', '그릇', ['amt']), I('비빔밥', 8000, '🍚', '그릇'), I('된장찌개', 8000, '🍲', '그릇')],
         '분식': [I('김밥', 3000, '🍙', '줄'), I('떡볶이', 4000, '🌶️', '인분', ['spicy']), I('만두', 5000, '🥟', '접시', [], { sold: 1 }), I('어묵', 3000, '🍢', '개')],
@@ -303,8 +303,8 @@ const KZ = (() => {
       },
       up: { t: '같이 드시면 좋아요', ch: [['어묵', '+3,000원'], ['식혜', '+2,000원'], ['선택 안 함', '']] },
     },
-    hosp: { kind: 'hosp', name: '병원 접수 · 수납', sub: '생년월일로 접수 · 진료비 내기', icon: '🏥', color: '#3790D0', dark: '#266C9F', shop: '튼튼병원 무인 접수' },
-    tick: { kind: 'tick', name: '기차 · 버스표', sub: '표 사기 · 자리 고르기', icon: '🚆', color: '#4462B5', dark: '#2F4785', shop: '승차권 자동 발매기' },
+    hosp: { kind: 'hosp', name: '병원 접수 · 수납', sub: '생년월일로 접수 · 진료비 내기', icon: '🏥', color: '#3790D0', pc: '#2AA8E8', pb: '#E5F5FD', dark: '#266C9F', shop: '튼튼병원 무인 접수' },
+    tick: { kind: 'tick', name: '기차 · 버스표', sub: '표 사기 · 자리 고르기', icon: '🚆', color: '#4462B5', pc: '#6366F1', pb: '#EEEEFF', dark: '#2F4785', shop: '승차권 자동 발매기' },
   };
   const DEPTS = [['내과', '감기 · 배 아픔', '🩺'], ['정형외과', '뼈 · 관절', '🦴'], ['안과', '눈', '👁️'], ['치과', '이', '🦷'], ['이비인후과', '귀 · 코 · 목', '👂'], ['피부과', '피부', '🧴']];
   const DESTS = ['부산', '대전', '대구', '광주', '강릉', '전주'];
@@ -569,9 +569,9 @@ const KZ = (() => {
       later(2400, () => {
         const sh = document.createElement('div'); sh.className = 'kz-sheet';
         sh.innerHTML = `<div class="sb"><h3>${tr(SAY[rv])}</h3>${mode === 's' ? `<p>${tr('혼자 한 단계')} ${indep} / ${st.log.length} · ${tr('걸린 시간')} ${Math.floor(sec / 60) ? Math.floor(sec / 60) + '분 ' : ''}${sec % 60}초</p>` : ''}
-          <button class="big" data-r="s" style="--c:#F28A45;--cd:#C96A2E">📝 ${tr(mode === 'f' ? '이번엔 혼자 하기' : '다른 주문서로 또 하기')}</button>
-          <button class="big" data-r="f" style="--c:#3FA46A;--cd:#2C7C4F">👆 ${tr('따라 하기 다시')}</button>
-          <button class="big" data-r="x" style="--c:#5B6475;--cd:#3E4553">🔁 ${tr('다른 기계 고르기')}</button></div>`;
+          <button class="big" data-r="s" style="--c:#FE9800;--p:#FFF3E0">📝 ${tr(mode === 'f' ? '이번엔 혼자 하기' : '다른 주문서로 또 하기')}</button>
+          <button class="big" data-r="f" style="--c:#03B26C;--p:#E5F8EF">👆 ${tr('따라 하기 다시')}</button>
+          <button class="big" data-r="x" style="--c:#8B95A1;--p:#F2F4F6">🔁 ${tr('다른 기계 고르기')}</button></div>`;
         root.querySelector('.kz').appendChild(sh);
         sh.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { beep(); const r = b.dataset.r; stop(); r === 'x' ? o.onExit() : run(root, key, r, Object.assign({}, o, { si: undefined })) })
       })
@@ -644,21 +644,21 @@ function mastery(id,key){const L=(S.logs[id]||[]).filter(r=>r.key===key&&r.mode=
 
 const SCR={
  home(){const u=me();app.innerHTML=`<div class="hero"><h1>${tr('키오스크 교실')}</h1><button class="who" data-go="who">👤 ${esc(u.name)} · ${tr(LVNAME[u.lv])} ▾</button></div>
-  <div class="cols"><button class="big" data-go="practice" style="--c:#F28A45;--cd:#C96A2E"><span class="i">👆</span><span>${tr('연습하기')}<small>${tr('햄버거 · 카페 · 식당 · 병원 · 기차·버스표')}</small></span></button>
-  <button class="big" data-go="learn" style="--c:#3FA46A;--cd:#2C7C4F"><span class="i">📚</span><span>${tr('배우기')}<small>${tr('키오스크 낱말 · 돈 계산 · 순서 맞추기')}</small></span></button>
-  ${u.id?`<button class="big" data-go="mine" style="--c:#8463E3;--cd:#6346B8"><span class="i">⭐</span><span>${tr('내 기록')}<small>${tr('혼자 해낸 것 모아 보기')}</small></span></button>`:''}</div>
+  <div class="cols"><button class="big" data-go="practice" style="--c:#FE9800;--p:#FFF3E0"><span class="i">👆</span><span>${tr('연습하기')}<small>${tr('햄버거 · 카페 · 식당 · 병원 · 기차·버스표')}</small></span></button>
+  <button class="big" data-go="learn" style="--c:#03B26C;--p:#E5F8EF"><span class="i">📚</span><span>${tr('배우기')}<small>${tr('키오스크 낱말 · 돈 계산 · 순서 맞추기')}</small></span></button>
+  ${u.id?`<button class="big" data-go="mine" style="--c:#8B5CF6;--p:#F1ECFF"><span class="i">⭐</span><span>${tr('내 기록')}<small>${tr('혼자 해낸 것 모아 보기')}</small></span></button>`:''}</div>
   <div class="foot"><button class="chip" data-go="teacher">🔒 ${tr('선생님')}</button></div>`;bind()},
  who(){app.innerHTML=topBar(tr('누가 연습해요?'),'home')+`<div class="pick">${S.students.map(x=>`<button data-id="${x.id}" class="${x.id===S.cur?'on':''}">${esc(x.name)}<small>${tr(LVNAME[x.lv])}</small></button>`).join('')}<button data-id="" class="${S.cur?'':'on'}">${tr('손님')}<small>${tr('기록 안 남음')}</small></button></div>
   ${S.students.length?'':`<p class="note">${tr('학생 이름은 선생님 메뉴에서 넣어요.')}</p>`}`;bind();
   app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{KZ.beep();S.cur=b.dataset.id||null;save();applyMe();go(SCR.home)})},
  practice(){const u=me();app.innerHTML=topBar(tr('연습하기'),'home')+`<p class="lead">${tr('연습할 기계를 골라요')}</p><div class="cols">`+Object.entries(KZ.MACH).map(([k,m])=>{const ms=u.id?mastery(u.id,k):{stars:0,medal:0};
-   return `<button class="big" data-m="${k}" style="--c:${m.color};--cd:${m.dark}"><span class="i">${m.icon}</span><span>${tr(m.name)}<small>${tr(m.sub)}</small></span>${ms.medal||ms.stars?`<span class="lvb">${ms.medal?'🏅':''}${ms.stars?'⭐'+ms.stars:''}</span>`:''}</button>`}).join('')+'</div>';
+   return `<button class="big" data-m="${k}" style="--c:${m.pc};--p:${m.pb}"><span class="i">${m.icon}</span><span>${tr(m.name)}<small>${tr(m.sub)}</small></span>${ms.medal||ms.stars?`<span class="lvb">${ms.medal?'🏅':''}${ms.stars?'⭐'+ms.stars:''}</span>`:''}</button>`}).join('')+'</div>';
   bind();app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{KZ.beep();go(()=>pick(b.dataset.m))});KZ.vplay(['k_pick'])},
  learn(){learnHome()},mine(){mine()},teacher(){gate(teacher)},
 };
 function pick(k){const m=KZ.MACH[k],u=me();app.innerHTML=topBar(tr(m.name),'practice')+`<div class="modeimg">${m.icon}</div><p class="lead">${tr(LVNAME[u.lv])}</p>
- <button class="big" data-mode="f" style="--c:#3FA46A;--cd:#2C7C4F"><span class="i">👆</span><span>${tr('따라 하기')}<small>${tr('누를 곳이 반짝이고, 말로 알려 줘요')}</small></span></button>
- <button class="big" data-mode="s" style="--c:#F28A45;--cd:#C96A2E"><span class="i">📝</span><span>${tr('혼자 하기')}<small>${tr('주문서를 보고 혼자 해요 · 막히면 🔔 직원 호출')}</small></span></button>`;
+ <button class="big" data-mode="f" style="--c:#03B26C;--p:#E5F8EF"><span class="i">👆</span><span>${tr('따라 하기')}<small>${tr('누를 곳이 반짝이고, 말로 알려 줘요')}</small></span></button>
+ <button class="big" data-mode="s" style="--c:#FE9800;--p:#FFF3E0"><span class="i">📝</span><span>${tr('혼자 하기')}<small>${tr('주문서를 보고 혼자 해요 · 막히면 🔔 직원 호출')}</small></span></button>`;
  bind();app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{KZ.beep();go(()=>runK(k,b.dataset.mode))});KZ.vplay(['k_mode'])}
 function runK(k,mode,o={}){const u=me();
  const r=KZ.run(app,k,mode,Object.assign({lv:u.lv,scen:D.scen,oprefix:'os_',mix:S.cfg.mix,timer:S.cfg.timer,onExit:()=>go(SCR.practice),
@@ -671,10 +671,10 @@ function mine(){const u=me();const L=S.logs[u.id]||[];
 
 /* ── 배우기 ── */
 function learnHome(){app.innerHTML=topBar(tr('배우기'),'home')+`<div class="cols">
- <button class="big" data-l="cards" style="--c:#3FA46A;--cd:#2C7C4F"><span class="i">🃏</span><span>${tr('낱말 카드')}<small>${tr('눌러서 듣고 익혀요')}</small></span></button>
- <button class="big" data-l="quiz" style="--c:#3B8FE2;--cd:#2A6BB0"><span class="i">❓</span><span>${tr('낱말 찾기')}<small>${tr('듣고 맞는 카드 고르기')}</small></span></button>
- <button class="big" data-l="money" style="--c:#F28A45;--cd:#C96A2E"><span class="i">💵</span><span>${tr('돈 계산')}<small>${tr('얼마예요 · 모두 얼마 · 거스름돈')}</small></span></button>
- <button class="big" data-l="order" style="--c:#8463E3;--cd:#6346B8"><span class="i">🔢</span><span>${tr('순서 맞추기')}<small>${tr('키오스크 누르는 순서')}</small></span></button></div>`;
+ <button class="big" data-l="cards" style="--c:#03B26C;--p:#E5F8EF"><span class="i">🃏</span><span>${tr('낱말 카드')}<small>${tr('눌러서 듣고 익혀요')}</small></span></button>
+ <button class="big" data-l="quiz" style="--c:#3182F6;--p:#E8F3FF"><span class="i">❓</span><span>${tr('낱말 찾기')}<small>${tr('듣고 맞는 카드 고르기')}</small></span></button>
+ <button class="big" data-l="money" style="--c:#FE9800;--p:#FFF3E0"><span class="i">💵</span><span>${tr('돈 계산')}<small>${tr('얼마예요 · 모두 얼마 · 거스름돈')}</small></span></button>
+ <button class="big" data-l="order" style="--c:#8B5CF6;--p:#F1ECFF"><span class="i">🔢</span><span>${tr('순서 맞추기')}<small>${tr('키오스크 누르는 순서')}</small></span></button></div>`;
  bind();app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{KZ.beep();go(()=>LEARN[b.dataset.l]())})}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const W=D.words;
@@ -711,7 +711,7 @@ const LEARN={
   draw();KZ.vplay(['q_order'])},
 };
 function end(ok,n,again){app.innerHTML=topBar(tr('다 했어요!'),'learn')+`<div class="end"><div class="e">${ok===n?'🏆':'👍'}</div><h2>${ok===n?tr('모두 맞았어요!'):`${tr('한 번에 맞힌 것')} ${ok} / ${n}`}</h2></div>
- <button class="big" id="ag" style="--c:#3FA46A;--cd:#2C7C4F"><span class="i">🔁</span><span>${tr('한 번 더')}</span></button><button class="big" data-go="learn" style="--c:#5B6475;--cd:#3E4553"><span class="i">📚</span><span>${tr('다른 배우기')}</span></button>`;
+ <button class="big" id="ag" style="--c:#03B26C;--p:#E5F8EF"><span class="i">🔁</span><span>${tr('한 번 더')}</span></button><button class="big" data-go="learn" style="--c:#8B95A1;--p:#F2F4F6"><span class="i">📚</span><span>${tr('다른 배우기')}</span></button>`;
  bind();KZ.vplay(['q_end']);app.querySelector('#ag').onclick=()=>{KZ.beep();go(again)}}
 
 /* ── 선생님 ── */
@@ -723,9 +723,9 @@ function gate(next){if(Date.now()<openUntil)return next();let d='';
 function teacher(){app.innerHTML=topBar(tr('선생님'),'home')+`
  <div class="box"><b>${tr('우리 반 학교급')}</b><div class="seg">${Object.entries(PRESET).map(([k,p])=>`<button data-p="${k}" aria-pressed="${S.preset===k}">${tr(p.n)}</button>`).join('')}</div><p class="note">${tr('새로 넣는 학생 · 손님의 기본 단계 · 글씨가 정해져요(학생마다 따로 바꿀 수 있어요).')}</p></div>
  <div class="cols"><button class="big" data-t="students"><span class="i">👥</span><span>${tr('학생 관리')}<small>${S.students.length}${tr('명')} · ${tr('단계 · 글씨 · 언어')}</small></span></button>
- <button class="big" data-t="records" style="--c:#8463E3;--cd:#6346B8"><span class="i">📋</span><span>${tr('기록 · 점검표')}<small>${tr('과제분석 점검표 인쇄 · 표 내려받기')}</small></span></button>
- <button class="big" data-t="together" style="--c:#3FA46A;--cd:#2C7C4F"><span class="i">🖥️</span><span>${tr('함께 보기')}<small>${tr('프로젝터 · 전자칠판으로 시범 (기록 안 남음)')}</small></span></button>
- <button class="big" data-t="settings" style="--c:#5B6475;--cd:#3E4553"><span class="i">⚙</span><span>${tr('설정')}<small>${tr('소리 · 말 빠르기 · 화면 섞기 · 시간 제한')}</small></span></button></div>
+ <button class="big" data-t="records" style="--c:#8B5CF6;--p:#F1ECFF"><span class="i">📋</span><span>${tr('기록 · 점검표')}<small>${tr('과제분석 점검표 인쇄 · 표 내려받기')}</small></span></button>
+ <button class="big" data-t="together" style="--c:#03B26C;--p:#E5F8EF"><span class="i">🖥️</span><span>${tr('함께 보기')}<small>${tr('프로젝터 · 전자칠판으로 시범 (기록 안 남음)')}</small></span></button>
+ <button class="big" data-t="settings" style="--c:#8B95A1;--p:#F2F4F6"><span class="i">⚙</span><span>${tr('설정')}<small>${tr('소리 · 말 빠르기 · 화면 섞기 · 시간 제한')}</small></span></button></div>
  <p class="note">${tr('기록은 이 태블릿 안에만 저장돼요(로그인 · 인터넷 전송 없음). 학생 이름 대신 별명을 써도 돼요.')}</p>`;
  bind();app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{KZ.beep();S.preset=b.dataset.p;save();applyMe();teacher()});
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{KZ.beep();go(T[b.dataset.t])})}
@@ -763,7 +763,7 @@ const T={
   bind();app.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{KZ.beep();T.record(id,b.dataset.key)});
   const pr=app.querySelector('#pr');if(pr)pr.onclick=()=>{document.getElementById('print').innerHTML=`<h2>${esc(x.name)} — ${tr(KZ.MACH[key].name)} ${tr('과제분석 점검표')}</h2><p>${tr('키오스크 교실 · 최근 10번 · 인쇄한 날')} ${new Date().toLocaleDateString('ko-KR')}</p>${table}<p>${tr('교사 의견')}: ______________________________________________</p>`;window.print()}},
  together(){app.innerHTML=topBar(tr('함께 보기'),'teacher')+`<p class="note">${tr('프로젝터 · 전자칠판에 연결해 «따라 하기»로 시범을 보여요. 기록은 남지 않아요. 가로 화면이면 왼쪽에 주문서 · 오른쪽에 기계가 나와요.')}</p>
-  <div class="box"><b>${tr('단계')}</b>${seg('lv',[1,2,3,4,5].map(n=>[n,LVNAME[n]]),window._tlv||3)}</div><div class="cols">${Object.entries(KZ.MACH).map(([k,m])=>`<button class="big" data-m="${k}" style="--c:${m.color};--cd:${m.dark}"><span class="i">${m.icon}</span><span>${tr(m.name)}</span></button>`).join('')}</div>`;
+  <div class="box"><b>${tr('단계')}</b>${seg('lv',[1,2,3,4,5].map(n=>[n,LVNAME[n]]),window._tlv||3)}</div><div class="cols">${Object.entries(KZ.MACH).map(([k,m])=>`<button class="big" data-m="${k}" style="--c:${m.pc};--p:${m.pb}"><span class="i">${m.icon}</span><span>${tr(m.name)}</span></button>`).join('')}</div>`;
   bind();app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{KZ.beep();window._tlv=Number(b.dataset.val);T.together()});
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{KZ.beep();const k=b.dataset.m;go(()=>runK(k,'f',{lv:window._tlv||3,si:0,nolog:true,onExit:()=>go(T.together)}))})},
  settings(){const c=S.cfg;app.innerHTML=topBar(tr('설정'),'teacher')+`
