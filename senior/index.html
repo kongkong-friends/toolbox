@@ -1,0 +1,1816 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>다 함께 어르신 도우미</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F6F78">
+<link rel="icon" href="icons/sr-192.png">
+<style>
+@font-face{font-family:G;src:url(font/GmarketSans-Bold.woff2) format('woff2');font-display:swap}
+@font-face{font-family:P;src:url(font/Paperlogy-SemiBold.woff2) format('woff2');font-display:swap}
+:root{--ink:#1d2430;--bg:#F4F1EA;--line:#d9d3c7;--tl:#1F6F78;--tld:#155158;--hc:#1F6F78}
+html{font-size:calc(min(4vw,2.45vh) * var(--fs,1))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:P,system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#app{max-width:40rem;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:.6rem .7rem calc(.6rem + env(safe-area-inset-bottom));overflow:auto}
+h1,h2,h3{font-family:G,P,sans-serif}
+.big{display:flex;align-items:center;gap:.8rem;width:100%;padding:1rem 1.1rem;border-radius:1.1rem;background:var(--c,var(--tl));color:#fff;font-family:G,P;font-size:1.3rem;box-shadow:0 .35rem 0 var(--cd,var(--tld));margin:.5rem 0;text-align:left}
+.big:active{transform:translateY(.3rem);box-shadow:0 .05rem 0 var(--cd,var(--tld))}
+.big .i{font-size:2.5rem;line-height:1}
+.big small{display:block;font-family:P;font-size:.8rem;opacity:.92;margin-top:.2rem}
+.top{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.top h2{margin:0;font-size:1.15rem;flex:1;text-align:center}
+.back{background:#fff;border:2px solid var(--line);border-radius:.8rem;padding:.45rem .8rem;font-size:.9rem;font-family:G,P}
+.hero{text-align:center;padding:1.4rem 0 .6rem}
+.hero h1{margin:0;font-size:2rem;line-height:1.25;color:var(--tl)}
+.hero p{margin:.5rem 0 0;font-size:1.1rem}
+.hero .tip{font-size:.9rem;color:#5B6475;line-height:1.5;margin-top:.8rem}
+.lead{text-align:center;font-size:1.05rem;margin:.2rem 0 .4rem}
+.set{margin:auto auto 0;background:#fff;border:2px solid var(--line);border-radius:.8rem;padding:.5rem 1.1rem;font-family:G,P;font-size:.95rem}
+.modeimg{font-size:4.5rem;text-align:center;margin:.6rem 0}
+.seg{display:flex;gap:.3rem;background:#fff;border-radius:.8rem;padding:.25rem;border:2px solid var(--line)}
+.seg button{flex:1;border-radius:.6rem;padding:.55rem .2rem;font-family:G,P;font-size:.95rem}
+.seg button[aria-pressed=true]{background:var(--tl);color:#fff}
+.cam{position:relative;margin:.5rem 0;border-radius:1rem;overflow:hidden;background:#222;aspect-ratio:4/3}
+.cam video{width:100%;height:100%;object-fit:cover}
+.cam .frame{position:absolute;inset:14% 18%;border:.3rem dashed rgba(255,255,255,.85);border-radius:1rem}
+.cam .hint{position:absolute;left:0;right:0;bottom:.4rem;text-align:center;color:#fff;font-family:G,P;text-shadow:0 0 .4rem #000}
+.got{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;min-height:4rem}
+.got .w{background:#fff;border:3px solid var(--tl);border-radius:.9rem;padding:.6rem 1rem;font-family:G,P;font-size:1.6rem}
+.got .res{width:100%;text-align:center;font-family:G,P;font-size:1.3rem;color:var(--tl)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.4rem}
+.btn2{background:#fff;border:2px solid var(--line);border-radius:.9rem;padding:.8rem;font-family:G,P;font-size:1.05rem}
+.btn2.pri{background:var(--tl);border-color:var(--tl);color:#fff}
+.setrow{background:#fff;border:2px solid var(--line);border-radius:1rem;padding:.7rem .9rem;margin:.45rem 0}
+.setrow b{display:block;font-family:G,P;margin-bottom:.35rem}
+.setnote{font-size:.8rem;color:#5B6475;line-height:1.5}
+input[type=range]{width:100%;height:2rem}
+</style>
+<style>/* 키오스크 연습 기계 — 두 앱 공용 (글자 크기는 앱이 html font-size · --fs 로 정함) */
+.kz{display:flex;flex-direction:column;gap:.45rem;flex:1;min-height:0;position:relative}
+.kz-top{display:flex;align-items:center;gap:.5rem}
+.kz-top b{flex:1;text-align:center;font-family:G,P,sans-serif;font-size:1.05rem}
+.kz-back{background:#fff;border:2px solid var(--line);border-radius:.7rem;padding:.4rem .7rem;font-family:G,P;font-size:.85rem}
+.kz-mode{border-radius:2rem;padding:.25rem .7rem;font-size:.78rem;color:#fff;background:#2E8B57;font-family:G,P}
+.kz-mode.s{background:#E8742C}
+.kz-order{background:#FFF8D6;border:2px dashed #E0B935;border-radius:.9rem;padding:.45rem .8rem;font-size:.92rem}
+.kz-order .oh{display:flex;align-items:center;justify-content:space-between;font-family:G,P}
+.kz-order ul{margin:.25rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.15rem .8rem}
+.kz-order li:first-child{grid-column:1/-1;font-family:G,P}
+.kz-order.flash{animation:flash .9s 2}
+@keyframes flash{50%{background:#FFE066;transform:scale(1.02)}}
+.mini{background:#fff;border:2px solid var(--line);border-radius:.6rem;padding:.25rem .6rem;font-size:.8rem;font-family:G,P}
+.kz-dev{flex:1;min-height:0;display:flex;flex-direction:column;background:#2B2F36;border-radius:1.2rem;padding:.55rem .55rem .4rem;box-shadow:0 .4rem 1rem rgba(0,0,0,.25);position:relative;overflow:hidden}
+.kz-ks{flex:1;min-height:0;background:#fff;border-radius:.6rem;overflow:auto;position:relative;display:flex;flex-direction:column;font-size:.86rem}
+.kz-hw{display:flex;align-items:center;gap:.5rem;padding:.45rem .2rem 0;color:#cfd4dc;font-size:.7rem}
+.kz-hw .bell{background:#3A404A;color:#fff;border-radius:.6rem;padding:.3rem .5rem;display:flex;align-items:center;gap:.25rem;font-size:.75rem}
+.kz-hw .slot{flex:1;position:relative;display:flex;align-items:center;gap:.4rem}
+.kz-hw .slot i{display:block;width:3.4rem;height:.55rem;border-radius:.3rem;background:#111;box-shadow:inset 0 0 0 2px #555}
+.kz-hw .prn{display:flex;align-items:center;gap:.4rem}
+.kz-hw .prn i{display:block;width:3rem;height:.35rem;border-radius:.2rem;background:#111}
+.cardx{position:absolute;left:.2rem;bottom:1.1rem;width:3rem;height:1.9rem;border-radius:.25rem;background:linear-gradient(135deg,#3C7BE0,#6FB1FF);box-shadow:0 .15rem .3rem rgba(0,0,0,.4);display:none}
+.cardx::after{content:'';position:absolute;left:.35rem;top:.45rem;width:.6rem;height:.45rem;border-radius:.1rem;background:#E8C55A}
+.cardx.ready{display:block;left:.2rem;bottom:1.4rem;transform:rotate(-8deg)}
+.cardx.in{display:block;left:.2rem;bottom:.05rem;height:.9rem;transition:.6s}
+.cardx.out{display:block;left:.2rem;bottom:.35rem;height:1.5rem}
+.kz-bub{display:flex;align-items:center;gap:.5rem;background:#fff;border:2px solid var(--line);border-radius:1rem;padding:.5rem .7rem;min-height:3.6rem}
+.kz-bub p{margin:0;flex:1;font-size:.95rem;line-height:1.35}
+/* 키오스크 화면 */
+.kh{display:flex;align-items:center;gap:.4rem;color:#fff;padding:.45rem .6rem;font-family:G,P}
+.kh b{flex:1}
+.khome{background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:.5rem;padding:.2rem .5rem;font-size:.78rem;font-family:G,P}
+.kt-time{background:#fff;color:#C0392B;border-radius:.4rem;padding:0 .4rem;font-size:.8rem}
+.kp-bar{height:.3rem;background:#e7e9ee}.kp-bar i{display:block;height:100%;background:var(--hc);transition:width .3s}
+.kq{font-family:G,P;font-size:1.1rem;text-align:center;padding:.7rem .5rem .3rem}
+.cg{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:.5rem;padding:.5rem .6rem}
+.kb{position:relative;background:#F3F5F8;border:2px solid #D5DAE2;border-radius:.7rem;padding:.6rem .4rem;display:flex;flex-direction:column;align-items:center;gap:.15rem;min-height:3.2rem;font-size:.95rem;justify-content:center;text-align:center}
+.kb b{font-family:G,P}
+.kb small{color:#5B6475;font-size:.72rem}
+.kb .ki{font-size:1.6rem;line-height:1}
+.kb.pri{background:var(--hc);border-color:var(--hc);color:#fff}
+.kb.pri small{color:#eef}
+.kb.ghost{background:#fff}
+.kb:active,.it:active,.qb:active{transform:scale(.97)}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:.5rem;padding:.5rem .6rem}
+.row2>:only-child{grid-column:1/-1}
+.tabs{display:flex;gap:.3rem;padding:.4rem .5rem 0;border-bottom:2px solid #e7e9ee}
+.tabs button{flex:1;background:#F3F5F8;border-radius:.5rem .5rem 0 0;padding:.45rem .2rem;font-family:G,P;font-size:.85rem;position:relative}
+.tabs button.on{background:var(--hc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(6.2rem * var(--fs,1)),1fr));gap:.45rem;padding:.5rem;flex:1;align-content:start}
+.it{position:relative;background:#fff;border:2px solid #D5DAE2;border-radius:.7rem;padding:.4rem .2rem;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.it .ie{font-size:2rem;line-height:1.1}
+.it b{font-family:G,P;font-size:.85rem}
+.it small{color:#5B6475;font-size:.72rem}
+.it.sold{opacity:.45;filter:grayscale(1)}
+.it.sold small{color:#C0392B;font-family:G,P}
+.cartbar{display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;background:#F3F5F8;border-top:2px solid #e7e9ee;font-size:.8rem;position:sticky;bottom:0}
+.cartbar span{flex:1}
+.cartbar .pay{background:#B8BEC9;color:#fff;border-radius:.5rem;padding:.35rem .7rem;font-family:G,P}
+.mod{position:absolute;inset:0;background:rgba(20,24,32,.55);display:flex;align-items:center;justify-content:center;padding:.6rem}
+.mb{background:#fff;border-radius:.9rem;width:100%;padding:.4rem 0 .2rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.3)}
+.mt{font-family:G,P;font-size:1.02rem;text-align:center;padding:.4rem .5rem 0}
+.sel{text-align:center;color:#5B6475;margin:.2rem 0}
+.qty{display:flex;align-items:center;justify-content:center;gap:1.2rem;padding:.4rem}
+.qty b{font-size:1.6rem;min-width:2rem;text-align:center;font-family:G,P}
+.qb{position:relative;width:2.8rem;height:2.8rem;border-radius:50%;background:#F3F5F8;border:2px solid #D5DAE2;font-size:1.4rem;font-family:G,P}
+.line{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;padding:.5rem .9rem;border-bottom:1px solid #e7e9ee}
+.line span{color:#5B6475;font-size:.8rem}
+.tot{display:flex;justify-content:space-between;align-items:center;padding:.5rem .9rem;font-family:G,P}
+.tot b{font-size:1.25rem;color:var(--hc)}
+.info{margin:.4rem .7rem;padding:.6rem .8rem;background:#F3F5F8;border-radius:.7rem;display:flex;flex-direction:column;gap:.15rem}
+.info b{font-family:G,P;font-size:1.05rem}
+.q{text-align:center;font-family:G,P;margin:.3rem}
+.pin{display:flex;justify-content:center;gap:.35rem;padding:.3rem}
+.pin span{width:2.1rem;height:2.6rem;border:2px solid #B8BEC9;border-radius:.4rem;display:flex;align-items:center;justify-content:center;font-family:G,P;font-size:1.3rem}
+.kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:.4rem .8rem}
+.kpad button{position:relative;background:#F3F5F8;border:2px solid #D5DAE2;border-radius:.6rem;padding:.55rem 0;font-family:G,P;font-size:1.15rem}
+.kpad button.pri{background:var(--hc);color:#fff;border-color:var(--hc)}
+.pr{display:flex;align-items:center;gap:.6rem;padding:.4rem .9rem;border-bottom:1px solid #e7e9ee}
+.pr div{flex:1;display:flex;flex-direction:column}.pr small{color:#5B6475;font-size:.75rem}
+.pr .pc{font-size:1.4rem;min-width:1.6rem;text-align:center;font-family:G,P}
+.tapall{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;cursor:pointer;position:relative;padding:1rem;text-align:center}
+.tapall .ti{font-size:4rem}
+.tapall b{font-family:G,P;font-size:1.2rem}
+.tapall span{color:#8a93a3}
+.tapall.ad{background:linear-gradient(160deg,var(--hc),#222);color:#fff}
+.adb{display:flex;flex-direction:column;align-items:center;gap:.3rem}.adb b{font-size:1.5rem}.adb span{font-size:2.6rem}
+.adt{font-size:.75rem;opacity:.8;margin:0}
+.paywait,.fin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;padding:1rem}
+.paywait b,.fin b{font-family:G,P;font-size:1.2rem}.paywait p,.fin p{margin:0;color:#5B6475}
+.pw-i{font-size:3rem}.arrow{font-size:2rem;animation:bob 1s infinite}
+.fin .ok{width:4rem;height:4rem;border-radius:50%;background:#2E8B57;color:#fff;font-size:2.4rem;display:flex;align-items:center;justify-content:center}
+.spin{width:3rem;height:3rem;border-radius:50%;border:.4rem solid #e7e9ee;border-top-color:var(--hc);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(.3rem)}}
+.slip{position:absolute;right:1.2rem;bottom:2rem;width:58%;background:#fff;border-radius:.3rem;box-shadow:0 .3rem .8rem rgba(0,0,0,.35);padding:.6rem .8rem;font-size:.85rem;text-align:center;animation:print 1.2s ease-out both;background-image:repeating-linear-gradient(transparent 0 1.3rem,#f2f2f2 1.3rem 1.35rem)}
+.slip .num{font-family:G,P;font-size:2.4rem;color:#222;line-height:1.1}
+.slip p{margin:.2rem 0}.slip .big{font-family:G,P;font-size:1.1rem}.slip .rc{color:#5B6475;border-top:1px dashed #bbb;padding-top:.2rem}
+@keyframes print{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+.kz-sheet{position:absolute;inset:0;background:rgba(20,24,32,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.kz-sheet .sb{background:#fff;width:100%;border-radius:1.2rem 1.2rem 0 0;padding:1rem 1rem .6rem;animation:up .3s ease-out}
+.kz-sheet.small{align-items:center}.kz-sheet.small .sb{border-radius:1rem;width:90%}
+.kz-sheet h3{margin:.2rem 0 .4rem;font-family:G,P;font-size:1.2rem;text-align:center}
+.kz-sheet p{text-align:center;margin:.2rem 0 .6rem}
+@keyframes up{from{transform:translateY(40%)}}
+/* 반짝(누를 곳) */
+.glow{outline:.3rem solid #FFC93C;outline-offset:.1rem;animation:gl 1s infinite;z-index:2}
+.glow::after{content:'👆';position:absolute;right:-.3rem;bottom:-.9rem;font-size:1.8rem;animation:bob .8s infinite;pointer-events:none;z-index:3}
+.cardx.glow::after{right:-1.6rem;bottom:-.4rem}
+@keyframes gl{50%{outline-color:#FF8A00;box-shadow:0 0 0 .5rem rgba(255,201,60,.35)}}
+/* 모국어(작게) */
+.ml{display:block;font-family:P,'Noto Sans',sans-serif;font-size:.72em;font-weight:400;color:#4A6FA5;line-height:1.2}
+.kh .ml,.tabs .on .ml,.kb.pri .ml,.tapall.ad .ml{color:inherit;opacity:.85}
+/* 고대비 */
+.hc .kz-ks{background:#000;color:#FFE600}
+.hc .kb,.hc .it,.hc .kpad button,.hc .qb,.hc .tabs button{background:#000;color:#FFE600;border-color:#FFE600}
+.hc .kb small,.hc .it small,.hc .line span,.hc .pr small{color:#fff}
+.hc .info,.hc .cartbar{background:#111}
+</style>
+</head><body>
+<div id="app"></div>
+<script id="aruco">/* js-aruco2 2.0.0 — MIT License (c) Juan Mellado · Damiano Falcioni · https://github.com/damianofalcioni/js-aruco2 · ARUCO_4X4_1000 사전은 OpenCV(BSD) 에서 옮김 */
+/*
+Copyright (c) 2011 Juan Mellado
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+/*
+References:
+- "OpenCV: Open Computer Vision Library"
+  http://sourceforge.net/projects/opencvlibrary/
+- "Stack Blur: Fast But Goodlooking"
+  http://incubator.quasimondo.com/processing/fast_blur_deluxe.php
+*/
+
+var CV = CV || {};
+this.CV = CV;
+
+CV.Image = function(width, height, data){
+  this.width = width || 0;
+  this.height = height || 0;
+  this.data = data || [];
+};
+
+CV.grayscale = function(imageSrc, imageDst){
+  var src = imageSrc.data, dst = imageDst.data, len = src.length,
+      i = 0, j = 0;
+
+  for (; i < len; i += 4){
+    dst[j ++] =
+      (src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114 + 0.5) & 0xff;
+  }
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  return imageDst;
+};
+
+CV.threshold = function(imageSrc, imageDst, threshold){
+  var src = imageSrc.data, dst = imageDst.data,
+      len = src.length, tab = [], i;
+
+  for (i = 0; i < 256; ++ i){
+    tab[i] = i <= threshold? 0: 255;
+  }
+
+  for (i = 0; i < len; ++ i){
+    dst[i] = tab[ src[i] ];
+  }
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  return imageDst;
+};
+
+CV.adaptiveThreshold = function(imageSrc, imageDst, kernelSize, threshold){
+  var src = imageSrc.data, dst = imageDst.data, len = src.length, tab = [], i;
+
+  CV.stackBoxBlur(imageSrc, imageDst, kernelSize);
+
+  for (i = 0; i < 768; ++ i){
+    tab[i] = (i - 255 <= -threshold)? 255: 0;
+  }
+
+  for (i = 0; i < len; ++ i){
+    dst[i] = tab[ src[i] - dst[i] + 255 ];
+  }
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  return imageDst;
+};
+
+CV.otsu = function(imageSrc){
+  var src = imageSrc.data, len = src.length, hist = [],
+      threshold = 0, sum = 0, sumB = 0, wB = 0, wF = 0, max = 0,
+      mu, between, i;
+
+  for (i = 0; i < 256; ++ i){
+    hist[i] = 0;
+  }
+
+  for (i = 0; i < len; ++ i){
+    hist[ src[i] ] ++;
+  }
+
+  for (i = 0; i < 256; ++ i){
+    sum += hist[i] * i;
+  }
+
+  for (i = 0; i < 256; ++ i){
+    wB += hist[i];
+    if (0 !== wB){
+
+      wF = len - wB;
+      if (0 === wF){
+        break;
+      }
+
+      sumB += hist[i] * i;
+
+      mu = (sumB / wB) - ( (sum - sumB) / wF );
+
+      between = wB * wF * mu * mu;
+
+      if (between > max){
+        max = between;
+        threshold = i;
+      }
+    }
+  }
+
+  return threshold;
+};
+
+CV.stackBoxBlurMult =
+  [1, 171, 205, 293, 57, 373, 79, 137, 241, 27, 391, 357, 41, 19, 283, 265];
+
+CV.stackBoxBlurShift =
+  [0, 9, 10, 11, 9, 12, 10, 11, 12, 9, 13, 13, 10, 9, 13, 13];
+
+CV.BlurStack = function(){
+  this.color = 0;
+  this.next = null;
+};
+
+CV.stackBoxBlur = function(imageSrc, imageDst, kernelSize){
+  var src = imageSrc.data, dst = imageDst.data,
+      height = imageSrc.height, width = imageSrc.width,
+      heightMinus1 = height - 1, widthMinus1 = width - 1,
+      size = kernelSize + kernelSize + 1, radius = kernelSize + 1,
+      mult = CV.stackBoxBlurMult[kernelSize],
+      shift = CV.stackBoxBlurShift[kernelSize],
+      stack, stackStart, color, sum, pos, start, p, x, y, i;
+
+  stack = stackStart = new CV.BlurStack();
+  for (i = 1; i < size; ++ i){
+    stack = stack.next = new CV.BlurStack();
+  }
+  stack.next = stackStart;
+
+  pos = 0;
+
+  for (y = 0; y < height; ++ y){
+    start = pos;
+
+    color = src[pos];
+    sum = radius * color;
+
+    stack = stackStart;
+    for (i = 0; i < radius; ++ i){
+      stack.color = color;
+      stack = stack.next;
+    }
+    for (i = 1; i < radius; ++ i){
+      stack.color = src[pos + i];
+      sum += stack.color;
+      stack = stack.next;
+    }
+
+    stack = stackStart;
+    for (x = 0; x < width; ++ x){
+      dst[pos ++] = (sum * mult) >>> shift;
+
+      p = x + radius;
+      p = start + (p < widthMinus1? p: widthMinus1);
+      sum -= stack.color - src[p];
+
+      stack.color = src[p];
+      stack = stack.next;
+    }
+  }
+
+  for (x = 0; x < width; ++ x){
+    pos = x;
+    start = pos + width;
+
+    color = dst[pos];
+    sum = radius * color;
+
+    stack = stackStart;
+    for (i = 0; i < radius; ++ i){
+      stack.color = color;
+      stack = stack.next;
+    }
+    for (i = 1; i < radius; ++ i){
+      stack.color = dst[start];
+      sum += stack.color;
+      stack = stack.next;
+
+      start += width;
+    }
+
+    stack = stackStart;
+    for (y = 0; y < height; ++ y){
+      dst[pos] = (sum * mult) >>> shift;
+
+      p = y + radius;
+      p = x + ( (p < heightMinus1? p: heightMinus1) * width );
+      sum -= stack.color - dst[p];
+
+      stack.color = dst[p];
+      stack = stack.next;
+
+      pos += width;
+    }
+  }
+
+  return imageDst;
+};
+
+CV.gaussianBlur = function(imageSrc, imageDst, imageMean, kernelSize){
+  var kernel = CV.gaussianKernel(kernelSize);
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  imageMean.width = imageSrc.width;
+  imageMean.height = imageSrc.height;
+
+  CV.gaussianBlurFilter(imageSrc, imageMean, kernel, true);
+  CV.gaussianBlurFilter(imageMean, imageDst, kernel, false);
+
+  return imageDst;
+};
+
+CV.gaussianBlurFilter = function(imageSrc, imageDst, kernel, horizontal){
+  var src = imageSrc.data, dst = imageDst.data,
+      height = imageSrc.height, width = imageSrc.width,
+      pos = 0, limit = kernel.length >> 1,
+      cur, value, i, j, k;
+
+  for (i = 0; i < height; ++ i){
+
+    for (j = 0; j < width; ++ j){
+      value = 0.0;
+
+      for (k = -limit; k <= limit; ++ k){
+
+        if (horizontal){
+          cur = pos + k;
+          if (j + k < 0){
+            cur = pos;
+          }
+          else if (j + k >= width){
+            cur = pos;
+          }
+        }else{
+          cur = pos + (k * width);
+          if (i + k < 0){
+            cur = pos;
+          }
+          else if (i + k >= height){
+            cur = pos;
+          }
+        }
+
+        value += kernel[limit + k] * src[cur];
+      }
+
+      dst[pos ++] = horizontal? value: (value + 0.5) & 0xff;
+    }
+  }
+
+  return imageDst;
+};
+
+CV.gaussianKernel = function(kernelSize){
+  var tab =
+    [ [1],
+      [0.25, 0.5, 0.25],
+      [0.0625, 0.25, 0.375, 0.25, 0.0625],
+      [0.03125, 0.109375, 0.21875, 0.28125, 0.21875, 0.109375, 0.03125] ],
+    kernel = [], center, sigma, scale2X, sum, x, i;
+
+  if ( (kernelSize <= 7) && (kernelSize % 2 === 1) ){
+    kernel = tab[kernelSize >> 1];
+  }else{
+    center = (kernelSize - 1.0) * 0.5;
+    sigma = 0.8 + (0.3 * (center - 1.0) );
+    scale2X = -0.5 / (sigma * sigma);
+    sum = 0.0;
+    for (i = 0; i < kernelSize; ++ i){
+      x = i - center;
+      sum += kernel[i] = Math.exp(scale2X * x * x);
+    }
+    sum = 1 / sum;
+    for (i = 0; i < kernelSize; ++ i){
+      kernel[i] *= sum;
+    }
+  }
+
+  return kernel;
+};
+
+CV.findContours = function(imageSrc, binary){
+  var width = imageSrc.width, height = imageSrc.height, contours = [],
+      src, deltas, pos, pix, nbd, outer, hole, i, j;
+
+  src = CV.binaryBorder(imageSrc, binary);
+
+  deltas = CV.neighborhoodDeltas(width + 2);
+
+  pos = width + 3;
+  nbd = 1;
+
+  for (i = 0; i < height; ++ i, pos += 2){
+
+    for (j = 0; j < width; ++ j, ++ pos){
+      pix = src[pos];
+
+      if (0 !== pix){
+        outer = hole = false;
+
+        if (1 === pix && 0 === src[pos - 1]){
+          outer = true;
+        }
+        else if (pix >= 1 && 0 === src[pos + 1]){
+          hole = true;
+        }
+
+        if (outer || hole){
+          ++ nbd;
+
+          contours.push( CV.borderFollowing(src, pos, nbd, {x: j, y: i}, hole, deltas) );
+        }
+      }
+    }
+  }
+
+  return contours;
+};
+
+CV.borderFollowing = function(src, pos, nbd, point, hole, deltas){
+  var contour = [], pos1, pos3, pos4, s, s_end, s_prev;
+
+  contour.hole = hole;
+
+  s = s_end = hole? 0: 4;
+  do{
+    s = (s - 1) & 7;
+    pos1 = pos + deltas[s];
+    if (src[pos1] !== 0){
+      break;
+    }
+  }while(s !== s_end);
+
+  if (s === s_end){
+    src[pos] = -nbd;
+    contour.push( {x: point.x, y: point.y} );
+
+  }else{
+    pos3 = pos;
+    s_prev = s ^ 4;
+
+    while(true){
+      s_end = s;
+
+      do{
+        pos4 = pos3 + deltas[++ s];
+      }while(src[pos4] === 0);
+
+      s &= 7;
+
+      if ( ( (s - 1) >>> 0) < (s_end >>> 0) ){
+        src[pos3] = -nbd;
+      }
+      else if (src[pos3] === 1){
+        src[pos3] = nbd;
+      }
+
+      contour.push( {x: point.x, y: point.y} );
+
+      s_prev = s;
+
+      point.x += CV.neighborhood[s][0];
+      point.y += CV.neighborhood[s][1];
+
+      if ( (pos4 === pos) && (pos3 === pos1) ){
+        break;
+      }
+
+      pos3 = pos4;
+      s = (s + 4) & 7;
+    }
+  }
+
+  return contour;
+};
+
+CV.neighborhood =
+  [ [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1] ];
+
+CV.neighborhoodDeltas = function(width){
+  var deltas = [], len = CV.neighborhood.length, i = 0;
+
+  for (; i < len; ++ i){
+    deltas[i] = CV.neighborhood[i][0] + (CV.neighborhood[i][1] * width);
+  }
+
+  return deltas.concat(deltas);
+};
+
+CV.approxPolyDP = function(contour, epsilon){
+  var slice = {start_index: 0, end_index: 0},
+      right_slice = {start_index: 0, end_index: 0},
+      poly = [], stack = [], len = contour.length,
+      pt, start_pt, end_pt, dist, max_dist, le_eps,
+      dx, dy, i, j, k;
+
+  epsilon *= epsilon;
+
+  k = 0;
+
+  for (i = 0; i < 3; ++ i){
+    max_dist = 0;
+
+    k = (k + right_slice.start_index) % len;
+    start_pt = contour[k];
+    if (++ k === len) {k = 0;}
+
+    for (j = 1; j < len; ++ j){
+      pt = contour[k];
+      if (++ k === len) {k = 0;}
+
+      dx = pt.x - start_pt.x;
+      dy = pt.y - start_pt.y;
+      dist = dx * dx + dy * dy;
+
+      if (dist > max_dist){
+        max_dist = dist;
+        right_slice.start_index = j;
+      }
+    }
+  }
+
+  if (max_dist <= epsilon){
+    poly.push( {x: start_pt.x, y: start_pt.y} );
+
+  }else{
+    slice.start_index = k;
+    slice.end_index = (right_slice.start_index += slice.start_index);
+
+    right_slice.start_index -= right_slice.start_index >= len? len: 0;
+    right_slice.end_index = slice.start_index;
+    if (right_slice.end_index < right_slice.start_index){
+      right_slice.end_index += len;
+    }
+
+    stack.push( {start_index: right_slice.start_index, end_index: right_slice.end_index} );
+    stack.push( {start_index: slice.start_index, end_index: slice.end_index} );
+  }
+
+  while(stack.length !== 0){
+    slice = stack.pop();
+
+    end_pt = contour[slice.end_index % len];
+    start_pt = contour[k = slice.start_index % len];
+    if (++ k === len) {k = 0;}
+
+    if (slice.end_index <= slice.start_index + 1){
+      le_eps = true;
+
+    }else{
+      max_dist = 0;
+
+      dx = end_pt.x - start_pt.x;
+      dy = end_pt.y - start_pt.y;
+
+      for (i = slice.start_index + 1; i < slice.end_index; ++ i){
+        pt = contour[k];
+        if (++ k === len) {k = 0;}
+
+        dist = Math.abs( (pt.y - start_pt.y) * dx - (pt.x - start_pt.x) * dy);
+
+        if (dist > max_dist){
+          max_dist = dist;
+          right_slice.start_index = i;
+        }
+      }
+
+      le_eps = max_dist * max_dist <= epsilon * (dx * dx + dy * dy);
+    }
+
+    if (le_eps){
+      poly.push( {x: start_pt.x, y: start_pt.y} );
+
+    }else{
+      right_slice.end_index = slice.end_index;
+      slice.end_index = right_slice.start_index;
+
+      stack.push( {start_index: right_slice.start_index, end_index: right_slice.end_index} );
+      stack.push( {start_index: slice.start_index, end_index: slice.end_index} );
+    }
+  }
+
+  return poly;
+};
+
+CV.warp = function(imageSrc, imageDst, contour, warpSize){
+  var src = imageSrc.data, dst = imageDst.data,
+      width = imageSrc.width, height = imageSrc.height,
+      pos = 0,
+      sx1, sx2, dx1, dx2, sy1, sy2, dy1, dy2, p1, p2, p3, p4,
+      m, r, s, t, u, v, w, x, y, i, j;
+
+  m = CV.getPerspectiveTransform(contour, warpSize - 1);
+
+  r = m[8];
+  s = m[2];
+  t = m[5];
+
+  for (i = 0; i < warpSize; ++ i){
+    r += m[7];
+    s += m[1];
+    t += m[4];
+
+    u = r;
+    v = s;
+    w = t;
+
+    for (j = 0; j < warpSize; ++ j){
+      u += m[6];
+      v += m[0];
+      w += m[3];
+
+      x = v / u;
+      y = w / u;
+
+      sx1 = x >>> 0;
+      sx2 = (sx1 === width - 1)? sx1: sx1 + 1;
+      dx1 = x - sx1;
+      dx2 = 1.0 - dx1;
+
+      sy1 = y >>> 0;
+      sy2 = (sy1 === height - 1)? sy1: sy1 + 1;
+      dy1 = y - sy1;
+      dy2 = 1.0 - dy1;
+
+      p1 = p2 = sy1 * width;
+      p3 = p4 = sy2 * width;
+
+      dst[pos ++] =
+        (dy2 * (dx2 * src[p1 + sx1] + dx1 * src[p2 + sx2]) +
+         dy1 * (dx2 * src[p3 + sx1] + dx1 * src[p4 + sx2]) ) & 0xff;
+
+    }
+  }
+
+  imageDst.width = warpSize;
+  imageDst.height = warpSize;
+
+  return imageDst;
+};
+
+CV.getPerspectiveTransform = function(src, size){
+  var rq = CV.square2quad(src);
+
+  rq[0] /= size;
+  rq[1] /= size;
+  rq[3] /= size;
+  rq[4] /= size;
+  rq[6] /= size;
+  rq[7] /= size;
+
+  return rq;
+};
+
+CV.square2quad = function(src){
+  var sq = [], px, py, dx1, dx2, dy1, dy2, den;
+
+  px = src[0].x - src[1].x + src[2].x - src[3].x;
+  py = src[0].y - src[1].y + src[2].y - src[3].y;
+
+  if (0 === px && 0 === py){
+    sq[0] = src[1].x - src[0].x;
+    sq[1] = src[2].x - src[1].x;
+    sq[2] = src[0].x;
+    sq[3] = src[1].y - src[0].y;
+    sq[4] = src[2].y - src[1].y;
+    sq[5] = src[0].y;
+    sq[6] = 0;
+    sq[7] = 0;
+    sq[8] = 1;
+
+  }else{
+    dx1 = src[1].x - src[2].x;
+    dx2 = src[3].x - src[2].x;
+    dy1 = src[1].y - src[2].y;
+    dy2 = src[3].y - src[2].y;
+    den = dx1 * dy2 - dx2 * dy1;
+
+    sq[6] = (px * dy2 - dx2 * py) / den;
+    sq[7] = (dx1 * py - px * dy1) / den;
+    sq[8] = 1;
+    sq[0] = src[1].x - src[0].x + sq[6] * src[1].x;
+    sq[1] = src[3].x - src[0].x + sq[7] * src[3].x;
+    sq[2] = src[0].x;
+    sq[3] = src[1].y - src[0].y + sq[6] * src[1].y;
+    sq[4] = src[3].y - src[0].y + sq[7] * src[3].y;
+    sq[5] = src[0].y;
+  }
+
+  return sq;
+};
+
+CV.isContourConvex = function(contour){
+  var orientation = 0, convex = true,
+      len = contour.length, i = 0, j = 0,
+      cur_pt, prev_pt, dxdy0, dydx0, dx0, dy0, dx, dy;
+
+  prev_pt = contour[len - 1];
+  cur_pt = contour[0];
+
+  dx0 = cur_pt.x - prev_pt.x;
+  dy0 = cur_pt.y - prev_pt.y;
+
+  for (; i < len; ++ i){
+    if (++ j === len) {j = 0;}
+
+    prev_pt = cur_pt;
+    cur_pt = contour[j];
+
+    dx = cur_pt.x - prev_pt.x;
+    dy = cur_pt.y - prev_pt.y;
+    dxdy0 = dx * dy0;
+    dydx0 = dy * dx0;
+
+    orientation |= dydx0 > dxdy0? 1: (dydx0 < dxdy0? 2: 3);
+
+    if (3 === orientation){
+        convex = false;
+        break;
+    }
+
+    dx0 = dx;
+    dy0 = dy;
+  }
+
+  return convex;
+};
+
+CV.perimeter = function(poly){
+  var len = poly.length, i = 0, j = len - 1,
+      p = 0.0, dx, dy;
+
+  for (; i < len; j = i ++){
+    dx = poly[i].x - poly[j].x;
+    dy = poly[i].y - poly[j].y;
+
+    p += Math.sqrt(dx * dx + dy * dy) ;
+  }
+
+  return p;
+};
+
+CV.minEdgeLength = function(poly){
+  var len = poly.length, i = 0, j = len - 1,
+      min = Infinity, d, dx, dy;
+
+  for (; i < len; j = i ++){
+    dx = poly[i].x - poly[j].x;
+    dy = poly[i].y - poly[j].y;
+
+    d = dx * dx + dy * dy;
+
+    if (d < min){
+      min = d;
+    }
+  }
+
+  return Math.sqrt(min);
+};
+
+CV.countNonZero = function(imageSrc, square){
+  var src = imageSrc.data, height = square.height, width = square.width,
+      pos = square.x + (square.y * imageSrc.width),
+      span = imageSrc.width - width,
+      nz = 0, i, j;
+
+  for (i = 0; i < height; ++ i){
+
+    for (j = 0; j < width; ++ j){
+
+      if ( 0 !== src[pos ++] ){
+        ++ nz;
+      }
+    }
+
+    pos += span;
+  }
+
+  return nz;
+};
+
+CV.binaryBorder = function(imageSrc, dst){
+  var src = imageSrc.data, height = imageSrc.height, width = imageSrc.width,
+      posSrc = 0, posDst = 0, i, j;
+
+  for (j = -2; j < width; ++ j){
+    dst[posDst ++] = 0;
+  }
+
+  for (i = 0; i < height; ++ i){
+    dst[posDst ++] = 0;
+
+    for (j = 0; j < width; ++ j){
+      dst[posDst ++] = (0 === src[posSrc ++]? 0: 1);
+    }
+
+    dst[posDst ++] = 0;
+  }
+
+  for (j = -2; j < width; ++ j){
+    dst[posDst ++] = 0;
+  }
+
+  return dst;
+};
+
+/*
+Copyright (c) 2020 Damiano Falcioni
+Copyright (c) 2011 Juan Mellado
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+/*
+References:
+- "ArUco: a minimal library for Augmented Reality applications based on OpenCv"
+  http://www.uco.es/investiga/grupos/ava/node/26
+- "js-aruco: a port to JavaScript of the ArUco library"
+  https://github.com/jcmellado/js-aruco
+*/
+
+var AR = {};
+var CV = this.CV || require('./cv').CV;
+this.AR = AR;
+
+AR.DICTIONARIES = {
+  ARUCO: {
+    nBits: 25,
+    tau: 3,
+    codeList: [0x1084210,0x1084217,0x1084209,0x108420e,0x10842f0,0x10842f7,0x10842e9,0x10842ee,0x1084130,0x1084137,0x1084129,0x108412e,0x10841d0,0x10841d7,0x10841c9,0x10841ce,0x1085e10,0x1085e17,0x1085e09,0x1085e0e,0x1085ef0,0x1085ef7,0x1085ee9,0x1085eee,0x1085d30,0x1085d37,0x1085d29,0x1085d2e,0x1085dd0,0x1085dd7,0x1085dc9,0x1085dce,0x1082610,0x1082617,0x1082609,0x108260e,0x10826f0,0x10826f7,0x10826e9,0x10826ee,0x1082530,0x1082537,0x1082529,0x108252e,0x10825d0,0x10825d7,0x10825c9,0x10825ce,0x1083a10,0x1083a17,0x1083a09,0x1083a0e,0x1083af0,0x1083af7,0x1083ae9,0x1083aee,0x1083930,0x1083937,0x1083929,0x108392e,0x10839d0,0x10839d7,0x10839c9,0x10839ce,0x10bc210,0x10bc217,0x10bc209,0x10bc20e,0x10bc2f0,0x10bc2f7,0x10bc2e9,0x10bc2ee,0x10bc130,0x10bc137,0x10bc129,0x10bc12e,0x10bc1d0,0x10bc1d7,0x10bc1c9,0x10bc1ce,0x10bde10,0x10bde17,0x10bde09,0x10bde0e,0x10bdef0,0x10bdef7,0x10bdee9,0x10bdeee,0x10bdd30,0x10bdd37,0x10bdd29,0x10bdd2e,0x10bddd0,0x10bddd7,0x10bddc9,0x10bddce,0x10ba610,0x10ba617,0x10ba609,0x10ba60e,0x10ba6f0,0x10ba6f7,0x10ba6e9,0x10ba6ee,0x10ba530,0x10ba537,0x10ba529,0x10ba52e,0x10ba5d0,0x10ba5d7,0x10ba5c9,0x10ba5ce,0x10bba10,0x10bba17,0x10bba09,0x10bba0e,0x10bbaf0,0x10bbaf7,0x10bbae9,0x10bbaee,0x10bb930,0x10bb937,0x10bb929,0x10bb92e,0x10bb9d0,0x10bb9d7,0x10bb9c9,0x10bb9ce,0x104c210,0x104c217,0x104c209,0x104c20e,0x104c2f0,0x104c2f7,0x104c2e9,0x104c2ee,0x104c130,0x104c137,0x104c129,0x104c12e,0x104c1d0,0x104c1d7,0x104c1c9,0x104c1ce,0x104de10,0x104de17,0x104de09,0x104de0e,0x104def0,0x104def7,0x104dee9,0x104deee,0x104dd30,0x104dd37,0x104dd29,0x104dd2e,0x104ddd0,0x104ddd7,0x104ddc9,0x104ddce,0x104a610,0x104a617,0x104a609,0x104a60e,0x104a6f0,0x104a6f7,0x104a6e9,0x104a6ee,0x104a530,0x104a537,0x104a529,0x104a52e,0x104a5d0,0x104a5d7,0x104a5c9,0x104a5ce,0x104ba10,0x104ba17,0x104ba09,0x104ba0e,0x104baf0,0x104baf7,0x104bae9,0x104baee,0x104b930,0x104b937,0x104b929,0x104b92e,0x104b9d0,0x104b9d7,0x104b9c9,0x104b9ce,0x1074210,0x1074217,0x1074209,0x107420e,0x10742f0,0x10742f7,0x10742e9,0x10742ee,0x1074130,0x1074137,0x1074129,0x107412e,0x10741d0,0x10741d7,0x10741c9,0x10741ce,0x1075e10,0x1075e17,0x1075e09,0x1075e0e,0x1075ef0,0x1075ef7,0x1075ee9,0x1075eee,0x1075d30,0x1075d37,0x1075d29,0x1075d2e,0x1075dd0,0x1075dd7,0x1075dc9,0x1075dce,0x1072610,0x1072617,0x1072609,0x107260e,0x10726f0,0x10726f7,0x10726e9,0x10726ee,0x1072530,0x1072537,0x1072529,0x107252e,0x10725d0,0x10725d7,0x10725c9,0x10725ce,0x1073a10,0x1073a17,0x1073a09,0x1073a0e,0x1073af0,0x1073af7,0x1073ae9,0x1073aee,0x1073930,0x1073937,0x1073929,0x107392e,0x10739d0,0x10739d7,0x10739c9,0x10739ce,0x1784210,0x1784217,0x1784209,0x178420e,0x17842f0,0x17842f7,0x17842e9,0x17842ee,0x1784130,0x1784137,0x1784129,0x178412e,0x17841d0,0x17841d7,0x17841c9,0x17841ce,0x1785e10,0x1785e17,0x1785e09,0x1785e0e,0x1785ef0,0x1785ef7,0x1785ee9,0x1785eee,0x1785d30,0x1785d37,0x1785d29,0x1785d2e,0x1785dd0,0x1785dd7,0x1785dc9,0x1785dce,0x1782610,0x1782617,0x1782609,0x178260e,0x17826f0,0x17826f7,0x17826e9,0x17826ee,0x1782530,0x1782537,0x1782529,0x178252e,0x17825d0,0x17825d7,0x17825c9,0x17825ce,0x1783a10,0x1783a17,0x1783a09,0x1783a0e,0x1783af0,0x1783af7,0x1783ae9,0x1783aee,0x1783930,0x1783937,0x1783929,0x178392e,0x17839d0,0x17839d7,0x17839c9,0x17839ce,0x17bc210,0x17bc217,0x17bc209,0x17bc20e,0x17bc2f0,0x17bc2f7,0x17bc2e9,0x17bc2ee,0x17bc130,0x17bc137,0x17bc129,0x17bc12e,0x17bc1d0,0x17bc1d7,0x17bc1c9,0x17bc1ce,0x17bde10,0x17bde17,0x17bde09,0x17bde0e,0x17bdef0,0x17bdef7,0x17bdee9,0x17bdeee,0x17bdd30,0x17bdd37,0x17bdd29,0x17bdd2e,0x17bddd0,0x17bddd7,0x17bddc9,0x17bddce,0x17ba610,0x17ba617,0x17ba609,0x17ba60e,0x17ba6f0,0x17ba6f7,0x17ba6e9,0x17ba6ee,0x17ba530,0x17ba537,0x17ba529,0x17ba52e,0x17ba5d0,0x17ba5d7,0x17ba5c9,0x17ba5ce,0x17bba10,0x17bba17,0x17bba09,0x17bba0e,0x17bbaf0,0x17bbaf7,0x17bbae9,0x17bbaee,0x17bb930,0x17bb937,0x17bb929,0x17bb92e,0x17bb9d0,0x17bb9d7,0x17bb9c9,0x17bb9ce,0x174c210,0x174c217,0x174c209,0x174c20e,0x174c2f0,0x174c2f7,0x174c2e9,0x174c2ee,0x174c130,0x174c137,0x174c129,0x174c12e,0x174c1d0,0x174c1d7,0x174c1c9,0x174c1ce,0x174de10,0x174de17,0x174de09,0x174de0e,0x174def0,0x174def7,0x174dee9,0x174deee,0x174dd30,0x174dd37,0x174dd29,0x174dd2e,0x174ddd0,0x174ddd7,0x174ddc9,0x174ddce,0x174a610,0x174a617,0x174a609,0x174a60e,0x174a6f0,0x174a6f7,0x174a6e9,0x174a6ee,0x174a530,0x174a537,0x174a529,0x174a52e,0x174a5d0,0x174a5d7,0x174a5c9,0x174a5ce,0x174ba10,0x174ba17,0x174ba09,0x174ba0e,0x174baf0,0x174baf7,0x174bae9,0x174baee,0x174b930,0x174b937,0x174b929,0x174b92e,0x174b9d0,0x174b9d7,0x174b9c9,0x174b9ce,0x1774210,0x1774217,0x1774209,0x177420e,0x17742f0,0x17742f7,0x17742e9,0x17742ee,0x1774130,0x1774137,0x1774129,0x177412e,0x17741d0,0x17741d7,0x17741c9,0x17741ce,0x1775e10,0x1775e17,0x1775e09,0x1775e0e,0x1775ef0,0x1775ef7,0x1775ee9,0x1775eee,0x1775d30,0x1775d37,0x1775d29,0x1775d2e,0x1775dd0,0x1775dd7,0x1775dc9,0x1775dce,0x1772610,0x1772617,0x1772609,0x177260e,0x17726f0,0x17726f7,0x17726e9,0x17726ee,0x1772530,0x1772537,0x1772529,0x177252e,0x17725d0,0x17725d7,0x17725c9,0x17725ce,0x1773a10,0x1773a17,0x1773a09,0x1773a0e,0x1773af0,0x1773af7,0x1773ae9,0x1773aee,0x1773930,0x1773937,0x1773929,0x177392e,0x17739d0,0x17739d7,0x17739c9,0x17739ce,0x984210,0x984217,0x984209,0x98420e,0x9842f0,0x9842f7,0x9842e9,0x9842ee,0x984130,0x984137,0x984129,0x98412e,0x9841d0,0x9841d7,0x9841c9,0x9841ce,0x985e10,0x985e17,0x985e09,0x985e0e,0x985ef0,0x985ef7,0x985ee9,0x985eee,0x985d30,0x985d37,0x985d29,0x985d2e,0x985dd0,0x985dd7,0x985dc9,0x985dce,0x982610,0x982617,0x982609,0x98260e,0x9826f0,0x9826f7,0x9826e9,0x9826ee,0x982530,0x982537,0x982529,0x98252e,0x9825d0,0x9825d7,0x9825c9,0x9825ce,0x983a10,0x983a17,0x983a09,0x983a0e,0x983af0,0x983af7,0x983ae9,0x983aee,0x983930,0x983937,0x983929,0x98392e,0x9839d0,0x9839d7,0x9839c9,0x9839ce,0x9bc210,0x9bc217,0x9bc209,0x9bc20e,0x9bc2f0,0x9bc2f7,0x9bc2e9,0x9bc2ee,0x9bc130,0x9bc137,0x9bc129,0x9bc12e,0x9bc1d0,0x9bc1d7,0x9bc1c9,0x9bc1ce,0x9bde10,0x9bde17,0x9bde09,0x9bde0e,0x9bdef0,0x9bdef7,0x9bdee9,0x9bdeee,0x9bdd30,0x9bdd37,0x9bdd29,0x9bdd2e,0x9bddd0,0x9bddd7,0x9bddc9,0x9bddce,0x9ba610,0x9ba617,0x9ba609,0x9ba60e,0x9ba6f0,0x9ba6f7,0x9ba6e9,0x9ba6ee,0x9ba530,0x9ba537,0x9ba529,0x9ba52e,0x9ba5d0,0x9ba5d7,0x9ba5c9,0x9ba5ce,0x9bba10,0x9bba17,0x9bba09,0x9bba0e,0x9bbaf0,0x9bbaf7,0x9bbae9,0x9bbaee,0x9bb930,0x9bb937,0x9bb929,0x9bb92e,0x9bb9d0,0x9bb9d7,0x9bb9c9,0x9bb9ce,0x94c210,0x94c217,0x94c209,0x94c20e,0x94c2f0,0x94c2f7,0x94c2e9,0x94c2ee,0x94c130,0x94c137,0x94c129,0x94c12e,0x94c1d0,0x94c1d7,0x94c1c9,0x94c1ce,0x94de10,0x94de17,0x94de09,0x94de0e,0x94def0,0x94def7,0x94dee9,0x94deee,0x94dd30,0x94dd37,0x94dd29,0x94dd2e,0x94ddd0,0x94ddd7,0x94ddc9,0x94ddce,0x94a610,0x94a617,0x94a609,0x94a60e,0x94a6f0,0x94a6f7,0x94a6e9,0x94a6ee,0x94a530,0x94a537,0x94a529,0x94a52e,0x94a5d0,0x94a5d7,0x94a5c9,0x94a5ce,0x94ba10,0x94ba17,0x94ba09,0x94ba0e,0x94baf0,0x94baf7,0x94bae9,0x94baee,0x94b930,0x94b937,0x94b929,0x94b92e,0x94b9d0,0x94b9d7,0x94b9c9,0x94b9ce,0x974210,0x974217,0x974209,0x97420e,0x9742f0,0x9742f7,0x9742e9,0x9742ee,0x974130,0x974137,0x974129,0x97412e,0x9741d0,0x9741d7,0x9741c9,0x9741ce,0x975e10,0x975e17,0x975e09,0x975e0e,0x975ef0,0x975ef7,0x975ee9,0x975eee,0x975d30,0x975d37,0x975d29,0x975d2e,0x975dd0,0x975dd7,0x975dc9,0x975dce,0x972610,0x972617,0x972609,0x97260e,0x9726f0,0x9726f7,0x9726e9,0x9726ee,0x972530,0x972537,0x972529,0x97252e,0x9725d0,0x9725d7,0x9725c9,0x9725ce,0x973a10,0x973a17,0x973a09,0x973a0e,0x973af0,0x973af7,0x973ae9,0x973aee,0x973930,0x973937,0x973929,0x97392e,0x9739d0,0x9739d7,0x9739c9,0x9739ce,0xe84210,0xe84217,0xe84209,0xe8420e,0xe842f0,0xe842f7,0xe842e9,0xe842ee,0xe84130,0xe84137,0xe84129,0xe8412e,0xe841d0,0xe841d7,0xe841c9,0xe841ce,0xe85e10,0xe85e17,0xe85e09,0xe85e0e,0xe85ef0,0xe85ef7,0xe85ee9,0xe85eee,0xe85d30,0xe85d37,0xe85d29,0xe85d2e,0xe85dd0,0xe85dd7,0xe85dc9,0xe85dce,0xe82610,0xe82617,0xe82609,0xe8260e,0xe826f0,0xe826f7,0xe826e9,0xe826ee,0xe82530,0xe82537,0xe82529,0xe8252e,0xe825d0,0xe825d7,0xe825c9,0xe825ce,0xe83a10,0xe83a17,0xe83a09,0xe83a0e,0xe83af0,0xe83af7,0xe83ae9,0xe83aee,0xe83930,0xe83937,0xe83929,0xe8392e,0xe839d0,0xe839d7,0xe839c9,0xe839ce,0xebc210,0xebc217,0xebc209,0xebc20e,0xebc2f0,0xebc2f7,0xebc2e9,0xebc2ee,0xebc130,0xebc137,0xebc129,0xebc12e,0xebc1d0,0xebc1d7,0xebc1c9,0xebc1ce,0xebde10,0xebde17,0xebde09,0xebde0e,0xebdef0,0xebdef7,0xebdee9,0xebdeee,0xebdd30,0xebdd37,0xebdd29,0xebdd2e,0xebddd0,0xebddd7,0xebddc9,0xebddce,0xeba610,0xeba617,0xeba609,0xeba60e,0xeba6f0,0xeba6f7,0xeba6e9,0xeba6ee,0xeba530,0xeba537,0xeba529,0xeba52e,0xeba5d0,0xeba5d7,0xeba5c9,0xeba5ce,0xebba10,0xebba17,0xebba09,0xebba0e,0xebbaf0,0xebbaf7,0xebbae9,0xebbaee,0xebb930,0xebb937,0xebb929,0xebb92e,0xebb9d0,0xebb9d7,0xebb9c9,0xebb9ce,0xe4c210,0xe4c217,0xe4c209,0xe4c20e,0xe4c2f0,0xe4c2f7,0xe4c2e9,0xe4c2ee,0xe4c130,0xe4c137,0xe4c129,0xe4c12e,0xe4c1d0,0xe4c1d7,0xe4c1c9,0xe4c1ce,0xe4de10,0xe4de17,0xe4de09,0xe4de0e,0xe4def0,0xe4def7,0xe4dee9,0xe4deee,0xe4dd30,0xe4dd37,0xe4dd29,0xe4dd2e,0xe4ddd0,0xe4ddd7,0xe4ddc9,0xe4ddce,0xe4a610,0xe4a617,0xe4a609,0xe4a60e,0xe4a6f0,0xe4a6f7,0xe4a6e9,0xe4a6ee,0xe4a530,0xe4a537,0xe4a529,0xe4a52e,0xe4a5d0,0xe4a5d7,0xe4a5c9,0xe4a5ce,0xe4ba10,0xe4ba17,0xe4ba09,0xe4ba0e,0xe4baf0,0xe4baf7,0xe4bae9,0xe4baee,0xe4b930,0xe4b937,0xe4b929,0xe4b92e,0xe4b9d0,0xe4b9d7,0xe4b9c9,0xe4b9ce,0xe74210,0xe74217,0xe74209,0xe7420e,0xe742f0,0xe742f7,0xe742e9,0xe742ee,0xe74130,0xe74137,0xe74129,0xe7412e,0xe741d0,0xe741d7,0xe741c9,0xe741ce,0xe75e10,0xe75e17,0xe75e09,0xe75e0e,0xe75ef0,0xe75ef7,0xe75ee9,0xe75eee,0xe75d30,0xe75d37,0xe75d29,0xe75d2e,0xe75dd0,0xe75dd7,0xe75dc9,0xe75dce,0xe72610,0xe72617,0xe72609,0xe7260e,0xe726f0,0xe726f7,0xe726e9,0xe726ee,0xe72530,0xe72537,0xe72529,0xe7252e,0xe725d0,0xe725d7,0xe725c9,0xe725ce,0xe73a10,0xe73a17,0xe73a09,0xe73a0e,0xe73af0,0xe73af7,0xe73ae9,0xe73aee,0xe73930,0xe73937,0xe73929,0xe7392e,0xe739d0,0xe739d7,0xe739c9]
+  },
+  ARUCO_MIP_36h12: {
+    nBits: 36,
+    tau: 12,
+    codeList: [0xd2b63a09d,0x6001134e5,0x1206fbe72,0xff8ad6cb4,0x85da9bc49,0xb461afe9c,0x6db51fe13,0x5248c541f,0x8f34503,0x8ea462ece,0xeac2be76d,0x1af615c44,0xb48a49f27,0x2e4e1283b,0x78b1f2fa8,0x27d34f57e,0x89222fff1,0x4c1669406,0xbf49b3511,0xdc191cd5d,0x11d7c3f85,0x16a130e35,0xe29f27eff,0x428d8ae0c,0x90d548477,0x2319cbc93,0xc3b0c3dfc,0x424bccc9,0x2a081d630,0x762743d96,0xd0645bf19,0xf38d7fd60,0xc6cbf9a10,0x3c1be7c65,0x276f75e63,0x4490a3f63,0xda60acd52,0x3cc68df59,0xab46f9dae,0x88d533d78,0xb6d62ec21,0xb3c02b646,0x22e56d408,0xac5f5770a,0xaaa993f66,0x4caa07c8d,0x5c9b4f7b0,0xaa9ef0e05,0x705c5750,0xac81f545e,0x735b91e74,0x8cc35cee4,0xe44694d04,0xb5e121de0,0x261017d0f,0xf1d439eb5,0xa1a33ac96,0x174c62c02,0x1ee27f716,0x8b1c5ece9,0x6a05b0c6a,0xd0568dfc,0x192d25e5f,0x1adbeccc8,0xcfec87f00,0xd0b9dde7a,0x88dcef81e,0x445681cb9,0xdbb2ffc83,0xa48d96df1,0xb72cc2e7d,0xc295b53f,0xf49832704,0x9968edc29,0x9e4e1af85,0x8683e2d1b,0x810b45c04,0x6ac44bfe2,0x645346615,0x3990bd598,0x1c9ed0f6a,0xc26729d65,0x83993f795,0x3ac05ac5d,0x357adff3b,0xd5c05565,0x2f547ef44,0x86c115041,0x640fd9e5f,0xce08bbcf7,0x109bb343e,0xc21435c92,0x35b4dfce4,0x459752cf2,0xec915b82c,0x51881eed0,0x2dda7dc97,0x2e0142144,0x42e890f99,0x9a8856527,0x8e80d9d80,0x891cbcf34,0x25dd82410,0x239551d34,0x8fe8f0c70,0x94106a970,0x82609b40c,0xfc9caf36,0x688181d11,0x718613c08,0xf1ab7629,0xa357bfc18,0x4c03b7a46,0x204dedce6,0xad6300d37,0x84cc4cd09,0x42160e5c4,0x87d2adfa8,0x7850e7749,0x4e750fc7c,0xbf2e5dfda,0xd88324da5,0x234b52f80,0x378204514,0xabdf2ad53,0x365e78ef9,0x49caa6ca2,0x3c39ddf3,0xc68c5385d,0x5bfcbbf67,0x623241e21,0xabc90d5cc,0x388c6fe85,0xda0e2d62d,0x10855dfe9,0x4d46efd6b,0x76ea12d61,0x9db377d3d,0xeed0efa71,0xe6ec3ae2f,0x441faee83,0xba19c8ff5,0x313035eab,0x6ce8f7625,0x880dab58d,0x8d3409e0d,0x2be92ee21,0xd60302c6c,0x469ffc724,0x87eebeed3,0x42587ef7a,0x7a8cc4e52,0x76a437650,0x999e41ef4,0x7d0969e42,0xc02baf46b,0x9259f3e47,0x2116a1dc0,0x9f2de4d84,0xeffac29,0x7b371ff8c,0x668339da9,0xd010aee3f,0x1cd00b4c0,0x95070fc3b,0xf84c9a770,0x38f863d76,0x3646ff045,0xce1b96412,0x7a5d45da8,0x14e00ef6c,0x5e95abfd8,0xb2e9cb729,0x36c47dd7,0xb8ee97c6b,0xe9e8f657,0xd4ad2ef1a,0x8811c7f32,0x47bde7c31,0x3adadfb64,0x6e5b28574,0x33e67cd91,0x2ab9fdd2d,0x8afa67f2b,0xe6a28fc5e,0x72049cdbd,0xae65dac12,0x1251a4526,0x1089ab841,0xe2f096ee0,0xb0caee573,0xfd6677e86,0x444b3f518,0xbe8b3a56a,0x680a75cfc,0xac02baea8,0x97d815e1c,0x1d4386e08,0x1a14f5b0e,0xe658a8d81,0xa3868efa7,0x3668a9673,0xe8fc53d85,0x2e2b7edd5,0x8b2470f13,0xf69795f32,0x4589ffc8e,0x2e2080c9c,0x64265f7d,0x3d714dd10,0x1692c6ef1,0x3e67f2f49,0x5041dad63,0x1a1503415,0x64c18c742,0xa72eec35,0x1f0f9dc60,0xa9559bc67,0xf32911d0d,0x21c0d4ffc,0xe01cef5b0,0x4e23a3520,0xaa4f04e49,0xe1c4fcc43,0x208e8f6e8,0x8486774a5,0x9e98c7558,0x2c59fb7dc,0x9446a4613,0x8292dcc2e,0x4d61631,0xd05527809,0xa0163852d,0x8f657f639,0xcca6c3e37,0xcb136bc7a,0xfc5a83e53,0x9aa44fc30,0xbdec1bd3c,0xe020b9f7c,0x4b8f35fb0,0xb8165f637,0x33dc88d69,0x10a2f7e4d,0xc8cb5ff53,0xde259ff6b,0x46d070dd4,0x32d3b9741,0x7075f1c04,0x4d58dbea0]
+  }
+};
+
+AR.Dictionary = function (dicName) {
+  this.codes = {};
+  this.codeList = [];
+  this.tau = 0;
+  this._initialize(dicName);
+};
+
+AR.Dictionary.prototype._initialize = function (dicName) {
+  this.codes = {};
+  this.codeList = [];
+  this.tau = 0;
+  this.nBits = 0;
+  this.markSize = 0;
+  this.dicName = dicName;
+  var dictionary = AR.DICTIONARIES[dicName];
+  if (!dictionary)
+    throw 'The dictionary "' + dicName + '" is not recognized.';
+  
+  this.nBits = dictionary.nBits;
+  this.markSize = Math.sqrt(dictionary.nBits) + 2;
+  for (var i = 0; i < dictionary.codeList.length; i++) {
+    var code = null;
+    if (typeof dictionary.codeList[i] === 'number')
+      code = this._hex2bin(dictionary.codeList[i], dictionary.nBits);
+    if (typeof dictionary.codeList[i] === 'string')
+      code = this._hex2bin(parseInt(dictionary.codeList[i], 16), dictionary.nBits);
+    if (Array.isArray(dictionary.codeList[i])) 
+      code = this._bytes2bin(dictionary.codeList[i], dictionary.nBits);
+    if (code === null) 
+      throw 'Invalid code ' + i + ' in dictionary ' + dicName + ': ' + JSON.stringify(dictionary.codeList[i]);
+    if (code.length != dictionary.nBits)
+      throw 'The code ' + i + ' in dictionary ' + dicName + ' is not ' +  dictionary.nBits + ' bits long but ' + code.length + ': ' + code;
+    this.codeList.push(code);
+    this.codes[code] = {
+      id: i
+    };
+  }
+  this.tau = dictionary.tau || this._calculateTau();
+};
+
+AR.Dictionary.prototype.find = function (bits) {
+  var val = '',
+    i, j;
+  for (i = 0; i < bits.length; i++) {
+    var bitRow = bits[i];
+    for (j = 0; j < bitRow.length; j++) {
+      val += bitRow[j];
+    }
+  }
+  var minFound = this.codes[val];
+  if (minFound)
+    return {
+      id: minFound.id,
+      distance: 0
+    };
+
+  for (i = 0; i < this.codeList.length; i++) {
+    var code = this.codeList[i];
+    var distance = this._hammingDistance(val, code);
+    if (this._hammingDistance(val, code) < this.tau) {
+      if (!minFound || minFound.distance > distance) {
+        minFound = {
+          id: this.codes[code].id,
+          distance: distance
+        };
+      }
+    }
+  }
+  return minFound;
+};
+
+AR.Dictionary.prototype._hex2bin = function (hex, nBits) {
+  return hex.toString(2).padStart(nBits, '0');
+};
+
+AR.Dictionary.prototype._bytes2bin = function (byteList, nBits) {
+  var bits = '', byte;
+  for (byte of byteList) {
+    bits += byte.toString(2).padStart(bits.length + 8 > nBits?nBits - bits.length:8, '0');
+  }
+  return bits;
+};
+
+AR.Dictionary.prototype._hammingDistance = function (str1, str2) {
+  if (str1.length != str2.length)
+    throw 'Hamming distance calculation require inputs of the same length';
+  var distance = 0,
+    i;
+  for (i = 0; i < str1.length; i++)
+    if (str1[i] !== str2[i])
+      distance += 1;
+  return distance;
+};
+
+AR.Dictionary.prototype._calculateTau = function () {
+  var tau = Number.MAX_VALUE;
+  for(var i=0;i<this.codeList.length;i++)
+    for(var j=i+1;j<this.codeList.length;j++) {
+      var distance = this._hammingDistance(this.codeList[i], this.codeList[j]);
+      tau = distance < tau ? distance : tau;
+    }
+  return tau;
+};
+
+AR.Dictionary.prototype.generateSVG = function (id) {
+  var code = this.codeList[id];
+  if (code == null)
+    throw 'The id "' + id + '" is not valid for the dictionary "' + this.dicName + '". ID must be between 0 and ' + (this.codeList.length-1) + ' included.';
+  var size = this.markSize - 2;
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+ (size+4) + ' ' + (size+4) + '">';
+  svg += '<rect x="0" y="0" width="' + (size+4) + '" height="' + (size+4) + '" fill="white"/>';
+  svg += '<rect x="1" y="1" width="' + (size+2) + '" height="' + (size+2) + '" fill="black"/>';
+  for(var y=0;y<size;y++) {
+    for(var x=0;x<size;x++) {
+      if (code[y*size+x]=='1') 
+        svg += '<rect x="' + (x+2) + '" y="' + (y+2) + '" width="1" height="1" fill="white"/>';
+    }
+  }
+  svg += '</svg>';
+  return svg;
+};
+
+AR.Marker = function (id, corners, hammingDistance) {
+  this.id = id;
+  this.corners = corners;
+  this.hammingDistance = hammingDistance;
+};
+
+AR.Detector = function (config) {
+  config = config || {};
+  this.grey = new CV.Image();
+  this.thres = new CV.Image();
+  this.homography = new CV.Image();
+  this.binary = [];
+  this.contours = [];
+  this.polys = [];
+  this.candidates = [];
+  config.dictionaryName = config.dictionaryName || 'ARUCO_MIP_36h12';
+  this.dictionary = new AR.Dictionary(config.dictionaryName);
+  this.dictionary.tau = config.maxHammingDistance != null ? config.maxHammingDistance : this.dictionary.tau;
+};
+
+AR.Detector.prototype.detectImage = function (width, height, data) {
+  return this.detect({
+    width: width,
+    height: height,
+    data: data
+  });
+};
+
+AR.Detector.prototype.detectStreamInit = function (width, height, callback) {
+  this.streamConfig = {};
+  this.streamConfig.width = width;
+  this.streamConfig.height = height;
+  this.streamConfig.imageSize = width * height * 4; //provided image must be a sequence of rgba bytes (4 bytes represent a pixel)
+  this.streamConfig.index = 0;
+  this.streamConfig.imageData = new Uint8ClampedArray(this.streamConfig.imageSize);
+  this.streamConfig.callback = callback || function (image, markerList) {};
+};
+
+//accept data chunks of different sizes
+AR.Detector.prototype.detectStream = function (data) {
+  for (var i = 0; i < data.length; i++) {
+    this.streamConfig.imageData[this.streamConfig.index] = data[i];
+    this.streamConfig.index = (this.streamConfig.index + 1) % this.streamConfig.imageSize;
+    if (this.streamConfig.index == 0) {
+      var image = {
+        width: this.streamConfig.width,
+        height: this.streamConfig.height,
+        data: this.streamConfig.imageData
+      };
+      var markerList = this.detect(image);
+      this.streamConfig.callback(image, markerList);
+    }
+  }
+};
+
+AR.Detector.prototype.detectMJPEGStreamInit = function (width, height, callback, decoderFn) {
+  this.mjpeg = {
+    decoderFn: decoderFn,
+    chunks: [],
+    SOI: [0xff, 0xd8],
+    EOI: [0xff, 0xd9]
+  };
+  this.detectStreamInit(width, height, callback);
+};
+
+AR.Detector.prototype.detectMJPEGStream = function (chunk) {
+  var eoiPos = chunk.findIndex(function (element, index, array) {
+    return this.mjpeg.EOI[0] == element && array.length > index + 1 && this.mjpeg.EOI[1] == array[index + 1];
+  });
+  var soiPos = chunk.findIndex(function (element, index, array) {
+    return this.mjpeg.SOI[0] == element && array.length > index + 1 && this.mjpeg.SOI[1] == array[index + 1];
+  });
+
+  if (eoiPos === -1) {
+    this.mjpeg.chunks.push(chunk);
+  } else {
+    var part1 = chunk.slice(0, eoiPos + 2);
+    if (part1.length) {
+      this.mjpeg.chunks.push(part1);
+    }
+    if (this.mjpeg.chunks.length) {
+      var jpegImage = this.mjpeg.chunks.flat();
+      var rgba = this.mjpeg.decoderFn(jpegImage);
+      this.detectStream(rgba);
+    }
+    this.mjpeg.chunks = [];
+  }
+  if (soiPos > -1) {
+    this.mjpeg.chunks = [];
+    this.mjpeg.chunks.push(chunk.slice(soiPos));
+  }
+};
+
+AR.Detector.prototype.detect = function (image) {
+  CV.grayscale(image, this.grey);
+  CV.adaptiveThreshold(this.grey, this.thres, 2, 7);
+
+  this.contours = CV.findContours(this.thres, this.binary);
+  //Scale Fix: https://stackoverflow.com/questions/35936397/marker-detection-on-paper-sheet-using-javascript
+  //this.candidates = this.findCandidates(this.contours, image.width * 0.20, 0.05, 10);
+  this.candidates = this.findCandidates(this.contours, image.width * 0.01, 0.05, 10);
+  this.candidates = this.clockwiseCorners(this.candidates);
+  this.candidates = this.notTooNear(this.candidates, 10);
+
+  return this.findMarkers(this.grey, this.candidates, 49);
+};
+
+AR.Detector.prototype.findCandidates = function (contours, minSize, epsilon, minLength) {
+  var candidates = [],
+    len = contours.length,
+    contour, poly, i;
+
+  this.polys = [];
+
+  for (i = 0; i < len; ++i) {
+    contour = contours[i];
+
+    if (contour.length >= minSize) {
+      poly = CV.approxPolyDP(contour, contour.length * epsilon);
+
+      this.polys.push(poly);
+
+      if ((4 === poly.length) && (CV.isContourConvex(poly))) {
+
+        if (CV.minEdgeLength(poly) >= minLength) {
+          candidates.push(poly);
+        }
+      }
+    }
+  }
+
+  return candidates;
+};
+
+AR.Detector.prototype.clockwiseCorners = function (candidates) {
+  var len = candidates.length,
+    dx1, dx2, dy1, dy2, swap, i;
+
+  for (i = 0; i < len; ++i) {
+    dx1 = candidates[i][1].x - candidates[i][0].x;
+    dy1 = candidates[i][1].y - candidates[i][0].y;
+    dx2 = candidates[i][2].x - candidates[i][0].x;
+    dy2 = candidates[i][2].y - candidates[i][0].y;
+
+    if ((dx1 * dy2 - dy1 * dx2) < 0) {
+      swap = candidates[i][1];
+      candidates[i][1] = candidates[i][3];
+      candidates[i][3] = swap;
+    }
+  }
+
+  return candidates;
+};
+
+AR.Detector.prototype.notTooNear = function (candidates, minDist) {
+  var notTooNear = [],
+    len = candidates.length,
+    dist, dx, dy, i, j, k;
+
+  for (i = 0; i < len; ++i) {
+
+    for (j = i + 1; j < len; ++j) {
+      dist = 0;
+
+      for (k = 0; k < 4; ++k) {
+        dx = candidates[i][k].x - candidates[j][k].x;
+        dy = candidates[i][k].y - candidates[j][k].y;
+
+        dist += dx * dx + dy * dy;
+      }
+
+      if ((dist / 4) < (minDist * minDist)) {
+
+        if (CV.perimeter(candidates[i]) < CV.perimeter(candidates[j])) {
+          candidates[i].tooNear = true;
+        } else {
+          candidates[j].tooNear = true;
+        }
+      }
+    }
+  }
+
+  for (i = 0; i < len; ++i) {
+    if (!candidates[i].tooNear) {
+      notTooNear.push(candidates[i]);
+    }
+  }
+
+  return notTooNear;
+};
+
+AR.Detector.prototype.findMarkers = function (imageSrc, candidates, warpSize) {
+  var markers = [],
+    len = candidates.length,
+    candidate, marker, i;
+
+  for (i = 0; i < len; ++i) {
+    candidate = candidates[i];
+
+    CV.warp(imageSrc, this.homography, candidate, warpSize);
+
+    CV.threshold(this.homography, this.homography, CV.otsu(this.homography));
+
+    marker = this.getMarker(this.homography, candidate);
+    if (marker) {
+      markers.push(marker);
+    }
+  }
+
+  return markers;
+};
+
+AR.Detector.prototype.getMarker = function (imageSrc, candidate) {
+  var markSize = this.dictionary.markSize;
+  var width = (imageSrc.width / markSize) >>> 0,
+    minZero = (width * width) >> 1,
+    bits = [],
+    rotations = [],
+    square, inc, i, j;
+
+  for (i = 0; i < markSize; ++i) {
+    inc = (0 === i || (markSize - 1) === i) ? 1 : (markSize - 1);
+
+    for (j = 0; j < markSize; j += inc) {
+      square = {
+        x: j * width,
+        y: i * width,
+        width: width,
+        height: width
+      };
+      if (CV.countNonZero(imageSrc, square) > minZero) {
+        return null;
+      }
+    }
+  }
+
+  for (i = 0; i < markSize - 2; ++i) {
+    bits[i] = [];
+
+    for (j = 0; j < markSize - 2; ++j) {
+      square = {
+        x: (j + 1) * width,
+        y: (i + 1) * width,
+        width: width,
+        height: width
+      };
+
+      bits[i][j] = CV.countNonZero(imageSrc, square) > minZero ? 1 : 0;
+    }
+  }
+
+  rotations[0] = bits;
+
+  var foundMin = null;
+  var rot = 0;
+  for (i = 0; i < 4; i++) {
+    var found = this.dictionary.find(rotations[i]);
+    if (found && (foundMin === null || found.distance < foundMin.distance)) {
+      foundMin = found;
+      rot = i;
+      if (foundMin.distance === 0)
+        break;
+    }
+    rotations[i + 1] = this.rotate(rotations[i]);
+  }
+
+  if (foundMin)
+    return new AR.Marker(foundMin.id, this.rotate2(candidate, 4 - rot), foundMin.distance);
+
+  return null;
+};
+
+AR.Detector.prototype.rotate = function (src) {
+  var dst = [],
+    len = src.length,
+    i, j;
+
+  for (i = 0; i < len; ++i) {
+    dst[i] = [];
+    for (j = 0; j < src[i].length; ++j) {
+      dst[i][j] = src[src[i].length - j - 1][i];
+    }
+  }
+
+  return dst;
+};
+
+AR.Detector.prototype.rotate2 = function (src, rotation) {
+  var dst = [],
+    len = src.length,
+    i;
+
+  for (i = 0; i < len; ++i) {
+    dst[i] = src[(rotation + i) % len];
+  }
+
+  return dst;
+};
+
+/*
+By downloading, copying, installing or using the software you agree to this
+license. If you do not agree to this license, do not download, install,
+copy or use the software.
+                          License Agreement
+               For Open Source Computer Vision Library
+                       (3-clause BSD License)
+Copyright (C) 2013, OpenCV Foundation, all rights reserved.
+Third party copyrights are property of their respective owners.
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+  * Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+  * Neither the names of the copyright holders nor the names of the contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+This software is provided by the copyright holders and contributors "as is" and
+any express or implied warranties, including, but not limited to, the implied
+warranties of merchantability and fitness for a particular purpose are
+disclaimed. In no event shall copyright holders or contributors be liable for
+any direct, indirect, incidental, special, exemplary, or consequential damages
+(including, but not limited to, procurement of substitute goods or services;
+loss of use, data, or profits; or business interruption) however caused
+and on any theory of liability, whether in contract, strict liability,
+or tort (including negligence or otherwise) arising in any way out of
+the use of this software, even if advised of the possibility of such damage.
+*/
+
+//Dictionary extracted from https://github.com/opencv/opencv_contrib/blob/4.x/modules/aruco/src/predefined_dictionaries.hpp
+
+var AR = this.AR || require('../aruco').AR;
+AR.DICTIONARIES['ARUCO_4X4_1000'] = {
+  nBits: 16,
+  tau: null,
+  codeList: [[181,50],[15,154],[51,45],[153,70],[84,158],[121,205],[158,46],[196,242],[254,218],[207,86],[249,145],[17,167],[14,183],[42,15],[36,177],[38,62],[70,101],[102,0],[108,94],[118,175],[134,139],[176,43],[204,213],[221,130],[254,71],[148,113],[172,228],[165,84],[33,35],[52,111],[68,21],[87,178],[158,207],[240,203],[8,174],[9,41],[24,117],[4,255],[13,246],[28,90],[23,24],[42,40],[50,140],[56,178],[36,232],[46,235],[45,63],[75,100],[80,46],[80,19],[81,148],[85,104],[93,65],[95,151],[104,1],[104,103],[97,36],[97,233],[107,18],[111,229],[103,223],[126,27],[128,160],[131,68],[139,162],[147,122],[132,108],[133,42],[133,156],[156,137],[159,161],[187,124],[188,4],[182,91],[191,200],[183,171],[202,31],[201,98],[217,88],[211,213],[204,152],[199,160],[197,55],[233,93],[249,37],[251,187],[238,42],[247,77],[53,117],[138,173],[118,23],[10,207],[6,75],[45,193],[73,216],[67,244],[79,54],[79,211],[105,228],[112,199],[122,110],[180,234],[237,79],[252,231],[254,166],[0,37],[0,67],[10,136],[10,134],[2,111],[0,28],[0,151],[8,55],[10,49],[9,198],[11,1],[9,251],[11,88],[16,130],[24,45],[16,120],[16,115],[18,116],[18,177],[26,249],[19,6],[12,14],[12,241],[4,51],[12,159],[14,242],[14,253],[7,76],[15,164],[7,47],[5,181],[15,145],[7,219],[30,228],[20,57],[29,128],[21,200],[31,139],[21,186],[29,177],[32,128],[40,233],[34,162],[40,83],[42,240],[34,247],[41,64],[33,70],[41,185],[43,156],[43,178],[56,202],[56,46],[48,7],[56,231],[58,73],[58,101],[50,93],[59,136],[57,29],[59,211],[38,71],[39,128],[47,170],[45,20],[37,222],[37,83],[47,119],[52,72],[60,168],[60,65],[52,13],[52,251],[54,154],[61,224],[53,106],[61,9],[61,237],[63,196],[63,108],[55,206],[61,92],[61,118],[55,176],[63,23],[63,255],[72,229],[66,104],[74,45],[65,96],[73,81],[65,221],[75,223],[88,79],[90,72],[88,22],[80,93],[90,250],[90,181],[81,35],[91,138],[89,25],[81,53],[76,105],[70,193],[78,11],[68,95],[78,89],[77,131],[77,125],[71,216],[71,115],[92,133],[94,68],[86,43],[92,187],[85,195],[95,110],[95,235],[93,18],[85,94],[98,112],[98,21],[97,194],[107,32],[99,69],[107,92],[107,91],[120,12],[122,207],[120,127],[121,128],[113,229],[113,116],[121,182],[113,211],[123,51],[100,106],[102,168],[110,167],[110,145],[101,34],[109,203],[103,141],[109,49],[126,128],[126,226],[126,141],[116,210],[124,50],[126,53],[117,171],[119,5],[127,43],[125,218],[127,146],[128,117],[128,243],[129,166],[137,237],[129,252],[152,166],[154,32],[145,67],[153,249],[145,147],[155,212],[132,9],[132,107],[134,196],[142,100],[134,26],[133,78],[141,203],[133,103],[133,175],[133,215],[135,179],[156,225],[156,242],[148,23],[149,0],[149,162],[157,35],[159,98],[157,82],[149,218],[160,197],[170,205],[162,216],[162,87],[169,61],[169,87],[171,82],[163,54],[163,89],[176,244],[184,18],[176,191],[178,157],[187,237],[185,114],[185,150],[164,195],[172,210],[174,177],[165,130],[175,101],[165,123],[175,250],[180,100],[188,98],[180,129],[182,160],[190,238],[190,13],[188,217],[190,248],[181,40],[183,9],[183,210],[192,234],[192,25],[192,253],[200,211],[202,90],[193,77],[201,180],[193,87],[195,152],[195,29],[216,128],[216,239],[218,43],[208,30],[209,5],[211,173],[219,167],[196,201],[204,120],[205,69],[197,11],[207,207],[220,172],[212,2],[220,99],[212,39],[212,245],[214,120],[222,184],[221,230],[213,93],[221,189],[223,29],[226,202],[234,107],[224,180],[226,56],[226,212],[227,34],[225,216],[240,3],[242,204],[248,246],[241,73],[243,234],[241,156],[249,245],[241,59],[236,141],[238,201],[230,15],[228,247],[231,96],[239,232],[237,178],[229,21],[239,209],[244,134],[252,1],[246,195],[244,124],[252,147],[245,66],[253,152],[245,61],[2,189],[0,225],[2,226],[2,174],[8,120],[0,116],[8,158],[8,209],[8,125],[10,50],[10,222],[2,81],[1,162],[3,128],[11,131],[11,75],[11,39],[11,239],[9,182],[9,89],[9,147],[11,248],[3,217],[3,241],[16,196],[24,171],[26,160],[26,4],[26,108],[26,174],[18,137],[16,23],[26,243],[25,64],[17,2],[17,43],[17,207],[27,34],[19,46],[17,21],[19,187],[12,32],[12,201],[12,220],[12,54],[6,20],[6,114],[13,97],[5,13],[13,143],[15,224],[15,73],[7,133],[5,144],[13,51],[15,150],[15,118],[20,96],[28,141],[20,218],[28,115],[30,148],[30,186],[22,217],[30,61],[22,251],[29,233],[29,254],[31,159],[40,139],[32,175],[34,14],[34,169],[42,141],[42,163],[42,239],[40,144],[40,59],[42,88],[34,51],[33,160],[33,2],[33,165],[33,199],[43,3],[35,103],[41,48],[41,210],[43,25],[43,155],[43,151],[56,40],[56,165],[58,134],[50,1],[56,159],[50,210],[58,153],[58,213],[57,232],[59,193],[51,67],[59,231],[49,154],[51,144],[59,158],[36,196],[44,74],[44,173],[44,207],[44,103],[38,234],[46,229],[44,112],[46,18],[46,209],[46,57],[37,100],[37,231],[47,204],[45,188],[45,113],[37,213],[37,155],[39,16],[47,124],[39,242],[39,58],[47,182],[39,211],[47,179],[39,31],[60,75],[54,192],[54,238],[62,233],[52,184],[60,20],[60,82],[52,114],[52,126],[52,191],[62,113],[62,83],[61,140],[53,162],[53,46],[53,45],[55,172],[53,112],[55,250],[63,241],[63,219],[72,196],[72,233],[74,194],[74,65],[66,235],[72,19],[74,216],[66,253],[74,23],[73,99],[67,110],[65,58],[73,177],[65,61],[75,146],[75,155],[67,63],[88,34],[80,170],[88,39],[82,200],[82,132],[82,10],[90,15],[88,152],[88,92],[80,219],[80,247],[90,244],[81,236],[81,66],[81,13],[91,3],[83,235],[81,118],[89,113],[81,147],[83,249],[91,179],[83,151],[76,76],[68,75],[76,35],[70,140],[78,39],[70,144],[78,212],[69,206],[69,229],[69,39],[79,193],[71,5],[69,52],[69,114],[92,200],[92,14],[84,235],[86,137],[86,67],[94,231],[92,112],[84,178],[94,121],[86,243],[93,163],[93,242],[85,29],[93,157],[87,252],[87,210],[95,115],[104,45],[104,195],[104,135],[106,74],[98,105],[96,185],[104,255],[106,220],[106,218],[106,62],[106,81],[106,49],[98,215],[97,204],[107,130],[107,227],[105,58],[97,158],[97,149],[97,117],[105,95],[105,55],[99,218],[112,2],[120,99],[112,79],[114,202],[122,173],[112,123],[122,20],[122,249],[122,211],[122,187],[121,226],[113,41],[123,103],[113,208],[121,57],[115,48],[115,185],[115,83],[115,255],[108,136],[100,9],[108,67],[102,6],[102,131],[100,176],[100,218],[110,159],[103,200],[111,238],[109,59],[111,210],[116,128],[124,171],[126,104],[126,2],[124,156],[116,54],[124,17],[126,222],[126,182],[118,219],[125,196],[125,138],[117,109],[119,136],[119,32],[119,65],[117,56],[117,190],[125,155],[119,87],[136,40],[128,172],[136,13],[136,103],[130,78],[138,161],[130,43],[128,24],[136,249],[128,157],[138,156],[130,49],[138,117],[130,151],[129,9],[129,235],[129,7],[139,40],[139,172],[131,46],[131,229],[129,80],[137,50],[139,122],[139,150],[131,125],[144,135],[154,252],[146,245],[145,170],[147,65],[147,37],[155,235],[153,52],[145,247],[155,218],[147,86],[132,66],[140,129],[140,79],[134,72],[134,166],[142,3],[134,227],[134,111],[142,175],[132,94],[132,119],[134,250],[142,30],[142,55],[135,10],[143,138],[143,38],[135,33],[135,13],[133,114],[135,62],[156,67],[158,97],[148,88],[148,248],[156,50],[148,118],[148,177],[148,221],[148,155],[156,219],[158,156],[158,210],[150,25],[158,177],[149,105],[159,109],[151,43],[149,182],[149,185],[157,61],[157,87],[168,236],[168,37],[162,172],[162,2],[170,102],[170,143],[170,231],[168,48],[168,122],[168,246],[168,147],[162,20],[170,52],[162,114],[170,242],[162,241],[161,64],[169,10],[161,38],[169,197],[169,207],[161,52],[169,18],[161,250],[171,152],[163,247],[176,6],[176,69],[184,141],[178,132],[184,240],[184,85],[178,118],[186,145],[178,113],[185,192],[185,66],[185,42],[179,140],[179,202],[187,102],[179,15],[177,218],[187,20],[187,246],[179,19],[164,104],[172,44],[172,161],[172,235],[172,199],[164,103],[166,192],[174,224],[166,35],[173,232],[165,204],[167,236],[173,124],[165,26],[165,145],[173,25],[165,151],[180,109],[190,203],[188,58],[188,245],[190,189],[190,243],[181,37],[181,143],[183,104],[191,228],[189,254],[189,157],[181,245],[181,243],[191,176],[183,90],[191,62],[183,57],[191,213],[183,29],[191,53],[183,127],[200,1],[192,165],[194,130],[200,189],[194,252],[202,145],[194,91],[201,68],[193,42],[195,192],[201,122],[193,185],[201,117],[193,247],[203,177],[208,108],[216,135],[208,175],[218,196],[210,12],[218,9],[208,48],[216,148],[208,58],[208,182],[208,117],[210,118],[218,93],[218,53],[210,23],[217,2],[211,232],[211,229],[209,154],[209,246],[209,81],[219,20],[211,62],[211,211],[196,96],[204,167],[198,66],[198,71],[206,231],[196,92],[204,29],[204,53],[198,188],[205,168],[197,12],[197,228],[197,194],[205,45],[205,89],[205,149],[197,147],[199,95],[212,197],[222,136],[214,36],[222,236],[214,226],[222,198],[222,35],[220,220],[220,26],[212,17],[222,84],[214,148],[222,157],[221,129],[213,165],[215,172],[215,102],[223,169],[213,220],[221,31],[223,240],[226,72],[226,232],[226,7],[224,93],[234,245],[235,38],[235,237],[225,82],[225,126],[233,219],[248,6],[240,238],[248,161],[250,0],[250,194],[240,155],[250,244],[250,60],[242,252],[242,189],[242,147],[241,96],[249,236],[241,70],[249,225],[243,72],[243,174],[243,193],[243,139],[243,167],[241,115],[241,151],[243,244],[251,50],[228,7],[230,77],[236,85],[237,192],[237,133],[239,162],[231,78],[229,213],[239,80],[244,34],[244,137],[244,41],[246,106],[254,11],[254,111],[244,149],[244,53],[244,31],[246,176],[245,232],[245,197],[253,35],[255,192],[247,204],[247,233],[245,188],[253,246],[245,217],[253,151],[253,63],[255,156],[255,90],[247,254],[255,17],[247,191]]
+};
+</script>
+<script>/* 키오스크 연습 기계 (12/3) — «어르신 도우미» · «키오스크 교실» 두 앱이 같이 씀
+   - 상표 · 로고 없는 연습용 가게 · 결제는 그림만(카드 번호 · 개인 정보 안 받음)
+   - 화면 기준: 국가 «무인정보단말기 UI 가이드»(그림 + 글자 · 처음으로 늘 보이기 · 단계 표시 · 시간 재촉 없음)
+   - 난이도 easy(메뉴 적게 · 옵션 없음) / normal / real(광고 첫 화면 · 더 사라는 화면 · 품절 · 시간 제한 켤 수 있음)
+   - 모드 f = 따라 하기(누를 곳 반짝 + 목소리) / s = 혼자 하기(주문서 · 틀리면 주문서 → 두 번째부터 반짝)
+   - 화면 글자는 tr() 로 «한국어 + 모국어(작게)» — 번역표 KZ.lang(표)로 넣음(키 = 한국어 글) */
+'use strict';
+const KZ = (() => {
+  const CFG = { snd: true, vol: 1 };
+  let SAY = {}, L = null;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tr = ko => L && L[ko] ? `${esc(ko)}<span class="ml">${esc(L[ko])}</span>` : esc(ko);
+  const won = n => n.toLocaleString('ko-KR') + '원';
+
+  /* ── 소리 ── */
+  let au = null, q = [], AC = null;
+  function vstop() { q = []; if (au) { au.onended = au.onerror = null; try { au.pause() } catch (e) { } au = null } }
+  function vplay(ids) { vstop(); if (!CFG.snd) return; q = ids.filter(Boolean); vnext() }
+  function vnext() { const id = q.shift(); if (!id) return; const a = new Audio('voice/' + id + '.mp3'); a.volume = CFG.vol; au = a; a.onended = a.onerror = () => { if (au === a) vnext() }; a.play().catch(() => { }) }
+  function beep(f = 880, d = .07, v = .12) {
+    if (!CFG.snd) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain();
+      o.frequency.value = f; g.gain.setValueAtTime(v * CFG.vol, AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d);
+      o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + d + .02)
+    } catch (e) { }
+  }
+  const chime = () => { beep(660, .12); setTimeout(() => beep(880, .12), 120); setTimeout(() => beep(1175, .22), 240) };
+
+  /* ── 가게 · 메뉴 ── */
+  const OPTS = {
+    temp: { t: '따뜻하게? 차갑게?', say: 'k_temp', ch: [['따뜻하게', 'HOT', 0], ['차갑게', 'ICE', 0]] },
+    size: { t: '크기를 골라 주세요', say: 'k_size', ch: [['보통', '', 0], ['크게', '+500원', 500]] },
+    amt: { t: '양을 골라 주세요', say: 'k_amt', ch: [['보통', '', 0], ['곱빼기', '+1,000원', 1000]] },
+    spicy: { t: '맵기를 골라 주세요', say: 'k_spicy', ch: [['순한 맛', '', 0], ['매운 맛', '', 0]] },
+    set: { t: '세트로 드릴까요?', say: 'k_set', ch: [['단품', '버거만', 0], ['세트', '버거 + 사이드 + 음료 · +2,000원', 2000]] },
+    side: { t: '세트 사이드를 골라 주세요', say: 'k_side', ch: [['감자튀김', '', 0], ['치즈스틱', '+500원', 500], ['샐러드', '', 0]] },
+    drink: { t: '세트 음료를 골라 주세요', say: 'k_drink', ch: [['콜라', '', 0], ['사이다', '', 0], ['오렌지주스', '+500원', 500]] },
+  };
+  const I = (n, p, e, u, o, x = {}) => Object.assign({ n, p, e, u, o: o || [] }, x);
+  const MACH = {
+    burger: {
+      kind: 'food', name: '햄버거 가게 주문', sub: '세트 · 사이드 · 음료 고르기', icon: '🍔', color: '#B8322A', dark: '#86221C', shop: '든든버거',
+      menu: {
+        '버거': [I('불고기버거', 4500, '🍔', '개', ['set']), I('치킨버거', 5000, '🍔', '개', ['set']), I('새우버거', 5000, '🍤', '개', ['set']), I('치즈버거', 4500, '🍔', '개', ['set'])],
+        '사이드': [I('감자튀김', 2000, '🍟', '개'), I('치즈스틱', 2500, '🧀', '개'), I('너겟', 2500, '🍗', '개', [], { sold: 1 }), I('아이스크림', 1500, '🍦', '개')],
+        '음료': [I('콜라', 1500, '🥤', '잔'), I('사이다', 1500, '🥤', '잔'), I('오렌지주스', 2000, '🍊', '잔'), I('생수', 1000, '💧', '병')],
+      },
+      up: { t: '이 메뉴는 어떠세요?', always: 1, ch: [['아이스크림', '+1,500원'], ['치즈스틱', '+2,500원'], ['선택 안 함', '']] },
+    },
+    cafe: {
+      kind: 'food', name: '카페 주문', sub: '커피 · 차 · 빵', icon: '☕', color: '#7A5230', dark: '#553820', shop: '햇살 카페',
+      menu: {
+        '커피': [I('아메리카노', 3000, '☕', '잔', ['temp', 'size']), I('카페라테', 3500, '☕', '잔', ['temp', 'size']), I('바닐라라테', 4000, '🥛', '잔', ['temp', 'size']), I('카푸치노', 3500, '☕', '잔', ['temp', 'size'])],
+        '차 · 음료': [I('유자차', 3500, '🍋', '잔', ['temp', 'size']), I('쌍화차', 4000, '🍵', '잔', ['size']), I('생강차', 3500, '🍵', '잔', ['temp', 'size']), I('딸기주스', 4500, '🍓', '잔', ['size'], { sold: 1 })],
+        '빵': [I('카스텔라', 2500, '🍰', '개'), I('크루아상', 3000, '🥐', '개'), I('단팥빵', 2000, '🍞', '개'), I('쿠키', 1500, '🍪', '개')],
+      },
+      up: { t: '함께 드시면 좋아요', ch: [['카스텔라', '+2,500원'], ['쿠키', '+1,500원'], ['선택 안 함', '']] },
+    },
+    meal: {
+      kind: 'food', name: '식당 · 분식 주문', sub: '국수 · 김밥 · 떡볶이 · 식혜', icon: '🍜', color: '#C8551F', dark: '#963C12', shop: '다 함께 분식',
+      menu: {
+        '국수 · 밥': [I('잔치국수', 5000, '🍜', '그릇', ['amt']), I('칼국수', 7000, '🍜', '그릇', ['amt']), I('비빔밥', 8000, '🍚', '그릇'), I('된장찌개', 8000, '🍲', '그릇')],
+        '분식': [I('김밥', 3000, '🍙', '줄'), I('떡볶이', 4000, '🌶️', '인분', ['spicy']), I('만두', 5000, '🥟', '접시', [], { sold: 1 }), I('어묵', 3000, '🍢', '개')],
+        '음료 · 떡': [I('식혜', 2000, '🥤', '개'), I('수정과', 2000, '🍵', '개'), I('인절미', 3000, '🍡', '개'), I('생수', 1000, '💧', '병')],
+      },
+      up: { t: '같이 드시면 좋아요', ch: [['어묵', '+3,000원'], ['식혜', '+2,000원'], ['선택 안 함', '']] },
+    },
+    hosp: { kind: 'hosp', name: '병원 접수 · 수납', sub: '생년월일로 접수 · 진료비 내기', icon: '🏥', color: '#2A7FB8', dark: '#1C5D88', shop: '튼튼병원 무인 접수' },
+    tick: { kind: 'tick', name: '기차 · 버스표', sub: '표 사기 · 자리 고르기', icon: '🚆', color: '#2F4A8A', dark: '#1F3262', shop: '승차권 자동 발매기' },
+  };
+  const DEPTS = [['내과', '감기 · 배 아픔', '🩺'], ['정형외과', '뼈 · 관절', '🦴'], ['안과', '눈', '👁️'], ['치과', '이', '🦷'], ['이비인후과', '귀 · 코 · 목', '👂'], ['피부과', '피부', '🧴']];
+  const DESTS = ['부산', '대전', '대구', '광주', '강릉', '전주'];
+  const BASE = { 부산: 48000, 대전: 21000, 대구: 38000, 광주: 42000, 강릉: 27000, 전주: 33000 };
+  const TIMES = [['09:00', 12], ['10:30', 5], ['13:00', 20], ['15:30', 8], ['18:00', 3]];
+  const PPL = [['어른', '만 13세 이상', 1], ['어린이', '만 6~12세', .5], ['경로', '만 65세 이상', .7]];
+  const itemOf = (m, n) => { for (const t in m.menu) { const x = m.menu[t].find(i => i.n === n); if (x) return Object.assign({ tab: t }, x) } return null };
+  const optKeys = (it, a) => { const o = (it.o || []).slice(); if (o[0] === 'set' && a.set === '세트') o.push('side', 'drink'); return o };
+  const dayStr = k => { const d = new Date(Date.now() + k * 864e5); return `${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})` };
+  const tickPrice = (s, cnt) => { const b = BASE[s.to] * (s.kind === '고속버스' ? .6 : 1); return PPL.reduce((t, [n, , r]) => t + Math.round(b * r / 100) * 100 * (cnt[n] || 0), 0) };
+  const pplText = c => PPL.filter(([n]) => c[n]).map(([n]) => `${n} ${c[n]}명`).join(' · ');
+
+  /* ── 단계 만들기 ── */
+  const PAY = { t: 'choice', say: 'k_pay', title: '어떻게 계산할까요?', tgt: '카드', cols: 1, ch: [['카드', '카드 결제', '신용카드 · 체크카드', '💳'], ['현금', '현금 결제', '카운터에서 내요', '💵'], ['쿠폰', '모바일 쿠폰', '', '📱']] };
+  const CARD = { t: 'card', say: 'k_insert', seq: ['insert', 'remove'] };
+  const RC = s => ({ t: 'choice', say: 'k_receipt', title: '영수증을 받을까요?', key: 'rc', tgt: s.rc, ch: [['받기', '받을게요', '', '🧾'], ['안 받기', '안 받을게요', '', '🙅']] });
+  const START = lv => ({ t: lv === 'real' ? 'ad' : 'tap', say: 'k_start', tgt: 'start' });
+  const BUILD = {
+    food(s, m, lv) {
+      const it = itemOf(m, s.item), a = [START(lv),
+      { t: 'choice', say: 'k_eat', title: '어디에서 드세요?', key: 'eat', tgt: s.eat, ch: [['매장', '먹고 가기', '매장에서 먹어요', '🍽️'], ['포장', '포장하기', '가지고 가요', '🛍️']] },
+      { t: 'menu', say: lv === 'easy' ? 'k_menu_e' : 'k_menu', tgt: s.item }];
+      if (lv !== 'easy') optKeys(it, s).forEach(k => a.push({ t: 'opt', key: k, say: OPTS[k].say, tgt: s[k] }));
+      if (m.up && lv !== 'easy' && (m.up.always || lv === 'real')) a.push({ t: 'up', say: 'k_up', tgt: '선택 안 함' });
+      a.push({ t: 'qty', say: 'k_qty', seq: [...Array(s.qty - 1).fill('+'), '담기'] }, { t: 'cart', say: 'k_cart', tgt: '결제하기' }, PAY, CARD);
+      if (lv !== 'easy') a.push(RC(s));
+      a.push({ t: 'done', say: 'k_num', msg: '주문이 끝났습니다', what: '번호표' });
+      return a
+    },
+    hosp(s, m, lv) {
+      const a = [START(lv), { t: 'choice', say: 'k_h_menu', title: '무엇을 하시겠어요?', tgt: s.job, cols: 1, ch: [['접수', '진료 접수', '진료받으러 왔어요', '📋'], ['수납', '진료비 내기', '진료가 끝났어요', '💰'], ['처방전', '처방전 다시 받기', '', '📄'], ['서류', '서류 떼기', '진단서 · 확인서', '🗂️']] }];
+      if (s.job === '접수') a.push({ t: 'choice', say: 'k_h_first', title: '이 병원에 와 본 적 있어요?', key: 'visit', tgt: s.visit, ch: [['처음', '처음 왔어요', '', '🆕'], ['다시', '다시 왔어요', '전에 와 봤어요', '🔁']] });
+      a.push({ t: 'keypad', say: 'k_h_birth', title: '생년월일 6자리를 눌러 주세요', seq: [...s.birth, '확인'] }, { t: 'confirm', say: 'k_h_name', tgt: '예' });
+      if (s.job === '접수') a.push({ t: 'choice', say: 'k_h_dept', title: '진료과를 골라 주세요', tgt: s.dept, ch: DEPTS.map(d => [d[0], d[0], d[1], d[2]]) }, { t: 'done', say: 'k_h_done', msg: '접수가 끝났습니다', what: '번호표' });
+      else { a.push({ t: 'fee', say: 'k_fee', tgt: '결제하기' }, PAY, CARD); if (lv !== 'easy') a.push(RC(s)); a.push({ t: 'done', say: 'k_h_paid', msg: '수납이 끝났습니다', what: '처방전' }) }
+      return a
+    },
+    tick(s, m, lv) {
+      const a = [START(lv),
+      { t: 'choice', say: 'k_t_menu', title: '무엇을 하시겠어요?', tgt: '사기', cols: 1, ch: [['사기', '승차권 사기', '오늘 · 내일 표', '🎫'], ['찾기', '예매한 표 찾기', '', '🔎'], ['환불', '표 바꾸기 · 환불', '', '↩️']] },
+      { t: 'choice', say: 'k_t_to', title: '어디로 가세요? (출발: 서울)', key: 'to', tgt: s.to, cols: 3, ch: DESTS.map(d => [d, d, '', '']) },
+      { t: 'choice', say: 'k_t_day', title: '언제 가세요?', tgt: s.day, ch: [['오늘', '오늘', dayStr(0), '📅'], ['내일', '내일', dayStr(1), '📅']] },
+      { t: 'choice', say: 'k_t_time', title: '출발 시간을 골라 주세요', tgt: s.time, ch: TIMES.map(([t, n]) => [t, t + ' 출발', `남은 자리 ${n}석`, '🕘']) },
+      { t: 'people', say: 'k_t_people', want: s.ppl }];
+      if (lv !== 'easy') a.push({ t: 'choice', say: 'k_t_seat', title: '어떤 자리로 할까요?', tgt: s.seat, cols: 1, ch: [['창가', '창가 자리', '창문 옆', '🪟'], ['통로', '통로 자리', '나가기 편해요', '🚶'], ['아무 곳', '아무 곳이나', '자동으로 골라 줘요', '🎲']] });
+      a.push({ t: 'fee', say: 'k_fee', tgt: '결제하기' }, PAY, CARD, { t: 'done', say: 'k_t_done', msg: '승차권이 나왔습니다', what: '승차권' });
+      return a
+    },
+  };
+
+  /* ── 주문서 ── */
+  function orderLines(m, s) {
+    if (m.kind === 'food') {
+      const it = itemOf(m, s.item), opt = optKeys(it, s).map(k => s[k]).join(' · ');
+      return [`${it.e} ${s.item}${opt ? ` (${opt})` : ''} · ${s.qty}${it.u}`, s.eat === '매장' ? '🍽️ 매장에서 먹어요' : '🛍️ 포장해요', '💳 카드로 내요', s.rc === '받기' ? '🧾 영수증 받아요' : '🧾 영수증 안 받아요']
+    }
+    if (m.kind === 'hosp') return s.job === '접수'
+      ? [`📋 진료 접수 · ${s.visit === '처음' ? '처음 왔어요' : '다시 왔어요'}`, `🎂 생년월일 ${s.birth}`, `🙂 이름 ${s.name}`, `🏥 ${s.dept}`]
+      : ['💰 진료비 내기', `🎂 생년월일 ${s.birth}`, `🙂 이름 ${s.name}`, '💳 카드로 내요', s.rc === '받기' ? '🧾 영수증 받아요' : '🧾 영수증 안 받아요'];
+    return [`🎫 ${s.kind}표 · 서울 → ${s.to}`, `📅 ${s.day} ${s.time} 출발`, `👥 ${pplText(s.ppl)}`, `💺 ${s.seat === '아무 곳' ? '아무 자리나' : s.seat + ' 자리'}`, '💳 카드로 내요']
+  }
+
+  /* ── 화면 그리기 ── */
+  const btn = (v, label, sub, ico, cls = '') => `<button class="kb ${cls}" data-v="${esc(v)}">${ico ? `<span class="ki">${ico}</span>` : ''}<b>${tr(label)}</b>${sub ? `<small>${tr(sub)}</small>` : ''}</button>`;
+  function head(st) {
+    const m = st.m, n = st.steps.length - 1, k = Math.min(st.i, n);
+    const shop = m.kind === 'tick' ? `${st.s.kind} ${m.shop}` : m.shop;
+    return `<div class="kh" style="background:${m.color}"><b>${tr(shop)}</b>${st.timer ? `<span class="kt-time" id="tm">⏱ ${st.left}</span>` : ''}<button class="khome" data-home>${tr('처음으로')}</button></div>
+    <div class="kp-bar"><i style="width:${Math.round(k / n * 100)}%"></i></div>`
+  }
+  function menuBody(st) {
+    const m = st.m, easy = st.lv === 'easy', tabs = Object.keys(m.menu), tab = easy ? itemOf(m, st.s.item).tab : st.tab;
+    const items = m.menu[tab];
+    const cart = st.cart ? `${st.item} ${st.qty}개` : '';
+    return (easy ? '' : `<div class="tabs">${tabs.map(t => `<button data-tab="${esc(t)}" class="${t === tab ? 'on' : ''}">${tr(t)}</button>`).join('')}</div>`) +
+      `<div class="grid">${items.map(x => { const so = x.sold && st.lv === 'real'; return `<button class="it${so ? ' sold' : ''}" ${so ? 'data-sold' : `data-v="${esc(x.n)}"`}><span class="ie">${x.e}</span><b>${tr(x.n)}</b><small>${so ? tr('품절') : won(x.p)}</small></button>` }).join('')}</div>
+     <div class="cartbar"><span>${tr('장바구니')} ${cart ? esc(cart) : '0개'}</span><b>${won(st.cart ? total(st) : 0)}</b><button class="pay" disabled>${tr('결제하기')}</button></div>`
+  }
+  function total(st) {
+    const it = itemOf(st.m, st.item); if (!it) return 0; let p = it.p;
+    for (const k of optKeys(it, st.a)) { const c = OPTS[k].ch.find(c => c[0] === st.a[k]); if (c) p += c[2] }
+    if (st.a.up && st.a.up !== '선택 안 함') { const u = itemOf(st.m, st.a.up); if (u) p += u.p }
+    return p * st.qty
+  }
+  const selText = st => { const it = itemOf(st.m, st.item); return it ? optKeys(it, st.a).map(k => st.a[k]).filter(Boolean).join(' · ') : '' };
+  const modal = (st, inner) => head(st) + menuBody(st) + `<div class="mod"><div class="mb">${inner}</div></div>`;
+  const R = {
+    tap: st => head(st) + `<div class="tapall" data-v="start"><div class="ti">${st.m.icon}</div><b>${tr('화면을 눌러 시작하세요')}</b><span>Touch to start</span></div>`,
+    ad: st => head(st) + `<div class="tapall ad" data-v="start"><div class="adb"><b>${tr('오늘의 추천')}</b><span>${st.m.icon} ${st.m.icon} ${st.m.icon}</span><small>${tr('새 메뉴가 나왔어요!')}</small></div><p class="adt">${tr('주문하려면 화면을 눌러 주세요')}</p></div>`,
+    choice: (st, p) => head(st) + `<div class="kq">${tr(p.title)}</div><div class="cg" style="--cols:${p.cols || (p.ch.length > 4 ? 3 : 2)}">${p.ch.map(c => btn(c[0], c[1], c[2], c[3])).join('')}</div>`,
+    menu: st => head(st) + menuBody(st),
+    opt: (st, p) => { const o = OPTS[p.key]; return modal(st, `<div class="mt">${tr(st.item)} — ${tr(o.t)}</div><div class="cg" style="--cols:${o.ch.length > 2 ? 3 : 2}">${o.ch.map(c => btn(c[0], c[0], c[1])).join('')}</div>`) },
+    up: (st, p) => modal(st, `<div class="mt">${tr(st.m.up.t)}</div><div class="cg" style="--cols:3">${st.m.up.ch.map(c => btn(c[0], c[0], c[1], c[0] === '선택 안 함' ? '✖' : (itemOf(st.m, c[0]) || {}).e)).join('')}</div>`),
+    qty: st => modal(st, `<div class="mt">${tr(st.item)}</div><p class="sel">${esc(selText(st))}</p><div class="qty"><button class="qb" data-v="-">−</button><b>${st.qty}</b><button class="qb" data-v="+">+</button></div><div class="row2">${btn('취소', '취소', '', '', 'ghost')}${btn('담기', '담기', '', '', 'pri')}</div>`),
+    cart: st => modal(st, `<div class="mt">${tr('주문 확인')}</div><div class="line"><b>${tr(st.item)}</b><span>${esc(selText(st))}${st.a.up && st.a.up !== '선택 안 함' ? ' · ' + esc(st.a.up) : ''}</span><span>${st.qty}개</span></div><div class="tot">${tr('합계')} <b>${won(total(st))}</b></div><div class="row2">${btn('더 담기', '더 담기', '', '', 'ghost')}${btn('결제하기', '결제하기', '', '', 'pri')}</div>`),
+    keypad: (st, p) => head(st) + `<div class="kq">${tr(p.title)}</div><div class="pin">${[0, 1, 2, 3, 4, 5].map(i => `<span>${st.digits[i] || ''}</span>`).join('')}</div><div class="kpad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '지우기', '0', '확인'].map(x => `<button data-v="${x}" class="${x === '확인' ? 'pri' : ''}">${tr(x)}</button>`).join('')}</div>`,
+    confirm: st => head(st) + `<div class="kq">${tr('본인 확인')}</div><div class="info"><b>${esc(st.s.name)} 님</b><span>생년월일 ${st.s.birth.replace(/(\d\d)(\d\d)(\d\d)/, '$1. $2. $3.')}</span></div><p class="q">${tr('본인이 맞으세요?')}</p><div class="cg" style="--cols:2">${btn('아니요', '아니요', '', '', 'ghost')}${btn('예', '예', '', '', 'pri')}</div>`,
+    fee: st => {
+      const s = st.s;
+      const body = st.m.kind === 'hosp'
+        ? `<div class="info"><b>${esc(s.name)} 님</b><span>${tr('오늘 진료')} · ${tr(s.dept)}</span></div><div class="tot">${tr('낼 돈')} <b>${won(s.fee)}</b></div>`
+        : `<div class="info"><b>서울 → ${tr(s.to)}</b><span>${s.day === '오늘' ? dayStr(0) : dayStr(1)} ${s.time} · ${pplText(st.cnt)}${st.a.seat ? ' · ' + esc(st.a.seat) : ''}</span></div><div class="tot">${tr('낼 돈')} <b>${won(tickPrice(s, st.cnt))}</b></div>`;
+      return head(st) + `<div class="kq">${tr('결제 금액 확인')}</div>${body}<div class="row2">${btn('이전', '이전', '', '', 'ghost')}${btn('결제하기', '결제하기', '', '', 'pri')}</div>`
+    },
+    people: st => head(st) + `<div class="kq">${tr('몇 명이 타세요?')}</div>${PPL.map(([n, d]) => `<div class="pr"><div><b>${tr(n)}</b><small>${tr(d)}</small></div><button class="qb" data-v="${n}-">−</button><b class="pc">${st.cnt[n]}</b><button class="qb" data-v="${n}+">+</button></div>`).join('')}<div class="row2">${btn('다음', '다음', '', '', 'pri')}</div>`,
+    card: st => head(st) + (st.pos === 0
+      ? `<div class="paywait"><div class="pw-i">💳</div><b>${tr('카드를 꽂아 주세요')}</b><p>${tr('아래 카드 칸에 칩이 들어가게 꽂아요')}</p><div class="arrow">⬇</div></div>`
+      : st.busy ? `<div class="paywait"><div class="spin"></div><b>${tr('결제 중입니다')}</b><p>${tr('카드를 빼지 마세요')}</p></div>`
+        : `<div class="paywait"><div class="pw-i">✔</div><b>${tr('결제가 끝났습니다')}</b><p>${tr('카드를 빼 주세요')}</p><div class="arrow">⬇</div></div>`),
+    done: (st, p) => head(st) + `<div class="fin"><div class="ok">✔</div><b>${tr(p.msg)}</b><p>${tr('아래에서 ' + p.what + '을 받으세요')}</p></div>`,
+  };
+  function slip(st) {
+    const s = st.s, m = st.m;
+    if (m.kind === 'food') return `<b>${tr('주문 번호')}</b><div class="num">${st.no}</div><p>${esc(st.item)} ${st.qty}개 · ${esc(st.a.eat || '')}</p>${st.a.rc === '받기' ? `<p class="rc">${tr('영수증')} · ${won(total(st))}</p>` : ''}`;
+    if (m.kind === 'hosp') return s.job === '접수' ? `<b>${tr('대기 번호')}</b><div class="num">${st.no}</div><p>${esc(s.dept)} · ${esc(s.name)} 님</p>` : `<b>${tr('처방전')}</b><p>${esc(s.name)} 님 · ${esc(s.dept)}</p>${st.a.rc === '받기' ? `<p class="rc">${tr('영수증')} · ${won(s.fee)}</p>` : ''}`;
+    const car = s.kind === '기차' ? `${3 + st.no % 6}호차 ` : '', seat = `${1 + st.no % 14}${st.a.seat === '통로' ? 'B' : 'A'}`;
+    return `<b>${esc(s.kind)} ${tr('승차권')}</b><p class="big">서울 → ${esc(s.to)}</p><p>${s.day === '오늘' ? dayStr(0) : dayStr(1)} ${s.time} 출발</p><p>${car}${seat} · ${pplText(st.cnt)}</p>`
+  }
+
+  /* ── 한 판 돌리기 ── */
+  let last = {};
+  function run(root, key, mode, o = {}) {
+    const m = MACH[key], lv = o.lv || 'normal', scen = o.scen[key];
+    let si = 0;
+    if (mode === 's') { const n = scen.length; do { si = 1 + Math.floor(Math.random() * (n - 1)) } while (n > 2 && si === last[key]); last[key] = si }
+    const s = scen[si], timers = [];
+    const later = (ms, f) => timers.push(setTimeout(f, ms));
+    const st = { m, s, si, lv, mode, steps: BUILD[m.kind](s, m, lv), i: 0, pos: 0, miss: 0, help: 0, wrong: [], t0: Date.now(), tab: m.menu ? Object.keys(m.menu)[0] : null, item: null, qty: 1, cart: false, a: {}, cnt: { 어른: 0, 어린이: 0, 경로: 0 }, digits: '', busy: false, no: 21 + Math.floor(Math.random() * 78), timer: !!(o.timer && lv === 'real'), left: 90, outs: 0 };
+    if (lv === 'easy' && m.kind === 'food') { const it = itemOf(m, s.item); optKeys(it, s).forEach(k => st.a[k] = s[k]) }
+    const oid = 'o_' + key + si;
+    root.innerHTML = `<div class="kz">
+      <div class="kz-top"><button class="kz-back" data-exit>← ${tr('그만하기')}</button><b>${tr(m.name)}</b><span class="kz-mode ${mode}">${tr(mode === 'f' ? '따라 하기' : '혼자 하기')}</span></div>
+      <div class="kz-order" id="od"><div class="oh"><b>${tr(mode === 'f' ? '오늘 할 것' : '주문서')}</b><button class="mini" data-oa>🔊</button></div><ul>${orderLines(m, s).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="kz-dev" style="--hc:${m.color}"><div class="kz-ks" id="ks"></div>
+        <div class="kz-hw"><button class="bell" data-bell>🔔<span>${tr('직원 호출')}</span></button><div class="slot" id="slot"><i></i><span>${tr('카드')}</span><div class="cardx" id="cardx"></div></div><div class="prn"><i></i><span>${tr('표 · 영수증')}</span></div></div></div>
+      <div class="kz-bub"><p id="bt"></p><button class="mini" data-ag>🔊 ${tr('다시 듣기')}</button></div></div>`;
+    const $ = s => root.querySelector(s), ks = $('#ks'), bt = $('#bt'), cardx = $('#cardx');
+    const cur = () => st.steps[st.i];
+    const say = (id, pre) => { bt.innerHTML = tr(SAY[id] || ''); vplay(pre ? [pre, id] : [id]) };
+    const tgt = () => {
+      const p = cur();
+      if (p.t === 'people') { const n = PPL.map(x => x[0]).find(n => st.cnt[n] < (p.want[n] || 0)); return n ? n + '+' : '다음' }
+      return p.seq ? p.seq[st.pos] : p.tgt
+    };
+    const valid = v => {
+      const p = cur();
+      if (p.t === 'people') { if (v.endsWith('+')) { const n = v.slice(0, -1); return st.cnt[n] < (p.want[n] || 0) } return v === '다음' && PPL.every(([n]) => st.cnt[n] === (p.want[n] || 0)) }
+      return v === tgt()
+    };
+    function draw() {
+      const p = cur(); ks.className = 'kz-ks t-' + p.t; ks.innerHTML = R[p.t](st, p);
+      cardx.className = 'cardx' + (p.t === 'card' ? (st.pos === 0 ? ' ready' : st.busy ? ' in' : ' out') : '');
+      cardx.dataset.v = p.t === 'card' && !st.busy ? tgt() : '';
+      glow()
+    }
+    function glow(force) {
+      root.querySelectorAll('.glow').forEach(e => e.classList.remove('glow'));
+      if (!force && mode === 's' && st.miss < 2) return;
+      const p = cur(), t = tgt(); let el = null;
+      if (p.t === 'card') el = cardx;
+      else if (p.t === 'menu' && st.lv !== 'easy') { const tb = itemOf(m, t).tab; if (tb !== st.tab) el = ks.querySelector(`[data-tab="${CSS.escape(tb)}"]`) }
+      el = el || ks.querySelector(`[data-v="${CSS.escape(t)}"]`); if (el) el.classList.add('glow')
+    }
+    const tickTimer = () => { if (!st.timer) return; st.left = 90; const e = $('#tm'); if (e) e.textContent = '⏱ 90' };
+    if (st.timer) { const iv = setInterval(() => { if (st.busy || cur().t === 'done') return; st.left--; const e = $('#tm'); if (e) e.textContent = '⏱ ' + st.left; if (st.left <= 0) { st.outs++; restart('k_timeout') } }, 1000); timers.push(iv) }
+    function restart(sayId) {
+      Object.assign(st, { i: 0, pos: 0, miss: 0, item: null, qty: 1, cart: false, a: {}, cnt: { 어른: 0, 어린이: 0, 경로: 0 }, digits: '', busy: false, left: 90, tab: m.menu ? Object.keys(m.menu)[0] : null });
+      if (lv === 'easy' && m.kind === 'food') { const it = itemOf(m, s.item); optKeys(it, s).forEach(k => st.a[k] = s[k]) }
+      draw(); say(sayId)
+    }
+    function enter(first) { st.pos = 0; st.miss = 0; const p = cur(); if (p.t === 'done') return finish(); draw(); say(p.say, first ? oid : null) }
+    function apply(p, v) {
+      if (p.key) st.a[p.key] = v;
+      if (p.t === 'menu') { st.item = v; st.qty = 1 }
+      if (p.t === 'up') st.a.up = v;
+      if (p.t === 'qty') { if (v === '+') st.qty++; if (v === '담기') st.cart = true }
+      if (p.t === 'keypad' && /\d/.test(v)) st.digits += v;
+      if (p.t === 'people' && v.endsWith('+')) st.cnt[v.slice(0, -1)]++;
+      if (p.t === 'choice' && p.say === 'k_t_seat') st.a.seat = v;
+    }
+    function ok(v) {
+      const p = cur(); apply(p, v); tickTimer();
+      if (p.t === 'card' && v === 'insert') { st.pos = 1; st.busy = true; st.miss = 0; draw(); say('k_wait'); later(2600, () => { st.busy = false; draw(); say('k_remove') }); return }
+      if (p.t === 'people' && v !== '다음') { st.miss = 0; draw(); return }
+      if (p.seq && st.pos < p.seq.length - 1) { st.pos++; st.miss = 0; draw(); return }
+      st.i++; enter()
+    }
+    function wrong() {
+      st.miss++; const p = cur(); if (!st.wrong.includes(p.say)) st.wrong.push(p.say);
+      if (mode === 'f') { say('k_glow'); glow(); return }
+      if (st.miss === 1) { say('k_order'); const od = $('#od'); od.classList.remove('flash'); void od.offsetWidth; od.classList.add('flash') }
+      else { if (st.miss === 2) st.help++; say('k_glow'); glow() }
+    }
+    function finish() {
+      const p = cur(); draw(); vstop();
+      const sec = Math.round((Date.now() - st.t0) / 1000), rv = mode === 'f' ? 'k_goodF' : (st.help ? 'k_goodH' : 'k_goodS');
+      bt.innerHTML = tr(SAY[p.say] || ''); vplay([p.say, rv]); chime();
+      const sl = document.createElement('div'); sl.className = 'slip'; sl.innerHTML = slip(st); $('.kz-dev').appendChild(sl);
+      const res = { key, name: m.name, mode, lv, si, sec, help: st.help, wrong: st.wrong, outs: st.outs, at: Date.now() };
+      o.onDone && o.onDone(res);
+      later(2400, () => {
+        const sh = document.createElement('div'); sh.className = 'kz-sheet';
+        sh.innerHTML = `<div class="sb"><h3>${tr(SAY[rv])}</h3>${mode === 's' ? `<p>${tr('걸린 시간')} ${Math.floor(sec / 60) ? Math.floor(sec / 60) + '분 ' : ''}${sec % 60}초 · ${st.help ? tr('도움') + ' ' + st.help + '번' : tr('도움 없이')}</p>` : ''}
+          <button class="big" data-r="s" style="--c:#E8742C;--cd:#B9561A">📝 ${tr(mode === 'f' ? '이번엔 혼자 하기' : '다른 주문서로 또 하기')}</button>
+          <button class="big" data-r="f" style="--c:#2E8B57;--cd:#1F6B41">👆 ${tr('따라 하기 다시')}</button>
+          <button class="big" data-r="x" style="--c:#5B6475;--cd:#3E4553">🔁 ${tr('다른 기계 고르기')}</button></div>`;
+        root.querySelector('.kz').appendChild(sh);
+        sh.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { beep(); const r = b.dataset.r; stop(); r === 'x' ? o.onExit() : run(root, key, r, o) })
+      })
+    }
+    function stop() { timers.forEach(t => { clearTimeout(t); clearInterval(t) }); timers.length = 0; vstop() }
+    root.querySelector('.kz').onclick = e => {
+      const t = e.target;
+      if (t.closest('[data-exit]')) { beep(); stop(); return o.onExit() }
+      if (t.closest('[data-ag]')) { beep(); return vplay([cur().say]) }
+      if (t.closest('[data-oa]')) { beep(); return vplay([oid]) }
+      if (st.busy || cur().t === 'done') return;
+      if (t.closest('[data-bell]')) { beep(523, .3); if (st.bell !== st.i) { st.bell = st.i; st.help++ } say('k_bell'); return glow(true) }
+      if (t.closest('[data-home]')) {
+        beep(); const sh = document.createElement('div'); sh.className = 'kz-sheet small';
+        sh.innerHTML = `<div class="sb"><h3>${tr('처음 화면으로 갈까요?')}</h3><p>${tr('고른 것이 모두 지워져요')}</p><div class="row2"><button class="kb ghost" data-no>${tr('계속하기')}</button><button class="kb pri" data-yes>${tr('처음으로')}</button></div></div>`;
+        root.querySelector('.kz').appendChild(sh);
+        sh.querySelector('[data-no]').onclick = () => { beep(); sh.remove() };
+        sh.querySelector('[data-yes]').onclick = () => { beep(); sh.remove(); restart('k_home') };
+        return
+      }
+      if (t.closest('[data-sold]')) { beep(220, .15); tickTimer(); return say('k_sold') }
+      const tb = t.closest('[data-tab]'); if (tb) { beep(700, .05); tickTimer(); st.tab = tb.dataset.tab; draw(); return }
+      const b = t.closest('[data-v]'); if (!b || !b.dataset.v) return;
+      const v = b.dataset.v;
+      if (valid(v)) { beep(880, .06); ok(v) } else { beep(220, .12); wrong() }
+    };
+    enter(true);
+    return { stop }
+  }
+  return { CFG, MACH, run, beep, chime, vplay, vstop, tr, esc, setSay: x => SAY = x, lang: x => L = x, orderLines }
+})();
+</script>
+<script>
+'use strict';
+const D={"say": {"k_start": "화면을 눌러서 시작해요.", "k_glow": "반짝이는 곳을 눌러 보세요.", "k_order": "주문서를 다시 볼까요?", "k_eat": "먹고 갈지, 포장할지 골라요.", "k_menu": "메뉴를 골라요. 위쪽 칸을 누르면 다른 메뉴가 나와요.", "k_menu_e": "먹고 싶은 메뉴를 골라요.", "k_temp": "따뜻한 것과 차가운 것 중에 골라요.", "k_size": "크기를 골라요.", "k_amt": "양을 골라요. 곱빼기는 더 많이 주는 거예요.", "k_spicy": "맵기를 골라요.", "k_set": "버거만 살지, 사이드와 음료가 같이 나오는 세트로 살지 골라요.", "k_side": "세트에 같이 나올 사이드를 골라요.", "k_drink": "세트에 같이 나올 음료를 골라요.", "k_up": "더 사라고 권하는 화면이에요. 필요 없으면 선택 안 함을 눌러요.", "k_qty": "몇 개 살지 정하고, 담기를 눌러요.", "k_cart": "고른 것이 맞는지 보고, 결제하기를 눌러요.", "k_pay": "계산 방법을 골라요.", "k_insert": "카드를 아래 카드 칸에 꽂아 주세요.", "k_wait": "결제 중이에요. 카드를 빼지 마세요.", "k_remove": "결제가 끝났어요. 카드를 빼 주세요.", "k_receipt": "영수증이 필요한지 골라요.", "k_num": "주문이 끝났어요. 내 번호가 화면에 나오면 받으러 가요.", "k_h_menu": "무엇을 할지 골라요.", "k_h_first": "이 병원에 처음 왔는지, 전에 와 봤는지 골라요.", "k_h_birth": "생년월일 여섯 자리를 눌러요. 다 누르면 확인을 눌러요.", "k_h_name": "이름이 맞는지 보고, 예를 눌러요.", "k_h_dept": "진료받을 과를 골라요.", "k_h_done": "접수가 끝났어요. 번호표를 들고 진료실 앞에서 기다려요.", "k_fee": "낼 돈을 확인하고, 결제하기를 눌러요.", "k_h_paid": "수납이 끝났어요. 처방전을 꼭 챙겨 가요.", "k_t_menu": "할 일을 골라요.", "k_t_to": "어디로 갈지 도착하는 곳을 골라요.", "k_t_day": "가는 날을 골라요.", "k_t_time": "출발 시간을 골라요.", "k_t_people": "타는 사람 수를 정해요. 만 65세 이상은 경로를 눌러요. 다 정하면 다음을 눌러요.", "k_t_seat": "앉을 자리를 골라요.", "k_t_done": "표가 나왔어요. 표에 적힌 자리를 꼭 확인해요.", "k_bell": "직원을 불렀어요. 반짝이는 곳을 누르면 돼요.", "k_sold": "품절이에요. 다른 메뉴를 골라요.", "k_timeout": "시간이 지나서 처음 화면으로 돌아갔어요. 괜찮아요, 다시 해 봐요.", "k_home": "처음 화면으로 돌아왔어요. 다시 해 봐요.", "k_goodF": "잘했어요! 이번에는 주문서를 보고 혼자 해 볼까요?", "k_goodS": "혼자서 다 했어요! 정말 잘했어요.", "k_goodH": "끝까지 해냈어요! 다음에는 더 쉬울 거예요.", "k_pick": "연습할 기계를 골라요.", "k_mode": "따라 하기는 누를 곳을 알려 줘요. 혼자 하기는 주문서를 보고 해요.", "k_scan": "카드를 네모 안에 비춰 주세요.", "k_same": "똑같아요! 짝이에요.", "k_diff": "달라요. 다시 덮어 볼까요?", "o_cafe0": "따뜻한 아메리카노 보통 크기 한 잔. 매장에서 마셔요. 카드로 내고, 영수증은 안 받아요.", "o_cafe1": "따뜻한 유자차 큰 것 한 잔. 포장해요. 카드로 내고, 영수증을 받아요.", "o_cafe2": "차가운 카페라테 보통 크기 두 잔. 매장에서 마셔요. 카드로 내고, 영수증은 안 받아요.", "o_cafe3": "카스텔라 한 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_cafe4": "쌍화차 보통 크기 한 잔. 매장에서 마셔요. 카드로 내고, 영수증을 받아요.", "o_meal0": "잔치국수 보통으로 한 그릇. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "o_meal1": "김밥 두 줄. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_meal2": "떡볶이 순한 맛 일 인분. 매장에서 먹어요. 카드로 내고, 영수증을 받아요.", "o_meal3": "칼국수 곱빼기로 한 그릇. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "o_meal4": "식혜 두 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger0": "불고기버거 세트 하나. 감자튀김이랑 콜라로 해요. 매장에서 먹고, 카드로 내요. 영수증은 안 받아요.", "o_burger1": "치킨버거 단품 하나. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger2": "치즈버거 세트 하나. 치즈스틱이랑 사이다로 해요. 매장에서 먹고, 카드로 내요. 영수증을 받아요.", "o_burger3": "새우버거 단품 두 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger4": "불고기버거 세트 하나. 감자튀김이랑 오렌지주스로 해요. 포장하고, 카드로 내요. 영수증은 안 받아요.", "o_hosp0": "진료 접수를 해요. 전에 와 본 병원이에요. 생년월일은 오, 이, 공, 팔, 일, 오. 김순자 님, 내과예요.", "o_hosp1": "진료 접수를 해요. 처음 온 병원이에요. 생년월일은 사, 칠, 공, 삼, 공, 일. 박영수 님, 정형외과예요.", "o_hosp2": "진료비를 내요. 생년월일은 오, 이, 공, 팔, 일, 오. 김순자 님. 카드로 내고, 영수증을 받아요.", "o_hosp3": "진료 접수를 해요. 전에 와 본 병원이에요. 생년월일은 사, 구, 공, 칠, 일, 공. 이말순 님, 안과예요.", "o_hosp4": "진료비를 내요. 생년월일은 사, 칠, 공, 삼, 공, 일. 박영수 님. 카드로 내고, 영수증은 안 받아요.", "o_tick0": "기차표를 사요. 서울에서 부산까지, 오늘 10시 30분 출발. 경로 한 명, 창가 자리로 해요. 카드로 내요.", "o_tick1": "고속버스표를 사요. 서울에서 대전까지, 오늘 오후 3시 30분 출발. 경로 한 명, 통로 자리로 해요. 카드로 내요.", "o_tick2": "기차표를 사요. 서울에서 강릉까지, 내일 아침 9시 출발. 경로 두 명, 창가 자리로 해요. 카드로 내요.", "o_tick3": "고속버스표를 사요. 서울에서 전주까지, 내일 오후 1시 출발. 어른 한 명, 경로 한 명, 아무 자리나 괜찮아요. 카드로 내요.", "o_tick4": "기차표를 사요. 서울에서 대구까지, 오늘 오후 1시 출발. 경로 한 명, 통로 자리로 해요. 카드로 내요."}, "scen": {"cafe": [{"item": "아메리카노", "eat": "매장", "qty": 1, "rc": "안 받기", "temp": "따뜻하게", "size": "보통"}, {"item": "유자차", "eat": "포장", "qty": 1, "rc": "받기", "temp": "따뜻하게", "size": "크게"}, {"item": "카페라테", "eat": "매장", "qty": 2, "rc": "안 받기", "temp": "차갑게", "size": "보통"}, {"item": "카스텔라", "eat": "포장", "qty": 1, "rc": "안 받기"}, {"item": "쌍화차", "eat": "매장", "qty": 1, "rc": "받기", "size": "보통"}], "meal": [{"item": "잔치국수", "eat": "매장", "qty": 1, "rc": "안 받기", "amt": "보통"}, {"item": "김밥", "eat": "포장", "qty": 2, "rc": "안 받기"}, {"item": "떡볶이", "eat": "매장", "qty": 1, "rc": "받기", "spicy": "순한 맛"}, {"item": "칼국수", "eat": "매장", "qty": 1, "rc": "안 받기", "amt": "곱빼기"}, {"item": "식혜", "eat": "포장", "qty": 2, "rc": "안 받기"}], "burger": [{"item": "불고기버거", "eat": "매장", "qty": 1, "rc": "안 받기", "set": "세트", "side": "감자튀김", "drink": "콜라"}, {"item": "치킨버거", "eat": "포장", "qty": 1, "rc": "안 받기", "set": "단품"}, {"item": "치즈버거", "eat": "매장", "qty": 1, "rc": "받기", "set": "세트", "side": "치즈스틱", "drink": "사이다"}, {"item": "새우버거", "eat": "포장", "qty": 2, "rc": "안 받기", "set": "단품"}, {"item": "불고기버거", "eat": "포장", "qty": 1, "rc": "안 받기", "set": "세트", "side": "감자튀김", "drink": "오렌지주스"}], "hosp": [{"job": "접수", "visit": "다시", "birth": "520815", "name": "김순자", "dept": "내과"}, {"job": "접수", "visit": "처음", "birth": "470301", "name": "박영수", "dept": "정형외과"}, {"job": "수납", "birth": "520815", "name": "김순자", "dept": "내과", "fee": 4500, "rc": "받기"}, {"job": "접수", "visit": "다시", "birth": "490710", "name": "이말순", "dept": "안과"}, {"job": "수납", "birth": "470301", "name": "박영수", "dept": "정형외과", "fee": 6800, "rc": "안 받기"}], "tick": [{"kind": "기차", "to": "부산", "day": "오늘", "time": "10:30", "ppl": {"경로": 1}, "seat": "창가"}, {"kind": "고속버스", "to": "대전", "day": "오늘", "time": "15:30", "ppl": {"경로": 1}, "seat": "통로"}, {"kind": "기차", "to": "강릉", "day": "내일", "time": "09:00", "ppl": {"경로": 2}, "seat": "창가"}, {"kind": "고속버스", "to": "전주", "day": "내일", "time": "13:00", "ppl": {"어른": 1, "경로": 1}, "seat": "아무 곳"}, {"kind": "기차", "to": "대구", "day": "오늘", "time": "13:00", "ppl": {"경로": 1}, "seat": "통로"}]}, "cards": {"55": ["어르신", "", "고무신"], "56": ["어르신", "", "장독"], "57": ["어르신", "", "주전자"], "58": ["어르신", "", "라디오"], "59": ["어르신", "", "재봉틀"], "60": ["어르신", "", "주판"], "61": ["어르신", "", "고무 대야"], "62": ["어르신", "", "다듬잇돌"], "63": ["어르신", "", "연탄"], "64": ["어르신", "", "텔레비전"], "65": ["어르신", "", "맷돌"], "66": ["어르신", "", "보자기"], "67": ["어르신", "", "소쿠리"], "88": ["어르신", "", "딱지"], "89": ["어르신", "", "팽이"], "90": ["어르신", "", "제기"], "91": ["어르신", "", "방패연"], "92": ["어르신", "", "윷"], "93": ["어르신", "", "고무줄"], "94": ["어르신", "", "공기"], "95": ["어르신", "", "굴렁쇠"], "96": ["어르신", "", "투호"], "97": ["어르신", "", "썰매"], "98": ["어르신", "", "실뜨기"], "99": ["어르신", "", "줄넘기"], "100": ["어르신", "", "구슬"], "232": ["어르신", "", "할머니가"], "233": ["어르신", "", "할아버지가"], "234": ["어르신", "", "손주가"], "235": ["어르신", "", "내가"], "236": ["어르신", "", "우리 가족이"], "237": ["어르신", "", "장터에서"], "238": ["어르신", "", "고향 집에서"], "239": ["어르신", "", "바닷가에서"], "240": ["어르신", "", "기차역에서"], "241": ["어르신", "", "국수를"], "242": ["어르신", "", "떡을"], "243": ["어르신", "", "수박을"], "244": ["어르신", "", "식혜를"], "245": ["어르신", "", "보리차를"], "246": ["어르신", "", "버스를"], "247": ["어르신", "", "자전거를"], "248": ["어르신", "", "기차를"], "249": ["어르신", "", "먹어요"], "250": ["어르신", "", "마셔요"], "251": ["어르신", "", "타요"], "252": ["어르신", "", "박수"], "253": ["어르신", "", "무릎 두드리기"], "254": ["어르신", "", "만세"], "255": ["어르신", "", "크게"], "256": ["어르신", "", "작게"], "257": ["어르신", "", "노래 한 소절"], "258": ["어르신", "", "내 차례"], "259": ["어르신", "", "기다려요"]}, "vmap": {"소쿠리!": "ow_13", "재봉틀!": "ow_05", "공기!": "ow_20", "구슬!": "ow_26", "기차역에서": "ot_10", "썰매!": "ow_23", "무릎 두드리기!": "ow_28", "라디오!": "ow_04", "작게!": "cw_선17", "노래 한 소절!": "ow_29", "손주가": "ot_03", "내 차례!": "cw_선09", "굴렁쇠!": "ow_21", "보자기!": "ow_12", "기다려요!": "cw_선08", "맷돌!": "ow_11", "타요": "tw_23", "장독!": "ow_02", "보리차를": "ot_14", "마셔요": "tw_22", "우리": "ot_04", "가족이": "ot_05", "버스를": "tw_16", "텔레비전!": "ow_10", "자전거를": "tw_14", "고무 대야!": "ow_07", "수박을": "tw_10", "주판!": "ow_06", "연탄!": "ow_09", "할아버지가": "ot_02", "기차를": "tw_15", "고무신!": "ow_01", "박수!": "ow_27", "고향": "ot_07", "집에서": "ot_08", "식혜를": "ot_13", "팽이!": "ow_15", "먹어요": "tw_21", "주전자!": "ow_03", "윷!": "ow_18", "줄넘기!": "ow_25", "떡을": "ot_12", "할머니가": "ot_01", "실뜨기!": "ow_24", "제기!": "ow_16", "방패연!": "ow_17", "크게!": "cw_선18", "다듬잇돌!": "ow_08", "고무줄!": "ow_19", "투호!": "ow_22", "장터에서": "ot_06", "바닷가에서": "ot_09", "국수를": "ot_11", "딱지!": "ow_14", "만세!": "cw_선14", "내가": "tw_05"}};
+const app=document.getElementById('app');
+const CFG=Object.assign({snd:true,vol:1,cam:'environment',fs:1,hc:false},JSON.parse(localStorage.getItem('sr_cfg')||'{}'));
+const save=()=>{localStorage.setItem('sr_cfg',JSON.stringify(CFG));applyCfg()};
+function applyCfg(){KZ.CFG.snd=CFG.snd;KZ.CFG.vol=CFG.vol;document.documentElement.style.setProperty('--fs',CFG.fs);document.body.classList.toggle('hc',!!CFG.hc)}
+KZ.setSay(D.say);applyCfg();
+let cleanup=null;
+function go(f){if(cleanup){try{cleanup()}catch(e){}cleanup=null}KZ.vstop();app.scrollTop=0;f()}
+const topBar=(t,back)=>`<div class="top"><button class="back" data-go="${back}">← 뒤로</button><h2>${t}</h2><span style="width:4.5rem"></span></div>`;
+function bind(){app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{KZ.beep();go(SCR[b.dataset.go])})}
+const SCR={
+ home(){app.innerHTML=`<div class="hero"><h1>다 함께<br>어르신 도우미</h1><p>무엇을 할까요?</p><p class="tip">햄버거 · 커피 주문, 미리 연습하면 무섭지 않아요.<br>틀려도 괜찮고, 아무도 기다리지 않아요.</p></div>
+  <button class="big" data-go="kiosk" style="--c:#E8742C;--cd:#B9561A"><span class="i">👆</span><span>키오스크 연습<small>햄버거 · 커피 · 식당 · 병원 · 기차·버스표</small></span></button>
+  <button class="big" data-go="scan"><span class="i">📷</span><span>카드 읽어 줘요<small>놀이 카드를 카메라에 비추면 읽어 줘요</small></span></button>
+  <button class="set" data-go="settings">⚙ 설정</button>`;bind()},
+ kiosk(){app.innerHTML=topBar('키오스크 연습','home')+`<p class="lead">연습할 기계를 골라요</p>`+Object.entries(KZ.MACH).map(([k,m])=>`<button class="big" data-m="${k}" style="--c:${m.color};--cd:${m.dark}"><span class="i">${m.icon}</span><span>${m.name}<small>${m.sub}</small></span></button>`).join('');
+  bind();app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{KZ.beep();go(()=>pick(b.dataset.m))});KZ.vplay(['k_pick'])},
+ scan(){scan()},
+ settings(){settings()},
+};
+function pick(k){const m=KZ.MACH[k];app.innerHTML=topBar(m.name,'kiosk')+`<div class="modeimg">${m.icon}</div>
+ <button class="big" data-mode="f" style="--c:#2E8B57;--cd:#1F6B41"><span class="i">👆</span><span>따라 하기<small>누를 곳이 반짝이고, 말로 알려 줘요</small></span></button>
+ <button class="big" data-mode="s" style="--c:#E8742C;--cd:#B9561A"><span class="i">📝</span><span>혼자 하기<small>주문서를 보고 혼자 해요 · 막히면 🔔 직원 호출</small></span></button>`;
+ bind();app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{KZ.beep();go(()=>runK(k,b.dataset.mode))});KZ.vplay(['k_mode'])}
+function runK(k,mode){const r=KZ.run(app,k,mode,{lv:'normal',scen:D.scen,onExit:()=>go(SCR.kiosk)});cleanup=()=>r.stop()}
+
+/* ── 카드 읽어 줘요(어르신판 놀이 카드 · 표식 js-aruco2) ── */
+function vids(t){const V=D.vmap;if(!t)return null;if(V[t])return[V[t]];const out=[];
+ for(let sg of(t.match(/[^.!?]+[.!?]?/g)||[])){sg=sg.trim();if(!sg)continue;if(V[sg]){out.push(V[sg]);continue}
+  for(const w of sg.replace(/[.!?,]+$/,'').split(' ')){if(!w)continue;const k=V[w]||V[w+'!'];if(!k)return null;out.push(k)}}
+ return out.length?out:null}
+const sayW=t=>{const ids=vids(t);if(ids)KZ.vplay(ids)};
+let ARD=null;
+function readMarks(img,k){if(!ARD)ARD=new AR.Detector({dictionaryName:'ARUCO_4X4_1000',maxHammingDistance:0});const det=ARD;
+ CV.grayscale(img,det.grey);CV.adaptiveThreshold(det.grey,det.thres,k,7);det.contours=CV.findContours(det.thres,det.binary);
+ let c=det.findCandidates(det.contours,img.width*.01,.05,10);c=det.clockwiseCorners(c);c=det.notTooNear(c,10);
+ return det.findMarkers(det.grey,c,49).filter(m=>D.cards[m.id]).map(m=>({id:m.id,x:m.corners.reduce((a,p)=>a+p.x,0)/4/img.width,y:m.corners.reduce((a,p)=>a+p.y,0)/4/img.height}))}
+function scan(){const MODES=['한 장','짝 확인','이야기 기차'],HINT={'한 장':'카드 한 장을 네모 안에','짝 확인':'카드 두 장을 나란히','이야기 기차':'기차 카드를 왼쪽부터 차례로'};
+ let mode='한 장',stream=null,tmo=0,paused=false,hist=[],shown='',step=0,again=null;const facing=CFG.cam;
+ app.innerHTML=topBar('카드 읽어 줘요','home')+`<div class="seg">${MODES.map(m=>`<button data-m="${m}" aria-pressed="${m===mode}">${m}</button>`).join('')}</div>
+ <div class="cam"><video id="vd" playsinline muted autoplay style="${facing==='user'?'transform:scaleX(-1)':''}"></video><div class="frame"></div><span class="hint" id="hn">카메라를 켜는 중…</span></div>
+ <div class="got" id="got"></div><div class="row"><button class="btn2" id="ag" style="visibility:hidden">🔊 다시 듣기</button><button class="btn2 pri" id="nx" style="visibility:hidden">다음 카드</button></div>`;
+ bind();const $=s=>app.querySelector(s),v=$('#vd'),hn=$('#hn'),got=$('#got'),nx=$('#nx'),ag=$('#ag');
+ const cvs=document.createElement('canvas'),cx=cvs.getContext('2d',{willReadFrequently:true});
+ const W=id=>D.cards[id][2];
+ const resume=()=>{paused=false;hist=[];shown='';got.innerHTML='';nx.style.visibility=ag.style.visibility='hidden';hn.textContent=HINT[mode];loop()};
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{KZ.beep();mode=b.dataset.m;app.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));resume()});
+ nx.onclick=()=>{KZ.beep();resume()};ag.onclick=()=>{KZ.beep();again&&again()};
+ const fx=m=>facing==='user'?1-m.x:m.x;
+ const sigOf=ms=>{if(!ms.length)return'';if(mode==='짝 확인'){if(ms.length<2)return'';const t=ms.slice().sort((a,b)=>fx(a)-fx(b)).slice(0,2);return(t[0].id===t[1].id?'S':'D')+':'+t.map(m=>m.id).join(',')}
+  if(mode==='이야기 기차')return'T:'+ms.slice().sort((a,b)=>fx(a)-fx(b)).map(m=>m.id).join(',');
+  return'1:'+ms.slice().sort((a,b)=>Math.hypot(a.x-.5,a.y-.5)-Math.hypot(b.x-.5,b.y-.5))[0].id};
+ const show=sig=>{paused=true;shown=sig;nx.style.visibility=ag.style.visibility='visible';hn.textContent='';KZ.chime();
+  const[k,list]=sig.split(':'),ids=list.split(',').map(Number),ws=ids.map(W);
+  got.innerHTML=ws.map(w=>`<span class="w">${KZ.esc(w)}</span>`).join('');
+  if(k==='S'||k==='D'){const same=k==='S';got.insertAdjacentHTML('afterbegin',`<div class="res">${same?'똑같아요! 짝이에요':'달라요. 다시 덮어요'}</div>`);
+   again=()=>KZ.vplay(same?['k_same',...(vids(ws[0]+'!')||[])]:['k_diff']);again();return}
+  if(k==='T'){again=()=>sayW(ws.join(' ')+'.');again();return}
+  again=()=>sayW(ws[0]+'!');again()};
+ const loop=()=>{clearTimeout(tmo);if(paused||!stream)return;const vw=v.videoWidth,vh=v.videoHeight;
+  if(vw){const half=step%3===2,k=step%3===1?8:2;step++;const sc=Math.min(1,1280/vw)*(half?.5:1);cvs.width=vw*sc|0;cvs.height=vh*sc|0;cx.drawImage(v,0,0,cvs.width,cvs.height);
+   let ms=[];try{ms=readMarks(cx.getImageData(0,0,cvs.width,cvs.height),k)}catch(e){}
+   const sig=sigOf(ms);hist.push(sig);if(hist.length>4)hist.shift();
+   if(sig&&sig!==shown&&hist.filter(x=>x===sig).length>=2){show(sig);return}
+   if(ms.length&&!sig&&mode==='짝 확인')hn.textContent='한 장 더 나란히!';else if(!ms.length)hn.textContent=HINT[mode]}
+  tmo=setTimeout(loop,120)};
+ cleanup=()=>{clearTimeout(tmo);paused=true;stream&&stream.getTracks().forEach(t=>t.stop())};
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof AR==='undefined'){hn.textContent='이 기기에서는 카메라를 쓸 수 없어요';return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false}).then(st=>{
+  if(!v.isConnected){st.getTracks().forEach(t=>t.stop());return}stream=st;v.srcObject=st;v.play().catch(()=>{});hn.textContent=HINT[mode];KZ.vplay(['k_scan']);loop()
+ }).catch(()=>{hn.textContent='카메라를 켜지 못했어요 · 설정에서 카메라 허용'})}
+
+/* ── 설정 ── */
+function settings(){const seg=(name,opts,val)=>`<div class="seg">${opts.map(([v,l])=>`<button data-k="${name}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join('')}</div>`;
+ app.innerHTML=topBar('설정','home')+`
+ <div class="setrow"><b>글씨 크기</b>${seg('fs',[[1,'크게'],[1.2,'더 크게'],[1.4,'아주 크게']],CFG.fs)}</div>
+ <div class="setrow"><b>화면 색</b>${seg('hc',[[false,'보통'],[true,'검은 바탕 · 노란 글씨']],CFG.hc)}</div>
+ <div class="setrow"><b>목소리</b>${seg('snd',[[true,'켜기'],[false,'끄기']],CFG.snd)}<input type="range" min="0.2" max="1" step="0.1" value="${CFG.vol}" id="vol"></div>
+ <div class="setrow"><b>카메라</b>${seg('cam',[['environment','뒤 카메라'],['user','앞 카메라']],CFG.cam)}</div>
+ <div class="setrow"><b>만든 것 · 출처</b><p class="setnote" style="margin:0">키오스크 화면은 연습용으로 새로 만든 가게예요(실제 상표 아님 · 결제는 그림만, 카드 정보를 받지 않아요). 카드 읽기: js-aruco2 (MIT 라이선스) · 목소리: 타입캐스트 · 글꼴: G마켓 산스 · 페이퍼로지 · 새날에듀</p></div>`;
+ bind();app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{KZ.beep();const k=b.dataset.k,raw=b.dataset.v;CFG[k]=raw==='true'?true:raw==='false'?false:isNaN(raw)?raw:Number(raw);save();settings()});
+ app.querySelector('#vol').oninput=e=>{CFG.vol=Number(e.target.value);save()}}
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+go(SCR.home);
+</script>
+</body></html>
