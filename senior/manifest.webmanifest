@@ -1,12 +1,12 @@
 {
  "name": "다 함께 어르신 도우미",
  "short_name": "어르신 도우미",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
  "orientation": "portrait",
  "background_color": "#F4F1EA",
  "theme_color": "#1F6F78",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
  "lang": "ko",
  "icons": [
   {

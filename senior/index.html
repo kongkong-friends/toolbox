@@ -50,11 +50,11 @@ input[type=range]{width:100%;height:2rem}
 <style>/* 키오스크 연습 기계 — 두 앱 공용 (글자 크기는 앱이 html font-size · --fs 로 정함) */
 .kz{display:flex;flex-direction:column;gap:.45rem;flex:1;min-height:0;position:relative}
 .kz-top{display:flex;align-items:center;gap:.5rem}
-.kz-top b{flex:1;text-align:center;font-family:G,P,sans-serif;font-size:1.05rem}
+.kz-top b{flex:1;text-align:center;font-family:G,P,sans-serif;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .kz-back{background:#fff;border:2px solid var(--line);border-radius:.7rem;padding:.4rem .7rem;font-family:G,P;font-size:.85rem}
 .kz-mode{border-radius:2rem;padding:.25rem .7rem;font-size:.78rem;color:#fff;background:#2E8B57;font-family:G,P}
 .kz-mode.s{background:#E8742C}
-.kz-order{background:#FFF8D6;border:2px dashed #E0B935;border-radius:.9rem;padding:.45rem .8rem;font-size:.92rem}
+.kz-order{background:#FFF8D6;border:2px dashed #E0B935;border-radius:.9rem;padding:.35rem .8rem;font-size:.85rem}
 .kz-order .oh{display:flex;align-items:center;justify-content:space-between;font-family:G,P}
 .kz-order ul{margin:.25rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.15rem .8rem}
 .kz-order li:first-child{grid-column:1/-1;font-family:G,P}
@@ -63,7 +63,7 @@ input[type=range]{width:100%;height:2rem}
 .mini{background:#fff;border:2px solid var(--line);border-radius:.6rem;padding:.25rem .6rem;font-size:.8rem;font-family:G,P}
 .kz-dev{flex:1;min-height:0;display:flex;flex-direction:column;background:#2B2F36;border-radius:1.2rem;padding:.55rem .55rem .4rem;box-shadow:0 .4rem 1rem rgba(0,0,0,.25);position:relative;overflow:hidden}
 .kz-ks{flex:1;min-height:0;background:#fff;border-radius:.6rem;overflow:auto;position:relative;display:flex;flex-direction:column;font-size:.86rem}
-.kz-hw{display:flex;align-items:center;gap:.5rem;padding:.45rem .2rem 0;color:#cfd4dc;font-size:.7rem}
+.kz-hw{display:flex;align-items:center;gap:.5rem;padding:.45rem .2rem 0;color:#cfd4dc;font-size:.7rem;white-space:nowrap}
 .kz-hw .bell{background:#3A404A;color:#fff;border-radius:.6rem;padding:.3rem .5rem;display:flex;align-items:center;gap:.25rem;font-size:.75rem}
 .kz-hw .slot{flex:1;position:relative;display:flex;align-items:center;gap:.4rem}
 .kz-hw .slot i{display:block;width:3.4rem;height:.55rem;border-radius:.3rem;background:#111;box-shadow:inset 0 0 0 2px #555}
@@ -77,7 +77,9 @@ input[type=range]{width:100%;height:2rem}
 .kz-bub{display:flex;align-items:center;gap:.5rem;background:#fff;border:2px solid var(--line);border-radius:1rem;padding:.5rem .7rem;min-height:3.6rem}
 .kz-bub p{margin:0;flex:1;font-size:.95rem;line-height:1.35}
 /* 키오스크 화면 */
-.kh{display:flex;align-items:center;gap:.4rem;color:#fff;padding:.45rem .6rem;font-family:G,P}
+.kh{display:flex;align-items:center;gap:.4rem;color:#fff;padding:.45rem .6rem;font-family:G,P;}
+.khw{position:sticky;top:0;z-index:4}
+.kh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .kh b{flex:1}
 .khome{background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:.5rem;padding:.2rem .5rem;font-size:.78rem;font-family:G,P}
 .kt-time{background:#fff;color:#C0392B;border-radius:.4rem;padding:0 .4rem;font-size:.8rem}
@@ -97,7 +99,7 @@ input[type=range]{width:100%;height:2rem}
 .tabs{display:flex;gap:.3rem;padding:.4rem .5rem 0;border-bottom:2px solid #e7e9ee}
 .tabs button{flex:1;background:#F3F5F8;border-radius:.5rem .5rem 0 0;padding:.45rem .2rem;font-family:G,P;font-size:.85rem;position:relative}
 .tabs button.on{background:var(--hc);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(6.2rem * var(--fs,1)),1fr));gap:.45rem;padding:.5rem;flex:1;align-content:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.45rem;padding:.5rem;flex:1;align-content:start}
 .it{position:relative;background:#fff;border:2px solid #D5DAE2;border-radius:.7rem;padding:.4rem .2rem;display:flex;flex-direction:column;align-items:center;gap:.1rem}
 .it .ie{font-size:2rem;line-height:1.1}
 .it b{font-family:G,P;font-size:.85rem}
@@ -107,7 +109,8 @@ input[type=range]{width:100%;height:2rem}
 .cartbar{display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;background:#F3F5F8;border-top:2px solid #e7e9ee;font-size:.8rem;position:sticky;bottom:0}
 .cartbar span{flex:1}
 .cartbar .pay{background:#B8BEC9;color:#fff;border-radius:.5rem;padding:.35rem .7rem;font-family:G,P}
-.mod{position:absolute;inset:0;background:rgba(20,24,32,.55);display:flex;align-items:center;justify-content:center;padding:.6rem}
+.mod{position:absolute;inset:0;background:rgba(20,24,32,.55);display:flex;align-items:center;justify-content:center;padding:.6rem;overflow:auto;z-index:5}
+.kz-ks.t-opt,.kz-ks.t-up,.kz-ks.t-qty,.kz-ks.t-cart{overflow:hidden}
 .mb{background:#fff;border-radius:.9rem;width:100%;padding:.4rem 0 .2rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.3)}
 .mt{font-family:G,P;font-size:1.02rem;text-align:center;padding:.4rem .5rem 0}
 .sel{text-align:center;color:#5B6475;margin:.2rem 0}
@@ -159,13 +162,33 @@ input[type=range]{width:100%;height:2rem}
 .cardx.glow::after{right:-1.6rem;bottom:-.4rem}
 @keyframes gl{50%{outline-color:#FF8A00;box-shadow:0 0 0 .5rem rgba(255,201,60,.35)}}
 /* 모국어(작게) */
-.ml{display:block;font-family:P,'Noto Sans',sans-serif;font-size:.72em;font-weight:400;color:#4A6FA5;line-height:1.2}
+.ml{display:block;font-family:'Noto Sans','NotoSansKhmer',system-ui,sans-serif;font-size:.72em;font-weight:400;color:#4A6FA5;line-height:1.2}
 .kh .ml,.tabs .on .ml,.kb.pri .ml,.tapall.ad .ml{color:inherit;opacity:.85}
 /* 고대비 */
 .hc .kz-ks{background:#000;color:#FFE600}
 .hc .kb,.hc .it,.hc .kpad button,.hc .qb,.hc .tabs button{background:#000;color:#FFE600;border-color:#FFE600}
 .hc .kb small,.hc .it small,.hc .line span,.hc .pr small{color:#fff}
 .hc .info,.hc .cartbar{background:#111}
+/* 이전 버튼 · 화면 섞기(sk1 = 메뉴 칸 왼쪽 세로 · sk2 = 한 줄 목록) */
+.kprev{margin-right:.2rem}
+.mwrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.mwrap.sk1{flex-direction:row}
+.mwrap.sk1 .tabs{flex-direction:column;border-bottom:0;border-right:2px solid #e7e9ee;padding:.4rem 0 .4rem .4rem;width:28%}
+.mwrap.sk1 .tabs button{border-radius:.5rem 0 0 .5rem;flex:0 0 auto;padding:.7rem .2rem}
+.mwrap.sk1 .grid{grid-template-columns:1fr 1fr}
+.mwrap.sk2 .grid{grid-template-columns:1fr;gap:.35rem}
+.mwrap.sk2 .it{flex-direction:row;justify-content:flex-start;gap:.6rem;padding:.35rem .7rem}
+.mwrap.sk2 .it small{margin-left:auto}
+.mwrap.sk2 .tabs button{border-radius:2rem;margin:.1rem}
+/* 가로 화면(태블릿 가로 · 프로젝터): 왼쪽 주문서 · 말풍선 / 오른쪽 기계 */
+@media (orientation:landscape){
+ .kz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr auto;column-gap:.8rem}
+ .kz-top{grid-column:1/-1}
+ .kz-order{grid-column:1;grid-row:2;align-self:start}
+ .kz-order ul{grid-template-columns:1fr}
+ .kz-bub{grid-column:1;grid-row:3}
+ .kz-dev{grid-column:2;grid-row:2/4}
+}
 </style>
 </head><body>
 <div id="app"></div>
@@ -1420,12 +1443,13 @@ AR.DICTIONARIES['ARUCO_4X4_1000'] = {
 <script>/* 키오스크 연습 기계 (12/3) — «어르신 도우미» · «키오스크 교실» 두 앱이 같이 씀
    - 상표 · 로고 없는 연습용 가게 · 결제는 그림만(카드 번호 · 개인 정보 안 받음)
    - 화면 기준: 국가 «무인정보단말기 UI 가이드»(그림 + 글자 · 처음으로 늘 보이기 · 단계 표시 · 시간 재촉 없음)
-   - 난이도 easy(메뉴 적게 · 옵션 없음) / normal / real(광고 첫 화면 · 더 사라는 화면 · 품절 · 시간 제한 켤 수 있음)
+   - 단계 1~5(아래 «단계» 설명) · 어르신 앱은 3 · 키오스크 교실은 학생마다
+   - 단계마다 혼자 했는지 · 주문서 · 반짝 · 직원 호출 도움을 기록(과제분석 점검표)
    - 모드 f = 따라 하기(누를 곳 반짝 + 목소리) / s = 혼자 하기(주문서 · 틀리면 주문서 → 두 번째부터 반짝)
    - 화면 글자는 tr() 로 «한국어 + 모국어(작게)» — 번역표 KZ.lang(표)로 넣음(키 = 한국어 글) */
 'use strict';
 const KZ = (() => {
-  const CFG = { snd: true, vol: 1 };
+  const CFG = { snd: true, vol: 1, rate: 1 };
   let SAY = {}, L = null;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tr = ko => L && L[ko] ? `${esc(ko)}<span class="ml">${esc(L[ko])}</span>` : esc(ko);
@@ -1435,7 +1459,7 @@ const KZ = (() => {
   let au = null, q = [], AC = null;
   function vstop() { q = []; if (au) { au.onended = au.onerror = null; try { au.pause() } catch (e) { } au = null } }
   function vplay(ids) { vstop(); if (!CFG.snd) return; q = ids.filter(Boolean); vnext() }
-  function vnext() { const id = q.shift(); if (!id) return; const a = new Audio('voice/' + id + '.mp3'); a.volume = CFG.vol; au = a; a.onended = a.onerror = () => { if (au === a) vnext() }; a.play().catch(() => { }) }
+  function vnext() { const id = q.shift(); if (!id) return; const a = new Audio('voice/' + id + '.mp3'); a.volume = CFG.vol; a.playbackRate = CFG.rate || 1; au = a; a.onended = a.onerror = () => { if (au === a) vnext() }; a.play().catch(() => { }) }
   function beep(f = 880, d = .07, v = .12) {
     if (!CFG.snd) return;
     try {
@@ -1470,8 +1494,8 @@ const KZ = (() => {
     cafe: {
       kind: 'food', name: '카페 주문', sub: '커피 · 차 · 빵', icon: '☕', color: '#7A5230', dark: '#553820', shop: '햇살 카페',
       menu: {
-        '커피': [I('아메리카노', 3000, '☕', '잔', ['temp', 'size']), I('카페라테', 3500, '☕', '잔', ['temp', 'size']), I('바닐라라테', 4000, '🥛', '잔', ['temp', 'size']), I('카푸치노', 3500, '☕', '잔', ['temp', 'size'])],
-        '차 · 음료': [I('유자차', 3500, '🍋', '잔', ['temp', 'size']), I('쌍화차', 4000, '🍵', '잔', ['size']), I('생강차', 3500, '🍵', '잔', ['temp', 'size']), I('딸기주스', 4500, '🍓', '잔', ['size'], { sold: 1 })],
+        '커피': [I('아메리카노', 3000, '☕', '잔', ['temp', 'size']), I('카페라테', 3500, '☕', '잔', ['temp', 'size']), I('바닐라라테', 4000, '🥛', '잔', ['temp', 'size'], { sold: 1 }), I('카푸치노', 3500, '☕', '잔', ['temp', 'size'])],
+        '차 · 음료': [I('유자차', 3500, '🍋', '잔', ['temp', 'size']), I('쌍화차', 4000, '🍵', '잔', ['size']), I('생강차', 3500, '🍵', '잔', ['temp', 'size']), I('딸기주스', 4500, '🍓', '잔', ['size'])],
         '빵': [I('카스텔라', 2500, '🍰', '개'), I('크루아상', 3000, '🥐', '개'), I('단팥빵', 2000, '🍞', '개'), I('쿠키', 1500, '🍪', '개')],
       },
       up: { t: '함께 드시면 좋아요', ch: [['카스텔라', '+2,500원'], ['쿠키', '+1,500원'], ['선택 안 함', '']] },
@@ -1499,71 +1523,143 @@ const KZ = (() => {
   const tickPrice = (s, cnt) => { const b = BASE[s.to] * (s.kind === '고속버스' ? .6 : 1); return PPL.reduce((t, [n, , r]) => t + Math.round(b * r / 100) * 100 * (cnt[n] || 0), 0) };
   const pplText = c => PPL.filter(([n]) => c[n]).map(([n]) => `${n} ${c[n]}명`).join(' · ');
 
-  /* ── 단계 만들기 ── */
+  /* ── 단계(1~5) ──
+     1 그림 4개(메뉴 → 카드 → 끝) · 2 쉬움(매장/포장 · 수량 · 확인) · 3 보통(메뉴 칸 · 옵션 · 결제 방법 · 영수증)
+     4 실전(광고 첫 화면 · 더 사라는 화면 · 품절) · 5 실전 + 시간 제한 + 화면 섞기 */
+  const LVN = { easy: 2, normal: 3, real: 4 };
   const PAY = { t: 'choice', say: 'k_pay', title: '어떻게 계산할까요?', tgt: '카드', cols: 1, ch: [['카드', '카드 결제', '신용카드 · 체크카드', '💳'], ['현금', '현금 결제', '카운터에서 내요', '💵'], ['쿠폰', '모바일 쿠폰', '', '📱']] };
   const CARD = { t: 'card', say: 'k_insert', seq: ['insert', 'remove'] };
   const RC = s => ({ t: 'choice', say: 'k_receipt', title: '영수증을 받을까요?', key: 'rc', tgt: s.rc, ch: [['받기', '받을게요', '', '🧾'], ['안 받기', '안 받을게요', '', '🙅']] });
-  const START = lv => ({ t: lv === 'real' ? 'ad' : 'tap', say: 'k_start', tgt: 'start' });
+  const START = lv => ({ t: lv >= 4 ? 'ad' : 'tap', say: 'k_start', tgt: 'start' });
   const BUILD = {
     food(s, m, lv) {
-      const it = itemOf(m, s.item), a = [START(lv),
-      { t: 'choice', say: 'k_eat', title: '어디에서 드세요?', key: 'eat', tgt: s.eat, ch: [['매장', '먹고 가기', '매장에서 먹어요', '🍽️'], ['포장', '포장하기', '가지고 가요', '🛍️']] },
-      { t: 'menu', say: lv === 'easy' ? 'k_menu_e' : 'k_menu', tgt: s.item }];
-      if (lv !== 'easy') optKeys(it, s).forEach(k => a.push({ t: 'opt', key: k, say: OPTS[k].say, tgt: s[k] }));
-      if (m.up && lv !== 'easy' && (m.up.always || lv === 'real')) a.push({ t: 'up', say: 'k_up', tgt: '선택 안 함' });
-      a.push({ t: 'qty', say: 'k_qty', seq: [...Array(s.qty - 1).fill('+'), '담기'] }, { t: 'cart', say: 'k_cart', tgt: '결제하기' }, PAY, CARD);
-      if (lv !== 'easy') a.push(RC(s));
-      a.push({ t: 'done', say: 'k_num', msg: '주문이 끝났습니다', what: '번호표' });
+      const it = itemOf(m, s.item), a = [START(lv)];
+      if (lv >= 2) a.push({ t: 'choice', say: 'k_eat', title: '어디에서 드세요?', key: 'eat', tgt: s.eat, ch: [['매장', '먹고 가기', '매장에서 먹어요', '🍽️'], ['포장', '포장하기', '가지고 가요', '🛍️']] });
+      a.push({ t: 'menu', say: lv >= 3 ? 'k_menu' : 'k_menu_e', tgt: s.item });
+      if (lv >= 3) optKeys(it, s).forEach(k => a.push({ t: 'opt', key: k, say: OPTS[k].say, tgt: s[k] }));
+      if (m.up && lv >= 3 && (m.up.always || lv >= 4)) a.push({ t: 'up', say: 'k_up', tgt: '선택 안 함' });
+      if (lv >= 2) a.push({ t: 'qty', say: 'k_qty', seq: [...Array(s.qty - 1).fill('+'), '담기'] }, { t: 'cart', say: 'k_cart', tgt: '결제하기' });
+      if (lv >= 3) a.push(PAY);
+      a.push(CARD);
+      if (lv >= 3) a.push(RC(s));
+      a.push({ t: 'done', say: 'k_num', msg: '주문이 끝났습니다', get: '아래에서 번호표를 받으세요' });
       return a
     },
     hosp(s, m, lv) {
-      const a = [START(lv), { t: 'choice', say: 'k_h_menu', title: '무엇을 하시겠어요?', tgt: s.job, cols: 1, ch: [['접수', '진료 접수', '진료받으러 왔어요', '📋'], ['수납', '진료비 내기', '진료가 끝났어요', '💰'], ['처방전', '처방전 다시 받기', '', '📄'], ['서류', '서류 떼기', '진단서 · 확인서', '🗂️']] }];
-      if (s.job === '접수') a.push({ t: 'choice', say: 'k_h_first', title: '이 병원에 와 본 적 있어요?', key: 'visit', tgt: s.visit, ch: [['처음', '처음 왔어요', '', '🆕'], ['다시', '다시 왔어요', '전에 와 봤어요', '🔁']] });
-      a.push({ t: 'keypad', say: 'k_h_birth', title: '생년월일 6자리를 눌러 주세요', seq: [...s.birth, '확인'] }, { t: 'confirm', say: 'k_h_name', tgt: '예' });
-      if (s.job === '접수') a.push({ t: 'choice', say: 'k_h_dept', title: '진료과를 골라 주세요', tgt: s.dept, ch: DEPTS.map(d => [d[0], d[0], d[1], d[2]]) }, { t: 'done', say: 'k_h_done', msg: '접수가 끝났습니다', what: '번호표' });
-      else { a.push({ t: 'fee', say: 'k_fee', tgt: '결제하기' }, PAY, CARD); if (lv !== 'easy') a.push(RC(s)); a.push({ t: 'done', say: 'k_h_paid', msg: '수납이 끝났습니다', what: '처방전' }) }
+      const a = [START(lv)];
+      if (lv >= 2) a.push({ t: 'choice', say: 'k_h_menu', title: '무엇을 하시겠어요?', tgt: s.job, cols: 1, ch: [['접수', '진료 접수', '진료받으러 왔어요', '📋'], ['수납', '진료비 내기', '진료가 끝났어요', '💰'], ['처방전', '처방전 다시 받기', '', '📄'], ['서류', '서류 떼기', '진단서 · 확인서', '🗂️']] });
+      if (lv >= 3 && s.job === '접수') a.push({ t: 'choice', say: 'k_h_first', title: '이 병원에 와 본 적 있어요?', key: 'visit', tgt: s.visit, ch: [['처음', '처음 왔어요', '', '🆕'], ['다시', '다시 왔어요', '전에 와 봤어요', '🔁']] });
+      a.push({ t: 'keypad', say: 'k_h_birth', title: '생년월일 6자리를 눌러 주세요', seq: [...s.birth, '확인'] });
+      if (lv >= 2) a.push({ t: 'confirm', say: 'k_h_name', tgt: '예' });
+      if (s.job === '접수') a.push({ t: 'choice', say: 'k_h_dept', title: '진료과를 골라 주세요', tgt: s.dept, ch: DEPTS.map(d => [d[0], d[0], d[1], d[2]]) }, { t: 'done', say: 'k_h_done', msg: '접수가 끝났습니다', get: '아래에서 번호표를 받으세요' });
+      else { a.push({ t: 'fee', say: 'k_fee', tgt: '결제하기' }); if (lv >= 3) a.push(PAY); a.push(CARD); if (lv >= 3) a.push(RC(s)); a.push({ t: 'done', say: 'k_h_paid', msg: '수납이 끝났습니다', get: '아래에서 처방전을 받으세요' }) }
       return a
     },
     tick(s, m, lv) {
-      const a = [START(lv),
-      { t: 'choice', say: 'k_t_menu', title: '무엇을 하시겠어요?', tgt: '사기', cols: 1, ch: [['사기', '승차권 사기', '오늘 · 내일 표', '🎫'], ['찾기', '예매한 표 찾기', '', '🔎'], ['환불', '표 바꾸기 · 환불', '', '↩️']] },
-      { t: 'choice', say: 'k_t_to', title: '어디로 가세요? (출발: 서울)', key: 'to', tgt: s.to, cols: 3, ch: DESTS.map(d => [d, d, '', '']) },
-      { t: 'choice', say: 'k_t_day', title: '언제 가세요?', tgt: s.day, ch: [['오늘', '오늘', dayStr(0), '📅'], ['내일', '내일', dayStr(1), '📅']] },
-      { t: 'choice', say: 'k_t_time', title: '출발 시간을 골라 주세요', tgt: s.time, ch: TIMES.map(([t, n]) => [t, t + ' 출발', `남은 자리 ${n}석`, '🕘']) },
-      { t: 'people', say: 'k_t_people', want: s.ppl }];
-      if (lv !== 'easy') a.push({ t: 'choice', say: 'k_t_seat', title: '어떤 자리로 할까요?', tgt: s.seat, cols: 1, ch: [['창가', '창가 자리', '창문 옆', '🪟'], ['통로', '통로 자리', '나가기 편해요', '🚶'], ['아무 곳', '아무 곳이나', '자동으로 골라 줘요', '🎲']] });
-      a.push({ t: 'fee', say: 'k_fee', tgt: '결제하기' }, PAY, CARD, { t: 'done', say: 'k_t_done', msg: '승차권이 나왔습니다', what: '승차권' });
+      const a = [START(lv)];
+      if (lv >= 3) a.push({ t: 'choice', say: 'k_t_menu', title: '무엇을 하시겠어요?', tgt: '사기', cols: 1, ch: [['사기', '승차권 사기', '오늘 · 내일 표', '🎫'], ['찾기', '예매한 표 찾기', '', '🔎'], ['환불', '표 바꾸기 · 환불', '', '↩️']] });
+      a.push({ t: 'choice', say: 'k_t_to', title: '어디로 가세요? (출발: 서울)', key: 'to', tgt: s.to, cols: 3, ch: DESTS.map(d => [d, d, '', '']) });
+      if (lv >= 2) a.push({ t: 'choice', say: 'k_t_day', title: '언제 가세요?', tgt: s.day, ch: [['오늘', '오늘', dayStr(0), '📅'], ['내일', '내일', dayStr(1), '📅']] });
+      a.push({ t: 'choice', say: 'k_t_time', title: '출발 시간을 골라 주세요', tgt: s.time, ch: TIMES.map(([t, n]) => [t, t + ' 출발', `남은 자리 ${n}석`, '🕘']) });
+      if (lv >= 2) a.push({ t: 'people', say: 'k_t_people', want: s.ppl });
+      if (lv >= 3) a.push({ t: 'choice', say: 'k_t_seat', title: '어떤 자리로 할까요?', key: 'seat', tgt: s.seat, cols: 1, ch: [['창가', '창가 자리', '창문 옆', '🪟'], ['통로', '통로 자리', '나가기 편해요', '🚶'], ['아무 곳', '아무 곳이나', '자동으로 골라 줘요', '🎲']] });
+      a.push({ t: 'fee', say: 'k_fee', tgt: '결제하기' });
+      if (lv >= 3) a.push(PAY);
+      a.push(CARD, { t: 'done', say: 'k_t_done', msg: '승차권이 나왔습니다', get: '아래에서 승차권을 받으세요' });
       return a
     },
   };
+  /* 과제분석 점검표에 쓰는 단계 이름 */
+  const STEPNAME = {
+    k_start: '시작 화면 누르기', k_eat: '매장 · 포장 고르기', k_menu: '메뉴 칸에서 메뉴 찾기', k_menu_e: '메뉴 고르기', k_temp: '따뜻하게 · 차갑게 고르기', k_size: '크기 고르기',
+    k_amt: '양 고르기', k_spicy: '맵기 고르기', k_set: '세트 · 단품 고르기', k_side: '세트 사이드 고르기', k_drink: '세트 음료 고르기', k_up: '더 사라는 화면 거절하기',
+    k_qty: '수량 정하고 담기', k_cart: '주문 확인하고 결제하기', k_pay: '결제 방법 고르기', k_insert: '카드 꽂고 빼기', k_receipt: '영수증 고르기',
+    k_h_menu: '할 일(접수 · 수납) 고르기', k_h_first: '처음 · 다시 고르기', k_h_birth: '생년월일 숫자 누르기', k_h_name: '본인 확인하기', k_h_dept: '진료과 고르기', k_fee: '금액 확인하고 결제하기',
+    k_t_menu: '승차권 사기 고르기', k_t_to: '도착지 고르기', k_t_day: '날짜 고르기', k_t_time: '시간 고르기', k_t_people: '타는 사람 수 정하기', k_t_seat: '자리 고르기',
+  };
+  const HELP = ['혼자', '주문서 보고', '반짝 보고', '직원 호출', '따라 하기'];   // 단계 기록 값 0~4
 
-  /* ── 주문서 ── */
-  function orderLines(m, s) {
+  /* ── 주문서(한국어 + 모국어) ── */
+  const trw = x => (L && L[x]) || x;
+  function orderLines(m, s, lv = 3) {
+    const L2 = (ko, ml) => ({ ko, ml: ml === undefined ? trw(ko) : ml });
     if (m.kind === 'food') {
-      const it = itemOf(m, s.item), opt = optKeys(it, s).map(k => s[k]).join(' · ');
-      return [`${it.e} ${s.item}${opt ? ` (${opt})` : ''} · ${s.qty}${it.u}`, s.eat === '매장' ? '🍽️ 매장에서 먹어요' : '🛍️ 포장해요', '💳 카드로 내요', s.rc === '받기' ? '🧾 영수증 받아요' : '🧾 영수증 안 받아요']
+      const it = itemOf(m, s.item), ok = lv >= 3 ? optKeys(it, s) : [], q = lv >= 2 ? s.qty : 1;
+      const a = [L2(`${it.e} ${s.item}${ok.length ? ` (${ok.map(k => s[k]).join(' · ')})` : ''} · ${q}${it.u}`, `${trw(s.item)}${ok.length ? ` (${ok.map(k => trw(s[k])).join(' · ')})` : ''} · ${q}`)];
+      if (lv >= 2) a.push(L2(s.eat === '매장' ? '🍽️ 매장에서 먹어요' : '🛍️ 포장해요'));
+      a.push(L2('💳 카드로 내요'));
+      if (lv >= 3) a.push(L2(s.rc === '받기' ? '🧾 영수증 받아요' : '🧾 영수증 안 받아요'));
+      return a
     }
-    if (m.kind === 'hosp') return s.job === '접수'
-      ? [`📋 진료 접수 · ${s.visit === '처음' ? '처음 왔어요' : '다시 왔어요'}`, `🎂 생년월일 ${s.birth}`, `🙂 이름 ${s.name}`, `🏥 ${s.dept}`]
-      : ['💰 진료비 내기', `🎂 생년월일 ${s.birth}`, `🙂 이름 ${s.name}`, '💳 카드로 내요', s.rc === '받기' ? '🧾 영수증 받아요' : '🧾 영수증 안 받아요'];
-    return [`🎫 ${s.kind}표 · 서울 → ${s.to}`, `📅 ${s.day} ${s.time} 출발`, `👥 ${pplText(s.ppl)}`, `💺 ${s.seat === '아무 곳' ? '아무 자리나' : s.seat + ' 자리'}`, '💳 카드로 내요']
+    if (m.kind === 'hosp') {
+      const a = s.job === '접수' ? [L2(`📋 진료 접수${lv >= 3 ? ` · ${s.visit === '처음' ? '처음 왔어요' : '다시 왔어요'}` : ''}`, `${trw('진료 접수')}${lv >= 3 ? ` · ${trw(s.visit === '처음' ? '처음 왔어요' : '다시 왔어요')}` : ''}`)] : [L2('💰 진료비 내기')];
+      a.push(L2(`🎂 생년월일 ${s.birth}`, `${trw('생년월일')} ${s.birth}`), L2(`🙂 이름 ${s.name}`, `${trw('이름')} ${s.name}`));
+      if (s.job === '접수') a.push(L2(`🏥 ${s.dept}`, trw(s.dept))); else { a.push(L2('💳 카드로 내요')); if (lv >= 3) a.push(L2(s.rc === '받기' ? '🧾 영수증 받아요' : '🧾 영수증 안 받아요')) }
+      return a
+    }
+    const a = [L2(`🎫 ${s.kind}표 · 서울 → ${s.to}`, `${trw(s.kind + '표')} · ${trw('서울')} → ${trw(s.to)}`), L2(`📅 ${lv >= 2 ? s.day + ' ' : ''}${s.time} 출발`, `${lv >= 2 ? trw(s.day) + ' ' : ''}${s.time}`)];
+    if (lv >= 2) a.push(L2(`👥 ${pplText(s.ppl)}`, PPL.filter(([n]) => s.ppl[n]).map(([n]) => `${trw(n)} ${s.ppl[n]}`).join(' · ')));
+    if (lv >= 3) a.push(L2(`💺 ${s.seat === '아무 곳' ? '아무 자리나' : s.seat + ' 자리'}`, trw(s.seat === '아무 곳' ? '아무 자리나' : s.seat + ' 자리')));
+    a.push(L2('💳 카드로 내요'));
+    return a
   }
+
+  /* ── 화면 섞기(같은 가게 · 다른 화면) ── */
+  const SKIN = [
+    { c: null, lab: {} },
+    { c: '#264653', lab: { 결제하기: '주문하기', 처음으로: '처음 화면', 장바구니: '주문 내역', 담기: '주문 담기', 이전: '뒤로' } },
+    { c: '#5A3E85', lab: { 결제하기: '계산하기', 처음으로: '홈', 장바구니: '선택한 메뉴', 담기: '추가', 이전: '이전 화면' } },
+  ];
 
   /* ── 화면 그리기 ── */
-  const btn = (v, label, sub, ico, cls = '') => `<button class="kb ${cls}" data-v="${esc(v)}">${ico ? `<span class="ki">${ico}</span>` : ''}<b>${tr(label)}</b>${sub ? `<small>${tr(sub)}</small>` : ''}</button>`;
-  function head(st) {
-    const m = st.m, n = st.steps.length - 1, k = Math.min(st.i, n);
-    const shop = m.kind === 'tick' ? `${st.s.kind} ${m.shop}` : m.shop;
-    return `<div class="kh" style="background:${m.color}"><b>${tr(shop)}</b>${st.timer ? `<span class="kt-time" id="tm">⏱ ${st.left}</span>` : ''}<button class="khome" data-home>${tr('처음으로')}</button></div>
-    <div class="kp-bar"><i style="width:${Math.round(k / n * 100)}%"></i></div>`
-  }
-  function menuBody(st) {
-    const m = st.m, easy = st.lv === 'easy', tabs = Object.keys(m.menu), tab = easy ? itemOf(m, st.s.item).tab : st.tab;
-    const items = m.menu[tab];
-    const cart = st.cart ? `${st.item} ${st.qty}개` : '';
-    return (easy ? '' : `<div class="tabs">${tabs.map(t => `<button data-tab="${esc(t)}" class="${t === tab ? 'on' : ''}">${tr(t)}</button>`).join('')}</div>`) +
-      `<div class="grid">${items.map(x => { const so = x.sold && st.lv === 'real'; return `<button class="it${so ? ' sold' : ''}" ${so ? 'data-sold' : `data-v="${esc(x.n)}"`}><span class="ie">${x.e}</span><b>${tr(x.n)}</b><small>${so ? tr('품절') : won(x.p)}</small></button>` }).join('')}</div>
-     <div class="cartbar"><span>${tr('장바구니')} ${cart ? esc(cart) : '0개'}</span><b>${won(st.cart ? total(st) : 0)}</b><button class="pay" disabled>${tr('결제하기')}</button></div>`
+  function draws(st) {
+    const sk = SKIN[st.skin], lab = x => sk.lab[x] || x;
+    const btn = (v, label, sub, ico, cls = '') => `<button class="kb ${cls}" data-v="${esc(v)}">${ico ? `<span class="ki">${ico}</span>` : ''}<b>${tr(lab(label))}</b>${sub ? `<small>${tr(sub)}</small>` : ''}</button>`;
+    const color = sk.c || st.m.color;
+    function head() {
+      const m = st.m, n = st.steps.length - 1, k = Math.min(st.i, n);
+      const shop = m.kind === 'tick' ? `${st.s.kind} ${m.shop}` : m.shop;
+      return `<div class="khw"><div class="kh" style="background:${color}"><button class="khome kprev" data-prev ${prevIndex() < 0 ? 'style="visibility:hidden"' : ''}>◀ ${tr(lab('이전'))}</button><b>${tr(shop)}</b>${st.timer ? `<span class="kt-time" id="tm">⏱ ${st.left}</span>` : ''}<button class="khome" data-home>${tr(lab('처음으로'))}</button></div>
+      <div class="kp-bar"><i style="width:${Math.round(k / n * 100)}%;background:${color}"></i></div></div>`
+    }
+    function prevIndex() { for (let j = st.i - 1; j >= 0; j--) if (!['tap', 'ad', 'card', 'done'].includes(st.steps[j].t)) return j; return -1 }
+    function menuBody() {
+      const m = st.m, tabs = Object.keys(m.menu), tab = st.lv < 3 ? itemOf(m, st.s.item).tab : st.tab;
+      let items = m.menu[tab].slice(); if (st.skin) items = st.skin === 1 ? items.reverse() : [items[1], items[3], items[0], items[2]].filter(Boolean);
+      const cart = st.cart ? `${st.item} ${st.qty}개` : '';
+      const tabsH = st.lv < 3 ? '' : `<div class="tabs">${(st.skin === 2 ? tabs.slice().reverse() : tabs).map(t => `<button data-tab="${esc(t)}" class="${t === tab ? 'on' : ''}">${tr(t)}</button>`).join('')}</div>`;
+      const grid = `<div class="grid">${items.map(x => { const so = x.sold && st.lv >= 4; return `<button class="it${so ? ' sold' : ''}" ${so ? 'data-sold' : `data-v="${esc(x.n)}"`}><span class="ie">${x.e}</span><b>${tr(x.n)}</b><small>${so ? tr('품절') : won(x.p)}</small></button>` }).join('')}</div>`;
+      const bar = st.lv < 2 ? '' : `<div class="cartbar"><span>${tr(lab('장바구니'))} ${cart ? esc(cart) : '0개'}</span><b>${won(st.cart ? total(st) : 0)}</b><button class="pay" disabled>${tr(lab('결제하기'))}</button></div>`;
+      return `<div class="mwrap sk${st.skin}">${tabsH}${grid}</div>${bar}`
+    }
+    const modal = inner => head() + menuBody() + `<div class="mod"><div class="mb">${inner}</div></div>`;
+    const ch = p => st.skin === 2 && p.ch.length <= 3 ? p.ch.slice().reverse() : p.ch;
+    const R = {
+      tap: () => head() + `<div class="tapall" data-v="start"><div class="ti">${st.m.icon}</div><b>${tr('화면을 눌러 시작하세요')}</b><span>Touch to start</span></div>`,
+      ad: () => head() + `<div class="tapall ad" data-v="start" style="--hc:${color}"><div class="adb"><b>${tr('오늘의 추천')}</b><span>${st.m.icon} ${st.m.icon} ${st.m.icon}</span><small>${tr('새 메뉴가 나왔어요!')}</small></div><p class="adt">${tr('주문하려면 화면을 눌러 주세요')}</p></div>`,
+      choice: p => head() + `<div class="kq">${tr(p.title)}</div><div class="cg" style="--cols:${p.cols || (p.ch.length > 4 ? 3 : 2)}">${ch(p).map(c => btn(c[0], c[1], c[2], c[3])).join('')}</div>`,
+      menu: () => head() + menuBody(),
+      opt: p => { const o = OPTS[p.key]; return modal(`<div class="mt">${tr(st.item)} — ${tr(o.t)}</div><div class="cg" style="--cols:${o.ch.length > 2 ? 3 : 2}">${(st.skin === 2 ? o.ch.slice().reverse() : o.ch).map(c => btn(c[0], c[0], c[1])).join('')}</div>`) },
+      up: () => modal(`<div class="mt">${tr(st.m.up.t)}</div><div class="cg" style="--cols:3">${st.m.up.ch.map(c => btn(c[0], c[0], c[1], c[0] === '선택 안 함' ? '✖' : (itemOf(st.m, c[0]) || {}).e)).join('')}</div>`),
+      qty: () => modal(`<div class="mt">${tr(st.item)}</div><p class="sel">${esc(selText(st))}</p><div class="qty"><button class="qb" data-v="-">−</button><b>${st.qty}</b><button class="qb" data-v="+">+</button></div><div class="row2">${btn('취소', '취소', '', '', 'ghost')}${btn('담기', '담기', '', '', 'pri')}</div>`),
+      cart: () => modal(`<div class="mt">${tr('주문 확인')}</div><div class="line"><b>${tr(st.item)}</b><span>${esc(selText(st))}${st.a.up && st.a.up !== '선택 안 함' ? ' · ' + esc(st.a.up) : ''}</span><span>${st.qty}개</span></div><div class="tot">${tr('합계')} <b>${won(total(st))}</b></div><div class="row2">${btn('더 담기', '더 담기', '', '', 'ghost')}${btn('결제하기', '결제하기', '', '', 'pri')}</div>`),
+      keypad: p => head() + `<div class="kq">${tr(p.title)}</div><div class="pin">${[0, 1, 2, 3, 4, 5].map(i => `<span>${st.digits[i] || ''}</span>`).join('')}</div><div class="kpad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '지우기', '0', '확인'].map(x => `<button data-v="${x}" class="${x === '확인' ? 'pri' : ''}">${tr(x)}</button>`).join('')}</div>`,
+      confirm: () => head() + `<div class="kq">${tr('본인 확인')}</div><div class="info"><b>${esc(st.s.name)} 님</b><span>${tr('생년월일')} ${st.s.birth.replace(/(\d\d)(\d\d)(\d\d)/, '$1. $2. $3.')}</span></div><p class="q">${tr('본인이 맞으세요?')}</p><div class="cg" style="--cols:2">${btn('아니요', '아니요', '', '', 'ghost')}${btn('예', '예', '', '', 'pri')}</div>`,
+      fee: () => {
+        const s = st.s;
+        const body = st.m.kind === 'hosp'
+          ? `<div class="info"><b>${esc(s.name)} 님</b><span>${tr('오늘 진료')} · ${tr(s.dept)}</span></div><div class="tot">${tr('낼 돈')} <b>${won(s.fee)}</b></div>`
+          : `<div class="info"><b>${tr('서울')} → ${tr(s.to)}</b><span>${s.day === '오늘' ? dayStr(0) : dayStr(1)} ${s.time} · ${pplText(st.cnt)}${st.a.seat ? ' · ' + esc(st.a.seat) : ''}</span></div><div class="tot">${tr('낼 돈')} <b>${won(tickPrice(s, st.cnt))}</b></div>`;
+        return head() + `<div class="kq">${tr('결제 금액 확인')}</div>${body}<div class="row2"><button class="kb ghost" data-prev><b>${tr(lab('이전'))}</b></button>${btn('결제하기', '결제하기', '', '', 'pri')}</div>`
+      },
+      people: () => head() + `<div class="kq">${tr('몇 명이 타세요?')}</div>${PPL.map(([n, d]) => `<div class="pr"><div><b>${tr(n)}</b><small>${tr(d)}</small></div><button class="qb" data-v="${n}-">−</button><b class="pc">${st.cnt[n]}</b><button class="qb" data-v="${n}+">+</button></div>`).join('')}<div class="row2">${btn('다음', '다음', '', '', 'pri')}</div>`,
+      card: () => head() + (st.pos === 0
+        ? `<div class="paywait"><div class="pw-i">💳</div><b>${tr('카드를 꽂아 주세요')}</b><p>${tr('아래 카드 칸에 칩이 들어가게 꽂아요')}</p><div class="arrow">⬇</div></div>`
+        : st.busy ? `<div class="paywait"><div class="spin" style="border-top-color:${color}"></div><b>${tr('결제 중입니다')}</b><p>${tr('카드를 빼지 마세요')}</p></div>`
+          : `<div class="paywait"><div class="pw-i">✔</div><b>${tr('결제가 끝났습니다')}</b><p>${tr('카드를 빼 주세요')}</p><div class="arrow">⬇</div></div>`),
+      done: p => head() + `<div class="fin"><div class="ok">✔</div><b>${tr(p.msg)}</b><p>${tr(p.get)}</p></div>`,
+    };
+    return { R, prevIndex, color }
   }
   function total(st) {
     const it = itemOf(st.m, st.item); if (!it) return 0; let p = it.p;
@@ -1572,55 +1668,38 @@ const KZ = (() => {
     return p * st.qty
   }
   const selText = st => { const it = itemOf(st.m, st.item); return it ? optKeys(it, st.a).map(k => st.a[k]).filter(Boolean).join(' · ') : '' };
-  const modal = (st, inner) => head(st) + menuBody(st) + `<div class="mod"><div class="mb">${inner}</div></div>`;
-  const R = {
-    tap: st => head(st) + `<div class="tapall" data-v="start"><div class="ti">${st.m.icon}</div><b>${tr('화면을 눌러 시작하세요')}</b><span>Touch to start</span></div>`,
-    ad: st => head(st) + `<div class="tapall ad" data-v="start"><div class="adb"><b>${tr('오늘의 추천')}</b><span>${st.m.icon} ${st.m.icon} ${st.m.icon}</span><small>${tr('새 메뉴가 나왔어요!')}</small></div><p class="adt">${tr('주문하려면 화면을 눌러 주세요')}</p></div>`,
-    choice: (st, p) => head(st) + `<div class="kq">${tr(p.title)}</div><div class="cg" style="--cols:${p.cols || (p.ch.length > 4 ? 3 : 2)}">${p.ch.map(c => btn(c[0], c[1], c[2], c[3])).join('')}</div>`,
-    menu: st => head(st) + menuBody(st),
-    opt: (st, p) => { const o = OPTS[p.key]; return modal(st, `<div class="mt">${tr(st.item)} — ${tr(o.t)}</div><div class="cg" style="--cols:${o.ch.length > 2 ? 3 : 2}">${o.ch.map(c => btn(c[0], c[0], c[1])).join('')}</div>`) },
-    up: (st, p) => modal(st, `<div class="mt">${tr(st.m.up.t)}</div><div class="cg" style="--cols:3">${st.m.up.ch.map(c => btn(c[0], c[0], c[1], c[0] === '선택 안 함' ? '✖' : (itemOf(st.m, c[0]) || {}).e)).join('')}</div>`),
-    qty: st => modal(st, `<div class="mt">${tr(st.item)}</div><p class="sel">${esc(selText(st))}</p><div class="qty"><button class="qb" data-v="-">−</button><b>${st.qty}</b><button class="qb" data-v="+">+</button></div><div class="row2">${btn('취소', '취소', '', '', 'ghost')}${btn('담기', '담기', '', '', 'pri')}</div>`),
-    cart: st => modal(st, `<div class="mt">${tr('주문 확인')}</div><div class="line"><b>${tr(st.item)}</b><span>${esc(selText(st))}${st.a.up && st.a.up !== '선택 안 함' ? ' · ' + esc(st.a.up) : ''}</span><span>${st.qty}개</span></div><div class="tot">${tr('합계')} <b>${won(total(st))}</b></div><div class="row2">${btn('더 담기', '더 담기', '', '', 'ghost')}${btn('결제하기', '결제하기', '', '', 'pri')}</div>`),
-    keypad: (st, p) => head(st) + `<div class="kq">${tr(p.title)}</div><div class="pin">${[0, 1, 2, 3, 4, 5].map(i => `<span>${st.digits[i] || ''}</span>`).join('')}</div><div class="kpad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '지우기', '0', '확인'].map(x => `<button data-v="${x}" class="${x === '확인' ? 'pri' : ''}">${tr(x)}</button>`).join('')}</div>`,
-    confirm: st => head(st) + `<div class="kq">${tr('본인 확인')}</div><div class="info"><b>${esc(st.s.name)} 님</b><span>생년월일 ${st.s.birth.replace(/(\d\d)(\d\d)(\d\d)/, '$1. $2. $3.')}</span></div><p class="q">${tr('본인이 맞으세요?')}</p><div class="cg" style="--cols:2">${btn('아니요', '아니요', '', '', 'ghost')}${btn('예', '예', '', '', 'pri')}</div>`,
-    fee: st => {
-      const s = st.s;
-      const body = st.m.kind === 'hosp'
-        ? `<div class="info"><b>${esc(s.name)} 님</b><span>${tr('오늘 진료')} · ${tr(s.dept)}</span></div><div class="tot">${tr('낼 돈')} <b>${won(s.fee)}</b></div>`
-        : `<div class="info"><b>서울 → ${tr(s.to)}</b><span>${s.day === '오늘' ? dayStr(0) : dayStr(1)} ${s.time} · ${pplText(st.cnt)}${st.a.seat ? ' · ' + esc(st.a.seat) : ''}</span></div><div class="tot">${tr('낼 돈')} <b>${won(tickPrice(s, st.cnt))}</b></div>`;
-      return head(st) + `<div class="kq">${tr('결제 금액 확인')}</div>${body}<div class="row2">${btn('이전', '이전', '', '', 'ghost')}${btn('결제하기', '결제하기', '', '', 'pri')}</div>`
-    },
-    people: st => head(st) + `<div class="kq">${tr('몇 명이 타세요?')}</div>${PPL.map(([n, d]) => `<div class="pr"><div><b>${tr(n)}</b><small>${tr(d)}</small></div><button class="qb" data-v="${n}-">−</button><b class="pc">${st.cnt[n]}</b><button class="qb" data-v="${n}+">+</button></div>`).join('')}<div class="row2">${btn('다음', '다음', '', '', 'pri')}</div>`,
-    card: st => head(st) + (st.pos === 0
-      ? `<div class="paywait"><div class="pw-i">💳</div><b>${tr('카드를 꽂아 주세요')}</b><p>${tr('아래 카드 칸에 칩이 들어가게 꽂아요')}</p><div class="arrow">⬇</div></div>`
-      : st.busy ? `<div class="paywait"><div class="spin"></div><b>${tr('결제 중입니다')}</b><p>${tr('카드를 빼지 마세요')}</p></div>`
-        : `<div class="paywait"><div class="pw-i">✔</div><b>${tr('결제가 끝났습니다')}</b><p>${tr('카드를 빼 주세요')}</p><div class="arrow">⬇</div></div>`),
-    done: (st, p) => head(st) + `<div class="fin"><div class="ok">✔</div><b>${tr(p.msg)}</b><p>${tr('아래에서 ' + p.what + '을 받으세요')}</p></div>`,
-  };
   function slip(st) {
     const s = st.s, m = st.m;
-    if (m.kind === 'food') return `<b>${tr('주문 번호')}</b><div class="num">${st.no}</div><p>${esc(st.item)} ${st.qty}개 · ${esc(st.a.eat || '')}</p>${st.a.rc === '받기' ? `<p class="rc">${tr('영수증')} · ${won(total(st))}</p>` : ''}`;
+    if (m.kind === 'food') return `<b>${tr('주문 번호')}</b><div class="num">${st.no}</div><p>${esc(st.item)} ${st.qty}개${st.a.eat ? ' · ' + esc(st.a.eat) : ''}</p>${st.a.rc === '받기' ? `<p class="rc">${tr('영수증')} · ${won(total(st))}</p>` : ''}`;
     if (m.kind === 'hosp') return s.job === '접수' ? `<b>${tr('대기 번호')}</b><div class="num">${st.no}</div><p>${esc(s.dept)} · ${esc(s.name)} 님</p>` : `<b>${tr('처방전')}</b><p>${esc(s.name)} 님 · ${esc(s.dept)}</p>${st.a.rc === '받기' ? `<p class="rc">${tr('영수증')} · ${won(s.fee)}</p>` : ''}`;
     const car = s.kind === '기차' ? `${3 + st.no % 6}호차 ` : '', seat = `${1 + st.no % 14}${st.a.seat === '통로' ? 'B' : 'A'}`;
-    return `<b>${esc(s.kind)} ${tr('승차권')}</b><p class="big">서울 → ${esc(s.to)}</p><p>${s.day === '오늘' ? dayStr(0) : dayStr(1)} ${s.time} 출발</p><p>${car}${seat} · ${pplText(st.cnt)}</p>`
+    return `<b>${esc(s.kind)} ${tr('승차권')}</b><p class="big">서울 → ${esc(s.to)}</p><p>${s.day === '오늘' ? dayStr(0) : dayStr(1)} ${s.time} 출발</p><p>${car}${seat}${pplText(st.cnt) ? ' · ' + pplText(st.cnt) : ''}</p>`
   }
 
-  /* ── 한 판 돌리기 ── */
+  /* ── 한 판 돌리기 ──
+     o = { lv: 1~5, scen: {기계: [주문서…]}, si: 주문서 번호(없으면 혼자 하기는 무작위), mix: 화면 섞기, timer: false 면 5단계도 시간 제한 끔,
+           onExit(), onDone(결과) } */
   let last = {};
   function run(root, key, mode, o = {}) {
-    const m = MACH[key], lv = o.lv || 'normal', scen = o.scen[key];
+    const m = MACH[key], lv = typeof o.lv === 'number' ? o.lv : (LVN[o.lv] || 3), scen = o.scen[key];
     let si = 0;
-    if (mode === 's') { const n = scen.length; do { si = 1 + Math.floor(Math.random() * (n - 1)) } while (n > 2 && si === last[key]); last[key] = si }
+    if (typeof o.si === 'number') si = o.si;
+    else if (mode === 's') { const n = scen.length; do { si = 1 + Math.floor(Math.random() * (n - 1)) } while (n > 2 && si === last[key]); last[key] = si }
     const s = scen[si], timers = [];
     const later = (ms, f) => timers.push(setTimeout(f, ms));
-    const st = { m, s, si, lv, mode, steps: BUILD[m.kind](s, m, lv), i: 0, pos: 0, miss: 0, help: 0, wrong: [], t0: Date.now(), tab: m.menu ? Object.keys(m.menu)[0] : null, item: null, qty: 1, cart: false, a: {}, cnt: { 어른: 0, 어린이: 0, 경로: 0 }, digits: '', busy: false, no: 21 + Math.floor(Math.random() * 78), timer: !!(o.timer && lv === 'real'), left: 90, outs: 0 };
-    if (lv === 'easy' && m.kind === 'food') { const it = itemOf(m, s.item); optKeys(it, s).forEach(k => st.a[k] = s[k]) }
-    const oid = 'o_' + key + si;
+    const fresh = () => ({ i: 0, pos: 0, miss: 0, item: null, qty: 1, cart: false, a: {}, cnt: { 어른: 0, 어린이: 0, 경로: 0 }, digits: '', busy: false, left: 90, tab: m.menu ? Object.keys(m.menu)[0] : null, hl: 0, bell: -1 });
+    const st = Object.assign(fresh(), { m, s, si, lv, mode, steps: BUILD[m.kind](s, m, lv), help: 0, log: [], wrong: [], t0: Date.now(), no: 21 + Math.floor(Math.random() * 78), timer: lv >= 5 && o.timer !== false, outs: 0, skin: (o.mix || lv >= 5) ? 1 + Math.floor(Math.random() * 2) : 0 });
+    const preset = () => {   // 단계가 낮아 건너뛴 것은 주문서대로 미리 채움
+      if (m.kind === 'food') { if (lv < 3) { const it = itemOf(m, s.item); optKeys(it, s).forEach(k => st.a[k] = s[k]) } if (lv < 2) st.a.eat = s.eat }
+      if (m.kind === 'tick' && lv < 2) Object.assign(st.cnt, s.ppl);
+    };
+    preset();
+    const D = draws(st);
+    const oid = (o.oprefix || 'o_') + key + si;
     root.innerHTML = `<div class="kz">
       <div class="kz-top"><button class="kz-back" data-exit>← ${tr('그만하기')}</button><b>${tr(m.name)}</b><span class="kz-mode ${mode}">${tr(mode === 'f' ? '따라 하기' : '혼자 하기')}</span></div>
-      <div class="kz-order" id="od"><div class="oh"><b>${tr(mode === 'f' ? '오늘 할 것' : '주문서')}</b><button class="mini" data-oa>🔊</button></div><ul>${orderLines(m, s).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="kz-dev" style="--hc:${m.color}"><div class="kz-ks" id="ks"></div>
+      <div class="kz-order" id="od"><div class="oh"><b>${tr(mode === 'f' ? '오늘 할 것' : '주문서')}</b><button class="mini" data-oa>🔊</button></div><ul>${orderLines(m, s, lv).map(x => `<li>${esc(x.ko)}${L && x.ml !== x.ko ? `<span class="ml">${esc(x.ml)}</span>` : ''}</li>`).join('')}</ul></div>
+      <div class="kz-dev" style="--hc:${D.color}"><div class="kz-ks" id="ks"></div>
         <div class="kz-hw"><button class="bell" data-bell>🔔<span>${tr('직원 호출')}</span></button><div class="slot" id="slot"><i></i><span>${tr('카드')}</span><div class="cardx" id="cardx"></div></div><div class="prn"><i></i><span>${tr('표 · 영수증')}</span></div></div></div>
       <div class="kz-bub"><p id="bt"></p><button class="mini" data-ag>🔊 ${tr('다시 듣기')}</button></div></div>`;
     const $ = s => root.querySelector(s), ks = $('#ks'), bt = $('#bt'), cardx = $('#cardx');
@@ -1637,7 +1716,7 @@ const KZ = (() => {
       return v === tgt()
     };
     function draw() {
-      const p = cur(); ks.className = 'kz-ks t-' + p.t; ks.innerHTML = R[p.t](st, p);
+      const p = cur(); ks.className = 'kz-ks t-' + p.t; ks.innerHTML = D.R[p.t](p); ks.scrollTop = 0;
       cardx.className = 'cardx' + (p.t === 'card' ? (st.pos === 0 ? ' ready' : st.busy ? ' in' : ' out') : '');
       cardx.dataset.v = p.t === 'card' && !st.busy ? tgt() : '';
       glow()
@@ -1647,17 +1726,14 @@ const KZ = (() => {
       if (!force && mode === 's' && st.miss < 2) return;
       const p = cur(), t = tgt(); let el = null;
       if (p.t === 'card') el = cardx;
-      else if (p.t === 'menu' && st.lv !== 'easy') { const tb = itemOf(m, t).tab; if (tb !== st.tab) el = ks.querySelector(`[data-tab="${CSS.escape(tb)}"]`) }
+      else if (p.t === 'menu' && lv >= 3) { const tb = itemOf(m, t).tab; if (tb !== st.tab) el = ks.querySelector(`[data-tab="${CSS.escape(tb)}"]`) }
       el = el || ks.querySelector(`[data-v="${CSS.escape(t)}"]`); if (el) el.classList.add('glow')
     }
     const tickTimer = () => { if (!st.timer) return; st.left = 90; const e = $('#tm'); if (e) e.textContent = '⏱ 90' };
     if (st.timer) { const iv = setInterval(() => { if (st.busy || cur().t === 'done') return; st.left--; const e = $('#tm'); if (e) e.textContent = '⏱ ' + st.left; if (st.left <= 0) { st.outs++; restart('k_timeout') } }, 1000); timers.push(iv) }
-    function restart(sayId) {
-      Object.assign(st, { i: 0, pos: 0, miss: 0, item: null, qty: 1, cart: false, a: {}, cnt: { 어른: 0, 어린이: 0, 경로: 0 }, digits: '', busy: false, left: 90, tab: m.menu ? Object.keys(m.menu)[0] : null });
-      if (lv === 'easy' && m.kind === 'food') { const it = itemOf(m, s.item); optKeys(it, s).forEach(k => st.a[k] = s[k]) }
-      draw(); say(sayId)
-    }
-    function enter(first) { st.pos = 0; st.miss = 0; const p = cur(); if (p.t === 'done') return finish(); draw(); say(p.say, first ? oid : null) }
+    function restart(sayId) { Object.assign(st, fresh()); preset(); draw(); say(sayId) }
+    function enter(first) { st.pos = 0; st.miss = 0; st.hl = mode === 'f' ? 4 : 0; const p = cur(); if (p.t === 'done') return finish(); draw(); say(p.say, first ? oid : null) }
+    const logStep = () => { const p = cur(); if (STEPNAME[p.say]) st.log.push([p.say, st.hl]) };
     function apply(p, v) {
       if (p.key) st.a[p.key] = v;
       if (p.t === 'menu') { st.item = v; st.qty = 1 }
@@ -1665,36 +1741,45 @@ const KZ = (() => {
       if (p.t === 'qty') { if (v === '+') st.qty++; if (v === '담기') st.cart = true }
       if (p.t === 'keypad' && /\d/.test(v)) st.digits += v;
       if (p.t === 'people' && v.endsWith('+')) st.cnt[v.slice(0, -1)]++;
-      if (p.t === 'choice' && p.say === 'k_t_seat') st.a.seat = v;
     }
     function ok(v) {
       const p = cur(); apply(p, v); tickTimer();
       if (p.t === 'card' && v === 'insert') { st.pos = 1; st.busy = true; st.miss = 0; draw(); say('k_wait'); later(2600, () => { st.busy = false; draw(); say('k_remove') }); return }
       if (p.t === 'people' && v !== '다음') { st.miss = 0; draw(); return }
       if (p.seq && st.pos < p.seq.length - 1) { st.pos++; st.miss = 0; draw(); return }
-      st.i++; enter()
+      logStep(); st.i++; enter()
     }
     function wrong() {
       st.miss++; const p = cur(); if (!st.wrong.includes(p.say)) st.wrong.push(p.say);
       if (mode === 'f') { say('k_glow'); glow(); return }
-      if (st.miss === 1) { say('k_order'); const od = $('#od'); od.classList.remove('flash'); void od.offsetWidth; od.classList.add('flash') }
-      else { if (st.miss === 2) st.help++; say('k_glow'); glow() }
+      if (st.miss === 1) { st.hl = Math.max(st.hl, 1); say('k_order'); const od = $('#od'); od.classList.remove('flash'); void od.offsetWidth; od.classList.add('flash') }
+      else { if (st.hl < 2) st.help++; st.hl = Math.max(st.hl, 2); say('k_glow'); glow() }
+    }
+    function back() {
+      const j = D.prevIndex(); if (j < 0) return;
+      const t = st.steps[j].t;
+      if (t === 'menu') Object.assign(st, { item: null, qty: 1, cart: false });
+      if (t === 'qty' || t === 'cart') Object.assign(st, { qty: 1, cart: false });
+      if (t === 'keypad') st.digits = '';
+      if (t === 'people') st.cnt = { 어른: 0, 어린이: 0, 경로: 0 };
+      st.log = st.log.filter((_, k) => k < st.log.length - 1); st.i = j; enter()
     }
     function finish() {
       const p = cur(); draw(); vstop();
-      const sec = Math.round((Date.now() - st.t0) / 1000), rv = mode === 'f' ? 'k_goodF' : (st.help ? 'k_goodH' : 'k_goodS');
+      const sec = Math.round((Date.now() - st.t0) / 1000), indep = st.log.filter(x => x[1] === 0).length;
+      const rv = mode === 'f' ? 'k_goodF' : (st.help ? 'k_goodH' : 'k_goodS');
       bt.innerHTML = tr(SAY[p.say] || ''); vplay([p.say, rv]); chime();
       const sl = document.createElement('div'); sl.className = 'slip'; sl.innerHTML = slip(st); $('.kz-dev').appendChild(sl);
-      const res = { key, name: m.name, mode, lv, si, sec, help: st.help, wrong: st.wrong, outs: st.outs, at: Date.now() };
+      const res = { key, name: m.name, mode, lv, si, skin: st.skin, sec, help: st.help, steps: st.log, indep, total: st.log.length, outs: st.outs, at: Date.now() };
       o.onDone && o.onDone(res);
       later(2400, () => {
         const sh = document.createElement('div'); sh.className = 'kz-sheet';
-        sh.innerHTML = `<div class="sb"><h3>${tr(SAY[rv])}</h3>${mode === 's' ? `<p>${tr('걸린 시간')} ${Math.floor(sec / 60) ? Math.floor(sec / 60) + '분 ' : ''}${sec % 60}초 · ${st.help ? tr('도움') + ' ' + st.help + '번' : tr('도움 없이')}</p>` : ''}
+        sh.innerHTML = `<div class="sb"><h3>${tr(SAY[rv])}</h3>${mode === 's' ? `<p>${tr('혼자 한 단계')} ${indep} / ${st.log.length} · ${tr('걸린 시간')} ${Math.floor(sec / 60) ? Math.floor(sec / 60) + '분 ' : ''}${sec % 60}초</p>` : ''}
           <button class="big" data-r="s" style="--c:#E8742C;--cd:#B9561A">📝 ${tr(mode === 'f' ? '이번엔 혼자 하기' : '다른 주문서로 또 하기')}</button>
           <button class="big" data-r="f" style="--c:#2E8B57;--cd:#1F6B41">👆 ${tr('따라 하기 다시')}</button>
           <button class="big" data-r="x" style="--c:#5B6475;--cd:#3E4553">🔁 ${tr('다른 기계 고르기')}</button></div>`;
         root.querySelector('.kz').appendChild(sh);
-        sh.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { beep(); const r = b.dataset.r; stop(); r === 'x' ? o.onExit() : run(root, key, r, o) })
+        sh.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { beep(); const r = b.dataset.r; stop(); r === 'x' ? o.onExit() : run(root, key, r, Object.assign({}, o, { si: undefined })) })
       })
     }
     function stop() { timers.forEach(t => { clearTimeout(t); clearInterval(t) }); timers.length = 0; vstop() }
@@ -1704,13 +1789,14 @@ const KZ = (() => {
       if (t.closest('[data-ag]')) { beep(); return vplay([cur().say]) }
       if (t.closest('[data-oa]')) { beep(); return vplay([oid]) }
       if (st.busy || cur().t === 'done') return;
-      if (t.closest('[data-bell]')) { beep(523, .3); if (st.bell !== st.i) { st.bell = st.i; st.help++ } say('k_bell'); return glow(true) }
+      if (t.closest('[data-bell]')) { beep(523, .3); if (st.bell !== st.i) { st.bell = st.i; st.help++ } st.hl = Math.max(st.hl, 3); say('k_bell'); return glow(true) }
+      if (t.closest('[data-prev]')) { beep(); tickTimer(); return back() }
       if (t.closest('[data-home]')) {
         beep(); const sh = document.createElement('div'); sh.className = 'kz-sheet small';
         sh.innerHTML = `<div class="sb"><h3>${tr('처음 화면으로 갈까요?')}</h3><p>${tr('고른 것이 모두 지워져요')}</p><div class="row2"><button class="kb ghost" data-no>${tr('계속하기')}</button><button class="kb pri" data-yes>${tr('처음으로')}</button></div></div>`;
         root.querySelector('.kz').appendChild(sh);
         sh.querySelector('[data-no]').onclick = () => { beep(); sh.remove() };
-        sh.querySelector('[data-yes]').onclick = () => { beep(); sh.remove(); restart('k_home') };
+        sh.querySelector('[data-yes]').onclick = () => { beep(); sh.remove(); st.log = []; restart('k_home') };
         return
       }
       if (t.closest('[data-sold]')) { beep(220, .15); tickTimer(); return say('k_sold') }
@@ -1722,12 +1808,12 @@ const KZ = (() => {
     enter(true);
     return { stop }
   }
-  return { CFG, MACH, run, beep, chime, vplay, vstop, tr, esc, setSay: x => SAY = x, lang: x => L = x, orderLines }
+  return { CFG, MACH, OPTS, STEPNAME, HELP, run, beep, chime, vplay, vstop, tr, trw, esc, won, itemOf, setSay: x => SAY = x, lang: x => L = x, orderLines, BUILD }
 })();
 </script>
 <script>
 'use strict';
-const D={"say": {"k_start": "화면을 눌러서 시작해요.", "k_glow": "반짝이는 곳을 눌러 보세요.", "k_order": "주문서를 다시 볼까요?", "k_eat": "먹고 갈지, 포장할지 골라요.", "k_menu": "메뉴를 골라요. 위쪽 칸을 누르면 다른 메뉴가 나와요.", "k_menu_e": "먹고 싶은 메뉴를 골라요.", "k_temp": "따뜻한 것과 차가운 것 중에 골라요.", "k_size": "크기를 골라요.", "k_amt": "양을 골라요. 곱빼기는 더 많이 주는 거예요.", "k_spicy": "맵기를 골라요.", "k_set": "버거만 살지, 사이드와 음료가 같이 나오는 세트로 살지 골라요.", "k_side": "세트에 같이 나올 사이드를 골라요.", "k_drink": "세트에 같이 나올 음료를 골라요.", "k_up": "더 사라고 권하는 화면이에요. 필요 없으면 선택 안 함을 눌러요.", "k_qty": "몇 개 살지 정하고, 담기를 눌러요.", "k_cart": "고른 것이 맞는지 보고, 결제하기를 눌러요.", "k_pay": "계산 방법을 골라요.", "k_insert": "카드를 아래 카드 칸에 꽂아 주세요.", "k_wait": "결제 중이에요. 카드를 빼지 마세요.", "k_remove": "결제가 끝났어요. 카드를 빼 주세요.", "k_receipt": "영수증이 필요한지 골라요.", "k_num": "주문이 끝났어요. 내 번호가 화면에 나오면 받으러 가요.", "k_h_menu": "무엇을 할지 골라요.", "k_h_first": "이 병원에 처음 왔는지, 전에 와 봤는지 골라요.", "k_h_birth": "생년월일 여섯 자리를 눌러요. 다 누르면 확인을 눌러요.", "k_h_name": "이름이 맞는지 보고, 예를 눌러요.", "k_h_dept": "진료받을 과를 골라요.", "k_h_done": "접수가 끝났어요. 번호표를 들고 진료실 앞에서 기다려요.", "k_fee": "낼 돈을 확인하고, 결제하기를 눌러요.", "k_h_paid": "수납이 끝났어요. 처방전을 꼭 챙겨 가요.", "k_t_menu": "할 일을 골라요.", "k_t_to": "어디로 갈지 도착하는 곳을 골라요.", "k_t_day": "가는 날을 골라요.", "k_t_time": "출발 시간을 골라요.", "k_t_people": "타는 사람 수를 정해요. 만 65세 이상은 경로를 눌러요. 다 정하면 다음을 눌러요.", "k_t_seat": "앉을 자리를 골라요.", "k_t_done": "표가 나왔어요. 표에 적힌 자리를 꼭 확인해요.", "k_bell": "직원을 불렀어요. 반짝이는 곳을 누르면 돼요.", "k_sold": "품절이에요. 다른 메뉴를 골라요.", "k_timeout": "시간이 지나서 처음 화면으로 돌아갔어요. 괜찮아요, 다시 해 봐요.", "k_home": "처음 화면으로 돌아왔어요. 다시 해 봐요.", "k_goodF": "잘했어요! 이번에는 주문서를 보고 혼자 해 볼까요?", "k_goodS": "혼자서 다 했어요! 정말 잘했어요.", "k_goodH": "끝까지 해냈어요! 다음에는 더 쉬울 거예요.", "k_pick": "연습할 기계를 골라요.", "k_mode": "따라 하기는 누를 곳을 알려 줘요. 혼자 하기는 주문서를 보고 해요.", "k_scan": "카드를 네모 안에 비춰 주세요.", "k_same": "똑같아요! 짝이에요.", "k_diff": "달라요. 다시 덮어 볼까요?", "o_cafe0": "따뜻한 아메리카노 보통 크기 한 잔. 매장에서 마셔요. 카드로 내고, 영수증은 안 받아요.", "o_cafe1": "따뜻한 유자차 큰 것 한 잔. 포장해요. 카드로 내고, 영수증을 받아요.", "o_cafe2": "차가운 카페라테 보통 크기 두 잔. 매장에서 마셔요. 카드로 내고, 영수증은 안 받아요.", "o_cafe3": "카스텔라 한 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_cafe4": "쌍화차 보통 크기 한 잔. 매장에서 마셔요. 카드로 내고, 영수증을 받아요.", "o_meal0": "잔치국수 보통으로 한 그릇. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "o_meal1": "김밥 두 줄. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_meal2": "떡볶이 순한 맛 일 인분. 매장에서 먹어요. 카드로 내고, 영수증을 받아요.", "o_meal3": "칼국수 곱빼기로 한 그릇. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "o_meal4": "식혜 두 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger0": "불고기버거 세트 하나. 감자튀김이랑 콜라로 해요. 매장에서 먹고, 카드로 내요. 영수증은 안 받아요.", "o_burger1": "치킨버거 단품 하나. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger2": "치즈버거 세트 하나. 치즈스틱이랑 사이다로 해요. 매장에서 먹고, 카드로 내요. 영수증을 받아요.", "o_burger3": "새우버거 단품 두 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger4": "불고기버거 세트 하나. 감자튀김이랑 오렌지주스로 해요. 포장하고, 카드로 내요. 영수증은 안 받아요.", "o_hosp0": "진료 접수를 해요. 전에 와 본 병원이에요. 생년월일은 오, 이, 공, 팔, 일, 오. 김순자 님, 내과예요.", "o_hosp1": "진료 접수를 해요. 처음 온 병원이에요. 생년월일은 사, 칠, 공, 삼, 공, 일. 박영수 님, 정형외과예요.", "o_hosp2": "진료비를 내요. 생년월일은 오, 이, 공, 팔, 일, 오. 김순자 님. 카드로 내고, 영수증을 받아요.", "o_hosp3": "진료 접수를 해요. 전에 와 본 병원이에요. 생년월일은 사, 구, 공, 칠, 일, 공. 이말순 님, 안과예요.", "o_hosp4": "진료비를 내요. 생년월일은 사, 칠, 공, 삼, 공, 일. 박영수 님. 카드로 내고, 영수증은 안 받아요.", "o_tick0": "기차표를 사요. 서울에서 부산까지, 오늘 10시 30분 출발. 경로 한 명, 창가 자리로 해요. 카드로 내요.", "o_tick1": "고속버스표를 사요. 서울에서 대전까지, 오늘 오후 3시 30분 출발. 경로 한 명, 통로 자리로 해요. 카드로 내요.", "o_tick2": "기차표를 사요. 서울에서 강릉까지, 내일 아침 9시 출발. 경로 두 명, 창가 자리로 해요. 카드로 내요.", "o_tick3": "고속버스표를 사요. 서울에서 전주까지, 내일 오후 1시 출발. 어른 한 명, 경로 한 명, 아무 자리나 괜찮아요. 카드로 내요.", "o_tick4": "기차표를 사요. 서울에서 대구까지, 오늘 오후 1시 출발. 경로 한 명, 통로 자리로 해요. 카드로 내요."}, "scen": {"cafe": [{"item": "아메리카노", "eat": "매장", "qty": 1, "rc": "안 받기", "temp": "따뜻하게", "size": "보통"}, {"item": "유자차", "eat": "포장", "qty": 1, "rc": "받기", "temp": "따뜻하게", "size": "크게"}, {"item": "카페라테", "eat": "매장", "qty": 2, "rc": "안 받기", "temp": "차갑게", "size": "보통"}, {"item": "카스텔라", "eat": "포장", "qty": 1, "rc": "안 받기"}, {"item": "쌍화차", "eat": "매장", "qty": 1, "rc": "받기", "size": "보통"}], "meal": [{"item": "잔치국수", "eat": "매장", "qty": 1, "rc": "안 받기", "amt": "보통"}, {"item": "김밥", "eat": "포장", "qty": 2, "rc": "안 받기"}, {"item": "떡볶이", "eat": "매장", "qty": 1, "rc": "받기", "spicy": "순한 맛"}, {"item": "칼국수", "eat": "매장", "qty": 1, "rc": "안 받기", "amt": "곱빼기"}, {"item": "식혜", "eat": "포장", "qty": 2, "rc": "안 받기"}], "burger": [{"item": "불고기버거", "eat": "매장", "qty": 1, "rc": "안 받기", "set": "세트", "side": "감자튀김", "drink": "콜라"}, {"item": "치킨버거", "eat": "포장", "qty": 1, "rc": "안 받기", "set": "단품"}, {"item": "치즈버거", "eat": "매장", "qty": 1, "rc": "받기", "set": "세트", "side": "치즈스틱", "drink": "사이다"}, {"item": "새우버거", "eat": "포장", "qty": 2, "rc": "안 받기", "set": "단품"}, {"item": "불고기버거", "eat": "포장", "qty": 1, "rc": "안 받기", "set": "세트", "side": "감자튀김", "drink": "오렌지주스"}], "hosp": [{"job": "접수", "visit": "다시", "birth": "520815", "name": "김순자", "dept": "내과"}, {"job": "접수", "visit": "처음", "birth": "470301", "name": "박영수", "dept": "정형외과"}, {"job": "수납", "birth": "520815", "name": "김순자", "dept": "내과", "fee": 4500, "rc": "받기"}, {"job": "접수", "visit": "다시", "birth": "490710", "name": "이말순", "dept": "안과"}, {"job": "수납", "birth": "470301", "name": "박영수", "dept": "정형외과", "fee": 6800, "rc": "안 받기"}], "tick": [{"kind": "기차", "to": "부산", "day": "오늘", "time": "10:30", "ppl": {"경로": 1}, "seat": "창가"}, {"kind": "고속버스", "to": "대전", "day": "오늘", "time": "15:30", "ppl": {"경로": 1}, "seat": "통로"}, {"kind": "기차", "to": "강릉", "day": "내일", "time": "09:00", "ppl": {"경로": 2}, "seat": "창가"}, {"kind": "고속버스", "to": "전주", "day": "내일", "time": "13:00", "ppl": {"어른": 1, "경로": 1}, "seat": "아무 곳"}, {"kind": "기차", "to": "대구", "day": "오늘", "time": "13:00", "ppl": {"경로": 1}, "seat": "통로"}]}, "cards": {"55": ["어르신", "", "고무신"], "56": ["어르신", "", "장독"], "57": ["어르신", "", "주전자"], "58": ["어르신", "", "라디오"], "59": ["어르신", "", "재봉틀"], "60": ["어르신", "", "주판"], "61": ["어르신", "", "고무 대야"], "62": ["어르신", "", "다듬잇돌"], "63": ["어르신", "", "연탄"], "64": ["어르신", "", "텔레비전"], "65": ["어르신", "", "맷돌"], "66": ["어르신", "", "보자기"], "67": ["어르신", "", "소쿠리"], "88": ["어르신", "", "딱지"], "89": ["어르신", "", "팽이"], "90": ["어르신", "", "제기"], "91": ["어르신", "", "방패연"], "92": ["어르신", "", "윷"], "93": ["어르신", "", "고무줄"], "94": ["어르신", "", "공기"], "95": ["어르신", "", "굴렁쇠"], "96": ["어르신", "", "투호"], "97": ["어르신", "", "썰매"], "98": ["어르신", "", "실뜨기"], "99": ["어르신", "", "줄넘기"], "100": ["어르신", "", "구슬"], "232": ["어르신", "", "할머니가"], "233": ["어르신", "", "할아버지가"], "234": ["어르신", "", "손주가"], "235": ["어르신", "", "내가"], "236": ["어르신", "", "우리 가족이"], "237": ["어르신", "", "장터에서"], "238": ["어르신", "", "고향 집에서"], "239": ["어르신", "", "바닷가에서"], "240": ["어르신", "", "기차역에서"], "241": ["어르신", "", "국수를"], "242": ["어르신", "", "떡을"], "243": ["어르신", "", "수박을"], "244": ["어르신", "", "식혜를"], "245": ["어르신", "", "보리차를"], "246": ["어르신", "", "버스를"], "247": ["어르신", "", "자전거를"], "248": ["어르신", "", "기차를"], "249": ["어르신", "", "먹어요"], "250": ["어르신", "", "마셔요"], "251": ["어르신", "", "타요"], "252": ["어르신", "", "박수"], "253": ["어르신", "", "무릎 두드리기"], "254": ["어르신", "", "만세"], "255": ["어르신", "", "크게"], "256": ["어르신", "", "작게"], "257": ["어르신", "", "노래 한 소절"], "258": ["어르신", "", "내 차례"], "259": ["어르신", "", "기다려요"]}, "vmap": {"소쿠리!": "ow_13", "재봉틀!": "ow_05", "공기!": "ow_20", "구슬!": "ow_26", "기차역에서": "ot_10", "썰매!": "ow_23", "무릎 두드리기!": "ow_28", "라디오!": "ow_04", "작게!": "cw_선17", "노래 한 소절!": "ow_29", "손주가": "ot_03", "내 차례!": "cw_선09", "굴렁쇠!": "ow_21", "보자기!": "ow_12", "기다려요!": "cw_선08", "맷돌!": "ow_11", "타요": "tw_23", "장독!": "ow_02", "보리차를": "ot_14", "마셔요": "tw_22", "우리": "ot_04", "가족이": "ot_05", "버스를": "tw_16", "텔레비전!": "ow_10", "자전거를": "tw_14", "고무 대야!": "ow_07", "수박을": "tw_10", "주판!": "ow_06", "연탄!": "ow_09", "할아버지가": "ot_02", "기차를": "tw_15", "고무신!": "ow_01", "박수!": "ow_27", "고향": "ot_07", "집에서": "ot_08", "식혜를": "ot_13", "팽이!": "ow_15", "먹어요": "tw_21", "주전자!": "ow_03", "윷!": "ow_18", "줄넘기!": "ow_25", "떡을": "ot_12", "할머니가": "ot_01", "실뜨기!": "ow_24", "제기!": "ow_16", "방패연!": "ow_17", "크게!": "cw_선18", "다듬잇돌!": "ow_08", "고무줄!": "ow_19", "투호!": "ow_22", "장터에서": "ot_06", "바닷가에서": "ot_09", "국수를": "ot_11", "딱지!": "ow_14", "만세!": "cw_선14", "내가": "tw_05"}};
+const D={"say": {"k_start": "화면을 눌러서 시작해요.", "k_glow": "반짝이는 곳을 눌러 보세요.", "k_order": "주문서를 다시 볼까요?", "k_eat": "먹고 갈지, 포장할지 골라요.", "k_menu": "메뉴를 골라요. 위쪽 칸을 누르면 다른 메뉴가 나와요.", "k_menu_e": "먹고 싶은 메뉴를 골라요.", "k_temp": "따뜻한 것과 차가운 것 중에 골라요.", "k_size": "크기를 골라요.", "k_amt": "양을 골라요. 곱빼기는 더 많이 주는 거예요.", "k_spicy": "맵기를 골라요.", "k_set": "버거만 살지, 사이드와 음료가 같이 나오는 세트로 살지 골라요.", "k_side": "세트에 같이 나올 사이드를 골라요.", "k_drink": "세트에 같이 나올 음료를 골라요.", "k_up": "더 사라고 권하는 화면이에요. 필요 없으면 선택 안 함을 눌러요.", "k_qty": "몇 개 살지 정하고, 담기를 눌러요.", "k_cart": "고른 것이 맞는지 보고, 결제하기를 눌러요.", "k_pay": "계산 방법을 골라요.", "k_insert": "카드를 아래 카드 칸에 꽂아 주세요.", "k_wait": "결제 중이에요. 카드를 빼지 마세요.", "k_remove": "결제가 끝났어요. 카드를 빼 주세요.", "k_receipt": "영수증이 필요한지 골라요.", "k_num": "주문이 끝났어요. 내 번호가 화면에 나오면 받으러 가요.", "k_h_menu": "무엇을 할지 골라요.", "k_h_first": "이 병원에 처음 왔는지, 전에 와 봤는지 골라요.", "k_h_birth": "생년월일 여섯 자리를 눌러요. 다 누르면 확인을 눌러요.", "k_h_name": "이름이 맞는지 보고, 예를 눌러요.", "k_h_dept": "진료받을 과를 골라요.", "k_h_done": "접수가 끝났어요. 번호표를 들고 진료실 앞에서 기다려요.", "k_fee": "낼 돈을 확인하고, 결제하기를 눌러요.", "k_h_paid": "수납이 끝났어요. 처방전을 꼭 챙겨 가요.", "k_t_menu": "할 일을 골라요.", "k_t_to": "어디로 갈지 도착하는 곳을 골라요.", "k_t_day": "가는 날을 골라요.", "k_t_time": "출발 시간을 골라요.", "k_t_people": "타는 사람 수를 정해요. 만 65세 이상은 경로를 눌러요. 다 정하면 다음을 눌러요.", "k_t_seat": "앉을 자리를 골라요.", "k_t_done": "표가 나왔어요. 표에 적힌 자리를 꼭 확인해요.", "k_bell": "직원을 불렀어요. 반짝이는 곳을 누르면 돼요.", "k_sold": "품절이에요. 다른 메뉴를 골라요.", "k_timeout": "시간이 지나서 처음 화면으로 돌아갔어요. 괜찮아요, 다시 해 봐요.", "k_home": "처음 화면으로 돌아왔어요. 다시 해 봐요.", "k_goodF": "잘했어요! 이번에는 주문서를 보고 혼자 해 볼까요?", "k_goodS": "혼자서 다 했어요! 정말 잘했어요.", "k_goodH": "끝까지 해냈어요! 다음에는 더 쉬울 거예요.", "k_pick": "연습할 기계를 골라요.", "k_mode": "따라 하기는 누를 곳을 알려 줘요. 혼자 하기는 주문서를 보고 해요.", "k_scan": "카드를 네모 안에 비춰 주세요.", "k_same": "똑같아요! 짝이에요.", "k_diff": "달라요. 다시 덮어 볼까요?", "o_cafe0": "따뜻한 아메리카노 보통 크기 한 잔. 매장에서 마셔요. 카드로 내고, 영수증은 안 받아요.", "o_cafe1": "따뜻한 유자차 큰 것 한 잔. 포장해요. 카드로 내고, 영수증을 받아요.", "o_cafe2": "차가운 카페라테 보통 크기 두 잔. 매장에서 마셔요. 카드로 내고, 영수증은 안 받아요.", "o_cafe3": "카스텔라 한 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_cafe4": "쌍화차 보통 크기 한 잔. 매장에서 마셔요. 카드로 내고, 영수증을 받아요.", "o_meal0": "잔치국수 보통으로 한 그릇. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "o_meal1": "김밥 두 줄. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_meal2": "떡볶이 순한 맛 일 인분. 매장에서 먹어요. 카드로 내고, 영수증을 받아요.", "o_meal3": "칼국수 곱빼기로 한 그릇. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "o_meal4": "식혜 두 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger0": "불고기버거 세트 하나. 감자튀김이랑 콜라로 해요. 매장에서 먹고, 카드로 내요. 영수증은 안 받아요.", "o_burger1": "치킨버거 단품 하나. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger2": "치즈버거 세트 하나. 치즈스틱이랑 사이다로 해요. 매장에서 먹고, 카드로 내요. 영수증을 받아요.", "o_burger3": "새우버거 단품 두 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "o_burger4": "불고기버거 세트 하나. 감자튀김이랑 오렌지주스로 해요. 포장하고, 카드로 내요. 영수증은 안 받아요.", "o_hosp0": "진료 접수를 해요. 전에 와 본 병원이에요. 생년월일은 오, 이, 공, 팔, 일, 오. 김순자 님, 내과예요.", "o_hosp1": "진료 접수를 해요. 처음 온 병원이에요. 생년월일은 사, 칠, 공, 삼, 공, 일. 박영수 님, 정형외과예요.", "o_hosp2": "진료비를 내요. 생년월일은 오, 이, 공, 팔, 일, 오. 김순자 님. 카드로 내고, 영수증을 받아요.", "o_hosp3": "진료 접수를 해요. 전에 와 본 병원이에요. 생년월일은 사, 구, 공, 칠, 일, 공. 이말순 님, 안과예요.", "o_hosp4": "진료비를 내요. 생년월일은 사, 칠, 공, 삼, 공, 일. 박영수 님. 카드로 내고, 영수증은 안 받아요.", "o_tick0": "기차표를 사요. 서울에서 부산까지, 오늘 10시 30분 출발. 경로 한 명, 창가 자리로 해요. 카드로 내요.", "o_tick1": "고속버스표를 사요. 서울에서 대전까지, 오늘 오후 3시 30분 출발. 경로 한 명, 통로 자리로 해요. 카드로 내요.", "o_tick2": "기차표를 사요. 서울에서 강릉까지, 내일 아침 9시 출발. 경로 두 명, 창가 자리로 해요. 카드로 내요.", "o_tick3": "고속버스표를 사요. 서울에서 전주까지, 내일 오후 1시 출발. 어른 한 명, 경로 한 명, 아무 자리나 괜찮아요. 카드로 내요.", "o_tick4": "기차표를 사요. 서울에서 대구까지, 오늘 오후 1시 출발. 경로 한 명, 통로 자리로 해요. 카드로 내요.", "os_burger0": "치즈버거 세트 하나. 감자튀김이랑 콜라로 해요. 매장에서 먹고, 카드로 내요. 영수증은 안 받아요.", "os_burger1": "불고기버거 단품 하나. 포장해요. 카드로 내고, 영수증은 안 받아요.", "os_burger2": "치킨버거 세트 하나. 치즈스틱이랑 오렌지주스로 해요. 매장에서 먹고, 카드로 내요. 영수증을 받아요.", "os_burger3": "새우버거 단품 두 개. 포장해요. 카드로 내고, 영수증은 안 받아요.", "os_burger4": "치즈버거 세트 하나. 샐러드랑 사이다로 해요. 포장하고, 카드로 내요. 영수증은 안 받아요.", "os_cafe0": "차가운 유자차 보통 크기 한 잔. 매장에서 마셔요. 카드로 내고, 영수증은 안 받아요.", "os_cafe1": "딸기주스 보통 크기 한 잔. 포장해요. 카드로 내고, 영수증은 안 받아요.", "os_cafe2": "쿠키 두 개. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "os_cafe3": "따뜻한 유자차 큰 것 한 잔. 포장해요. 카드로 내고, 영수증을 받아요.", "os_cafe4": "단팥빵 한 개. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "os_meal0": "김밥 한 줄. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "os_meal1": "떡볶이 순한 맛 일 인분. 포장해요. 카드로 내고, 영수증은 안 받아요.", "os_meal2": "잔치국수 곱빼기로 한 그릇. 매장에서 먹어요. 카드로 내고, 영수증을 받아요.", "os_meal3": "어묵 두 개. 매장에서 먹어요. 카드로 내고, 영수증은 안 받아요.", "os_meal4": "비빔밥 한 그릇. 포장해요. 카드로 내고, 영수증은 안 받아요.", "os_hosp0": "진료 접수를 해요. 전에 와 본 병원이에요. 생년월일은 일, 공, 공, 삼, 일, 오. 김하늘, 내과예요.", "os_hosp1": "진료 접수를 해요. 처음 온 병원이에요. 생년월일은 일, 이, 공, 팔, 이, 일. 이도윤, 치과예요.", "os_hosp2": "진료비를 내요. 생년월일은 일, 공, 공, 삼, 일, 오. 김하늘. 카드로 내고, 영수증을 받아요.", "os_hosp3": "진료 접수를 해요. 전에 와 본 병원이에요. 생년월일은 공, 구, 공, 육, 공, 칠. 박서준, 이비인후과예요.", "os_hosp4": "진료비를 내요. 생년월일은 일, 이, 공, 팔, 이, 일. 이도윤. 카드로 내고, 영수증은 안 받아요.", "os_tick0": "기차표를 사요. 서울에서 대전까지, 오늘 10시 30분 출발. 어른 한 명, 창가 자리로 해요. 카드로 내요.", "os_tick1": "고속버스표를 사요. 서울에서 전주까지, 오늘 오후 3시 30분 출발. 어른 한 명, 통로 자리로 해요. 카드로 내요.", "os_tick2": "기차표를 사요. 서울에서 강릉까지, 내일 아침 9시 출발. 어른 한 명, 어린이 한 명, 창가 자리로 해요. 카드로 내요.", "os_tick3": "고속버스표를 사요. 서울에서 대구까지, 내일 오후 1시 출발. 어른 두 명, 아무 자리나 괜찮아요. 카드로 내요.", "os_tick4": "기차표를 사요. 서울에서 부산까지, 오늘 오후 1시 출발. 어른 한 명, 통로 자리로 해요. 카드로 내요.", "kw_01": "키오스크.", "kw_02": "매장.", "kw_03": "포장.", "kw_04": "메뉴.", "kw_05": "장바구니.", "kw_06": "결제하기.", "kw_07": "카드.", "kw_08": "현금.", "kw_09": "영수증.", "kw_10": "주문 번호.", "kw_11": "품절.", "kw_12": "세트.", "kw_13": "단품.", "kw_14": "수량.", "kw_15": "취소.", "kw_16": "처음으로.", "kw_17": "이전.", "kw_18": "확인.", "kw_19": "직원 호출.", "kw_20": "따뜻하게.", "kw_21": "차갑게.", "q_find": "어디 있을까요? 찾아서 눌러요.", "q_ok": "맞았어요!", "q_no": "다시 골라 볼까요?", "q_end": "다 했어요! 참 잘했어요.", "q_price": "얼마인지 보고, 같은 돈을 골라요.", "q_sum": "두 개를 사면 모두 얼마일까요?", "q_change": "거스름돈은 얼마일까요?", "q_order": "키오스크를 누르는 순서대로 골라요."}, "scen": {"cafe": [{"item": "아메리카노", "eat": "매장", "qty": 1, "rc": "안 받기", "temp": "따뜻하게", "size": "보통"}, {"item": "유자차", "eat": "포장", "qty": 1, "rc": "받기", "temp": "따뜻하게", "size": "크게"}, {"item": "카페라테", "eat": "매장", "qty": 2, "rc": "안 받기", "temp": "차갑게", "size": "보통"}, {"item": "카스텔라", "eat": "포장", "qty": 1, "rc": "안 받기"}, {"item": "쌍화차", "eat": "매장", "qty": 1, "rc": "받기", "size": "보통"}], "meal": [{"item": "잔치국수", "eat": "매장", "qty": 1, "rc": "안 받기", "amt": "보통"}, {"item": "김밥", "eat": "포장", "qty": 2, "rc": "안 받기"}, {"item": "떡볶이", "eat": "매장", "qty": 1, "rc": "받기", "spicy": "순한 맛"}, {"item": "칼국수", "eat": "매장", "qty": 1, "rc": "안 받기", "amt": "곱빼기"}, {"item": "식혜", "eat": "포장", "qty": 2, "rc": "안 받기"}], "burger": [{"item": "불고기버거", "eat": "매장", "qty": 1, "rc": "안 받기", "set": "세트", "side": "감자튀김", "drink": "콜라"}, {"item": "치킨버거", "eat": "포장", "qty": 1, "rc": "안 받기", "set": "단품"}, {"item": "치즈버거", "eat": "매장", "qty": 1, "rc": "받기", "set": "세트", "side": "치즈스틱", "drink": "사이다"}, {"item": "새우버거", "eat": "포장", "qty": 2, "rc": "안 받기", "set": "단품"}, {"item": "불고기버거", "eat": "포장", "qty": 1, "rc": "안 받기", "set": "세트", "side": "감자튀김", "drink": "오렌지주스"}], "hosp": [{"job": "접수", "visit": "다시", "birth": "520815", "name": "김순자", "dept": "내과"}, {"job": "접수", "visit": "처음", "birth": "470301", "name": "박영수", "dept": "정형외과"}, {"job": "수납", "birth": "520815", "name": "김순자", "dept": "내과", "fee": 4500, "rc": "받기"}, {"job": "접수", "visit": "다시", "birth": "490710", "name": "이말순", "dept": "안과"}, {"job": "수납", "birth": "470301", "name": "박영수", "dept": "정형외과", "fee": 6800, "rc": "안 받기"}], "tick": [{"kind": "기차", "to": "부산", "day": "오늘", "time": "10:30", "ppl": {"경로": 1}, "seat": "창가"}, {"kind": "고속버스", "to": "대전", "day": "오늘", "time": "15:30", "ppl": {"경로": 1}, "seat": "통로"}, {"kind": "기차", "to": "강릉", "day": "내일", "time": "09:00", "ppl": {"경로": 2}, "seat": "창가"}, {"kind": "고속버스", "to": "전주", "day": "내일", "time": "13:00", "ppl": {"어른": 1, "경로": 1}, "seat": "아무 곳"}, {"kind": "기차", "to": "대구", "day": "오늘", "time": "13:00", "ppl": {"경로": 1}, "seat": "통로"}]}, "cards": {"55": ["어르신", "", "고무신"], "56": ["어르신", "", "장독"], "57": ["어르신", "", "주전자"], "58": ["어르신", "", "라디오"], "59": ["어르신", "", "재봉틀"], "60": ["어르신", "", "주판"], "61": ["어르신", "", "고무 대야"], "62": ["어르신", "", "다듬잇돌"], "63": ["어르신", "", "연탄"], "64": ["어르신", "", "텔레비전"], "65": ["어르신", "", "맷돌"], "66": ["어르신", "", "보자기"], "67": ["어르신", "", "소쿠리"], "88": ["어르신", "", "딱지"], "89": ["어르신", "", "팽이"], "90": ["어르신", "", "제기"], "91": ["어르신", "", "방패연"], "92": ["어르신", "", "윷"], "93": ["어르신", "", "고무줄"], "94": ["어르신", "", "공기"], "95": ["어르신", "", "굴렁쇠"], "96": ["어르신", "", "투호"], "97": ["어르신", "", "썰매"], "98": ["어르신", "", "실뜨기"], "99": ["어르신", "", "줄넘기"], "100": ["어르신", "", "구슬"], "232": ["어르신", "", "할머니가"], "233": ["어르신", "", "할아버지가"], "234": ["어르신", "", "손주가"], "235": ["어르신", "", "내가"], "236": ["어르신", "", "우리 가족이"], "237": ["어르신", "", "장터에서"], "238": ["어르신", "", "고향 집에서"], "239": ["어르신", "", "바닷가에서"], "240": ["어르신", "", "기차역에서"], "241": ["어르신", "", "국수를"], "242": ["어르신", "", "떡을"], "243": ["어르신", "", "수박을"], "244": ["어르신", "", "식혜를"], "245": ["어르신", "", "보리차를"], "246": ["어르신", "", "버스를"], "247": ["어르신", "", "자전거를"], "248": ["어르신", "", "기차를"], "249": ["어르신", "", "먹어요"], "250": ["어르신", "", "마셔요"], "251": ["어르신", "", "타요"], "252": ["어르신", "", "박수"], "253": ["어르신", "", "무릎 두드리기"], "254": ["어르신", "", "만세"], "255": ["어르신", "", "크게"], "256": ["어르신", "", "작게"], "257": ["어르신", "", "노래 한 소절"], "258": ["어르신", "", "내 차례"], "259": ["어르신", "", "기다려요"]}, "vmap": {"재봉틀!": "ow_05", "윷!": "ow_18", "노래 한 소절!": "ow_29", "줄넘기!": "ow_25", "연탄!": "ow_09", "구슬!": "ow_26", "할머니가": "ot_01", "실뜨기!": "ow_24", "굴렁쇠!": "ow_21", "내가": "tw_05", "내 차례!": "cw_선09", "기차를": "tw_15", "텔레비전!": "ow_10", "떡을": "ot_12", "주판!": "ow_06", "소쿠리!": "ow_13", "만세!": "cw_선14", "우리": "ot_04", "가족이": "ot_05", "작게!": "cw_선17", "공기!": "ow_20", "고향": "ot_07", "집에서": "ot_08", "맷돌!": "ow_11", "기차역에서": "ot_10", "먹어요": "tw_21", "투호!": "ow_22", "보리차를": "ot_14", "수박을": "tw_10", "제기!": "ow_16", "버스를": "tw_16", "자전거를": "tw_14", "주전자!": "ow_03", "고무 대야!": "ow_07", "박수!": "ow_27", "마셔요": "tw_22", "라디오!": "ow_04", "할아버지가": "ot_02", "딱지!": "ow_14", "바닷가에서": "ot_09", "보자기!": "ow_12", "장터에서": "ot_06", "크게!": "cw_선18", "장독!": "ow_02", "고무신!": "ow_01", "다듬잇돌!": "ow_08", "방패연!": "ow_17", "무릎 두드리기!": "ow_28", "썰매!": "ow_23", "팽이!": "ow_15", "식혜를": "ot_13", "손주가": "ot_03", "기다려요!": "cw_선08", "타요": "tw_23", "고무줄!": "ow_19", "국수를": "ot_11"}};
 const app=document.getElementById('app');
 const CFG=Object.assign({snd:true,vol:1,cam:'environment',fs:1,hc:false},JSON.parse(localStorage.getItem('sr_cfg')||'{}'));
 const save=()=>{localStorage.setItem('sr_cfg',JSON.stringify(CFG));applyCfg()};
