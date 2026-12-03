@@ -303,7 +303,7 @@ svg.bd{position:absolute;top:.6cqmin;right:.8cqmin;width:3.6cqmin;height:3.6cqmi
 .band.kor{grid-template-columns:repeat(2,1fr)}.band.kor img{width:30cqmin;height:30cqmin;object-fit:contain}.band.kor button{font-size:4.4cqmin}
 .top2 .me b{font-size:6.2cqmin;white-space:nowrap}.top2 .me img{width:12cqmin}.top2{gap:1.8cqmin}
 .gear{width:9.4cqmin;height:9.4cqmin;flex:none;border-radius:50%;background:#fff;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 .8cqmin 0 var(--line);font-family:GM}
-.gear svg{width:5.4cqmin}.gear small{font-size:2.2cqmin;line-height:1}
+.gear svg{width:4.4cqmin}.gear small{margin-top:.2cqmin}.gear small{font-size:2.2cqmin;line-height:1}
 .gear.holding,#clr.holding{background:var(--y);transition:background 1.2s}
 .setlist{display:flex;flex-direction:column;gap:2.4cqmin;width:100%;overflow:auto}
 .setrow{background:#fff;border-radius:3.4cqmin;padding:2.4cqmin 3cqmin;box-shadow:0 .8cqmin 0 var(--line);display:flex;flex-direction:column;gap:1.4cqmin}
@@ -318,6 +318,7 @@ svg.bd{position:absolute;top:.6cqmin;right:.8cqmin;width:3.6cqmin;height:3.6cqmi
 .gdots{display:flex;gap:4cqmin;margin:2cqmin 0}.gdots i{width:5cqmin;height:5cqmin;border-radius:50%;border:.8cqmin solid var(--b)}.gdots i.on{background:var(--b)}
 .kcr{margin:0;font-size:2.6cqmin;color:var(--sub);text-align:center;line-height:1.4}
 .spinbox{position:relative;width:74cqmin;aspect-ratio:1;margin:1cqmin auto}.whl{width:100%;height:100%;will-change:transform}.whl svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1.6cqmin 2cqmin #0003)}.ptr{position:absolute;left:50%;top:-2.4cqmin;width:9cqmin;height:11cqmin;transform:translateX(-50%);z-index:2;background:#1F2A44;clip-path:polygon(50% 100%,0 0,100% 0);filter:drop-shadow(0 .6cqmin .6cqmin #0004)}
+.mascot p{word-break:keep-all;text-wrap:balance}/* 12/4 «요» 한 글자만 다음 줄로 안 가게 */
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute"><filter id="redfilm" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="3.2 0 0 0 -1.5  .58 0 0 0 -.27  .58 0 0 0 -.27  0 0 0 1 0"/></filter></svg>
@@ -1673,7 +1674,7 @@ function dice(mode){if(!mode)return diceCats();let rng=6;let rx=0,ry=0;
  const faceSVG=v=>mode==='색'?`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${COL[v]}"/><g transform="translate(25 25) scale(.5)" fill="#fff">${SYM[v]}</g></svg>`
   :mode==='모양'?`<svg viewBox="0 0 100 100" fill="#1F2A44">${SH[v]}</svg>`
   :`<svg viewBox="0 0 100 100"><text x="50" y="58" text-anchor="middle" font-family="GM" font-size="56" fill="#1F2A44">${v}</text>${pips[v].map(([x,y])=>`<circle cx="${x*.5+25}" cy="${y*.22+70}" r="3.6" fill="#3B9BFF"/>`).join('')}</svg>`;
- const tip={색:'색 칸으로 가요',모양:'같은 모양 카드를 찾아요',숫자:'숫자만큼 칸을 가요'}[mode];
+ const tip={색:'색 칸으로 가요',모양:'같은 모양을 찾아요',숫자:'숫자만큼 칸을 가요'}[mode];
  frame(mode+' 주사위',tip+' · 흔들거나 눌러요',`<div class="row">${diceOk().length>1?'<button class="ghost" id="cat">◀ 주사위 바꾸기</button>':''}${mode==='색'?['3','6'].map(n=>`<button class="ghost" data-r="${n}" aria-pressed="${+n===rng}">${n==='3'?'3색':'6색'}</button>`).join(''):''}${mode==='숫자'?['3','6'].map(n=>`<button class="ghost" data-r="${n}" aria-pressed="${+n===rng}">1~${n}</button>`).join(''):''}</div>
  <div class="stage"><div class="scene"><div class="cube" id="cube">${[1,2,3,4,5,6].map(i=>`<div class="face f${i}" data-f="${i}"></div>`).join('')}</div></div><div class="shadow"></div><div class="say" id="sy">굴려 볼까요?</div><div class="hist" id="hs"></div></div>
  <div class="row" style="flex-wrap:nowrap"><button class="chunky big" id="roll" style="--c:var(--b);--cd:var(--bd)">굴려요!</button><button class="chunky big" id="nt" style="--c:var(--g);--cd:var(--gd);flex:0 0 40%;padding:0 2cqmin;white-space:nowrap"><img src="${IMG(KONG[S.turn].c)}" alt="${KONG[S.turn].n}" style="width:14cqmin;vertical-align:middle;margin:-2cqmin 0"> 차례</button></div>`);
@@ -1869,12 +1870,12 @@ function walk(side='앞'){const SEQ={앞:'빨주노초파보빨주노초',뒤:'�
  const P=i=>i<0?(side==='앞'?[10,20]:[11,12]):i>=N?(side==='앞'?[10,52]:[90,58]):XY[i];
  frame('말판 따라가기','주사위대로 칸칸이 · 실물 판도 똑같이',`<div class="seg" style="grid-template-columns:1fr 1fr">${[['앞','앞면 · 색 길 10칸'],['뒤','뒷면 · 세는 길 16칸']].map(([k,t])=>`<button data-side="${k}" aria-pressed="${k===side}">${t}</button>`).join('')}</div><div class="row">${['색','점'].map(m=>`<button class="ghost" data-m="${m}" aria-pressed="${m===mode}">${m==='점'?'숫자':m} 주사위</button>`).join('')}</div>
  <div class="board" id="bd"><svg viewBox="0 0 100 70" id="bs"></svg></div>
- <div class="wbar"><div class="who" id="wh"></div><div class="res" id="rs">굴려요!</div></div>
+ <div class="wbar"><div class="who" id="wh"></div><div class="res" id="rs">굴려 볼까요?</div></div>
  <button class="chunky big" id="roll" style="--c:var(--b);--cd:var(--bd)">굴려요!</button>`);
  const bs=tab.querySelector('#bs');
  const drawBoard=()=>{let g='';for(let i=0;i<N-1;i++){const[a,b]=P(i),[c,d]=P(i+1);g+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#E3D3B0" stroke-width="5" stroke-linecap="round"/>`}
   const[s0,s1]=P(-1),[q0,q1]=P(0);g+=`<line x1="${s0}" y1="${s1}" x2="${q0}" y2="${q1}" stroke="#E3D3B0" stroke-width="5" stroke-linecap="round"/>`;const[l0,l1]=P(N-1),[e0,e1]=P(N);g+=`<line x1="${l0}" y1="${l1}" x2="${e0}" y2="${e1}" stroke="#E3D3B0" stroke-width="5" stroke-linecap="round"/>`;
-  g+=`<circle cx="${s0}" cy="${s1}" r="6.5" fill="#fff" stroke="#C9D2E2" stroke-width="1.2"/><text x="${s0}" y="${s1+1.4}" text-anchor="middle" font-size="3.6" font-family="GM" fill="#6B7590">출발</text>`;
+  g+=`<circle cx="${s0}" cy="${s1}" r="6.5" fill="#fff" stroke="#C9D2E2" stroke-width="1.2"/><text x="${s0}" y="${s1+10.6}" text-anchor="middle" font-size="3.4" font-family="GM" fill="#6B7590">출발</text>`;
   PATH.forEach((k,i)=>{const[x,y]=P(i);g+=`<circle cx="${x}" cy="${y}" r="7" fill="${COL[k]}" stroke="#fff" stroke-width="1.6"/><g transform="translate(${x-3.4} ${y-3.4}) scale(.068)" fill="#fff">${SYM[k]}</g>`});
   g+=`<rect x="${e0-10}" y="${e1-6}" width="20" height="12" rx="4" fill="#FFE27A" stroke="#fff" stroke-width="1.2"/><text x="${e0}" y="${e1+1.4}" text-anchor="middle" font-size="3.6" font-family="GM" fill="#1F2A44">놀이터</text>`;
   g+=KONG.map((k,j)=>{const[x,y]=P(pos[j]);const off=[[-3,-3],[3,-3],[-3,3],[3,3]][j];return `<image id="tk${j}" href="${IMG(k.c)}" x="${x+off[0]-5}" y="${y+off[1]-9}" width="10" height="10" style="transition:x .22s,y .22s"/>`}).join('');
@@ -2097,7 +2098,7 @@ function claw(){let tries=0,busy=false,x=.5,dir=1,raf=0;const CAPC=['#FF5A4E','#
  <div class="cbar"><div class="tkt" id="tk"></div><button class="rw" id="rw" aria-label="보상 바꾸기(선생님 · 길게 누르기)">보상: <b>${rewKind()}</b> <small>선생님 길게</small></button></div>
  <button class="chunky big" id="dn" style="--c:var(--r);--cd:var(--rd)">내려!</button>`);
  const gl=tab.querySelector('#gl2'),cw=tab.querySelector('#cw'),rp=tab.querySelector('#rp'),dn=tab.querySelector('#dn');
- const show=()=>{const n=tickets();tab.querySelector('#tk').innerHTML=n?`<b>${n}</b>번 뽑을 수 있어요${S.used?' <small>· 지금 또 뽑거나 다음 놀이 끝에 써도 돼요</small>':''}`:`스티커 ${S.stars%CFG.per}/${CFG.per} · <button id="bn">선생님이 한 번 주기 (길게)</button>`;dn.disabled=!n;dn.style.opacity=n?1:.45;
+ const show=()=>{const n=tickets();tab.querySelector('#tk').innerHTML=n?`<b>${n}</b>번 뽑을 수 있어요${S.used?' <small>· 지금 또 뽑거나 다음 놀이 끝에 써도 돼요</small>':''}`:`스티커 ${S.stars%CFG.per}/${CFG.per} <button id="bn">선생님이 한 번 주기 (길게)</button>`;dn.disabled=!n;dn.style.opacity=n?1:.45;
   const bn=tab.querySelector('#bn');if(bn)hold(bn,900,()=>gate(()=>{S.bonus++;saveToday();tone(880,.2,'sine',.15);show();speak('선생님이 뽑기 한 번을 주셨어요!')}))};
  const hold=(el,ms,fn)=>{let t=0;el.onpointerdown=e=>{e.preventDefault();el.classList.add('holding');t=setTimeout(()=>{el.classList.remove('holding');fn()},ms)};el.onpointerup=el.onpointerleave=el.onpointercancel=()=>{clearTimeout(t);el.classList.remove('holding')}};
  const place=()=>{cw.style.left=(x*100)+'%'};
