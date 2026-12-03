@@ -1676,9 +1676,9 @@ function dice(mode){if(!mode)return diceCats();let rng=6;let rx=0,ry=0;
  const tip={색:'색 칸으로 가요',모양:'같은 모양 카드를 찾아요',숫자:'숫자만큼 칸을 가요'}[mode];
  frame(mode+' 주사위',tip+' · 흔들거나 눌러요',`<div class="row">${diceOk().length>1?'<button class="ghost" id="cat">◀ 주사위 바꾸기</button>':''}${mode==='색'?['3','6'].map(n=>`<button class="ghost" data-r="${n}" aria-pressed="${+n===rng}">${n==='3'?'3색':'6색'}</button>`).join(''):''}${mode==='숫자'?['3','6'].map(n=>`<button class="ghost" data-r="${n}" aria-pressed="${+n===rng}">1~${n}</button>`).join(''):''}</div>
  <div class="stage"><div class="scene"><div class="cube" id="cube">${[1,2,3,4,5,6].map(i=>`<div class="face f${i}" data-f="${i}"></div>`).join('')}</div></div><div class="shadow"></div><div class="say" id="sy">굴려 볼까요?</div><div class="hist" id="hs"></div></div>
- <div class="row" style="flex-wrap:nowrap"><button class="chunky big" id="roll" style="--c:var(--b);--cd:var(--bd)">굴려요!</button><button class="chunky big" id="nt" style="--c:var(--g);--cd:var(--gd);width:46%"><img src="${IMG(KONG[(S.turn+1)%4].c)}" alt="" style="width:9cqmin;vertical-align:middle"> 차례</button></div>`);
+ <div class="row" style="flex-wrap:nowrap"><button class="chunky big" id="roll" style="--c:var(--b);--cd:var(--bd)">굴려요!</button><button class="chunky big" id="nt" style="--c:var(--g);--cd:var(--gd);flex:0 0 40%;padding:0 2cqmin;white-space:nowrap"><img src="${IMG(KONG[S.turn].c)}" alt="${KONG[S.turn].n}" style="width:14cqmin;vertical-align:middle;margin:-2cqmin 0"> 차례</button></div>`);
  {const cb=tab.querySelector('#cat');if(cb)cb.onclick=()=>{tick();diceCats()}}
- const hist=[];const nt=tab.querySelector('#nt');nt.onclick=()=>{S.turn=(S.turn+1)%4;tick();speak('',KONG[S.turn].id);nt.querySelector('img').src=IMG(KONG[(S.turn+1)%4].c)};
+ const hist=[];const nt=tab.querySelector('#nt');nt.onclick=()=>{S.turn=(S.turn+1)%4;tick();const im=nt.querySelector('img');im.src=IMG(KONG[S.turn].c);im.alt=KONG[S.turn].n;speak('',KONG[S.turn].id)};
  const paint=()=>{const F=FACES();tab.querySelectorAll('.face').forEach((f,i)=>f.innerHTML=faceSVG(F[i]))};paint();
  tab.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rng=+b.dataset.r;tick();tab.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
  const ORI={1:[0,0],2:[0,-90],3:[0,180],4:[0,90],5:[-90,0],6:[90,0]};
