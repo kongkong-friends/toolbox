@@ -1663,7 +1663,7 @@ function homeV1(){stopAll();const g=GAMES.find(x=>x[0]===S.game);
  <div class="tools">${list.map(t=>`<button class="tool hot" data-t="${t.id}" style="--c:var(${t.c})"><span class="ic">${ICO[t.id]}</span><span class="tx"><b>${t.n}</b><span>${t.id==='dice'?diceOk().join(' · ')+' 주사위':t.d}</span></span></button>`).join('')}</div>
  <div class="ends"><span>놀이 끝날 때</span>${ends.map(t=>`<button data-t="${t.id}" style="--c:var(${t.c})"><span class="ic">${ICO[t.id.replace(/2$/,'')]}</span>${t.n.split(' ')[0]}</button>`).join('')}</div></div>`;
  tab.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.game=b.dataset.g;tick();home()});
- tab.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tick();({dice,timer,scan,mix,popup,glass,book,walk,holo,train,play,draw,draw2:()=>draw(),dc:()=>dice('색'),dm:()=>dice('모양'),dn:()=>dice('숫자'),claw})[b.dataset.t]()})}
+ tab.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tick();({spin,dice,timer,scan,mix,popup,glass,book,walk,holo,train,play,draw,draw2:()=>draw(),dc:()=>dice('색'),dm:()=>dice('모양'),dn:()=>dice('숫자'),claw})[b.dataset.t]()})}
 /* ── 1 흔들면 주사위 ── */
 function dice(mode){if(!mode)return diceCats();let rng=6;let rx=0,ry=0;
  const SH={동그라미:'<circle cx="50" cy="50" r="36"/>',세모:'<path d="M50 12 L90 84 H10 Z" stroke-linejoin="round"/>',네모:'<rect x="16" y="16" width="68" height="68" rx="6"/>'};
@@ -2067,7 +2067,7 @@ function home(){stopAll();const list=TOOLS.filter(t=>t.for.includes(S.game)),end
   tab.querySelector('.tools2').innerHTML=list2.map((t,i)=>`<button class="tc" data-t="${t.id}" style="--c:var(${t.c});--i:${i}"><span class="ic">${ICO[t.id]}</span><b>${t.n}</b><span class="d">${t.id==='dice'?diceOk().join(' · ')+' 주사위':t.d}</span><span class="go">›</span></button>`).join('');bindTools()});
  tab.querySelector('[data-open]').onclick=()=>{tick();draw()};
  bindTools()}
-function bindTools(){tab.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tick();({dice,timer,scan,mix,popup,glass,book,walk,holo,train,play,draw,draw2:()=>draw(),dc:()=>dice('색'),dm:()=>dice('모양'),dn:()=>dice('숫자'),claw})[b.dataset.t]()})}
+function bindTools(){tab.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tick();({spin,dice,timer,scan,mix,popup,glass,book,walk,holo,train,play,draw,draw2:()=>draw(),dc:()=>dice('색'),dm:()=>dice('모양'),dn:()=>dice('숫자'),claw})[b.dataset.t]()})}
 function frame(title,sub,body){frameV1(title,sub,body);const ts=tab.querySelector('.ts');ts.classList.add('in');const tl=TOOLS.find(t=>title.startsWith(t.n.split(' ')[0]))||TOOLS.find(t=>t.n.split(' ')[0]===title.split(' ')[0]);ts.style.setProperty('--acc',tl?`var(${tl.c})`:'var(--b)');tab.querySelector('#bk').onclick=()=>{tick();home()}}
 function sticker(code){stickerV1(code);const st=tab.querySelector('.stars');if(!st)return;const tr=tab.getBoundingClientRect(),sr=st.getBoundingClientRect();
  const f=document.createElement('img');f.className='fly';f.src=IMG(code);f.alt='';tab.appendChild(f);const w=f.getBoundingClientRect().width||tr.width*.2;
@@ -2187,7 +2187,7 @@ function settings(){
   tab.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(k==='vol')tone(660,.25,'triangle',.2);if(k==='voice'&&CFG.voice)speak('안녕! 같이 놀자!')});
  holdT(tab.querySelector('#clr'),1200,()=>{S.stars=0;S.stickers=[];S.used=0;S.bonus=0;GOT.clear();saveToday();tone(523,.2,'sine',.15);settings()});
  const ins=tab.querySelector('#ins');if(ins)ins.onclick=async()=>{try{instP.prompt();await instP.userChoice}catch(e){}instP=null;settings()}}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._rl){window._rl=1;location.reload()}})}/* 12/4 새 판이 오면 한 번 저절로 새로고침 */
 /* 오늘 기록(별 · 스티커 · 뽑기)을 이 태블릿에 저장 — 앱을 닫아도 남은 뽑기가 남음 · 선생님 «오늘 기록 지우기» 전까지 (12/3) */
 function saveToday(){try{localStorage.setItem('kk_today',JSON.stringify({stars:S.stars,stickers:S.stickers,used:S.used,bonus:S.bonus,got:[...GOT]}))}catch(e){}}
 try{const t=JSON.parse(localStorage.getItem('kk_today')||'null');if(t){S.stars=t.stars||0;S.stickers=t.stickers||[];S.used=t.used||0;S.bonus=t.bonus||0;(t.got||[]).forEach(k=>GOT.add(k))}}catch(e){}
