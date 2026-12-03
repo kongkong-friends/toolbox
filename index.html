@@ -2144,12 +2144,12 @@ function spin(){let kind='콩콩',n=4,busy=false,rot=0;
  <div class="say" id="sy">돌려 볼까요?</div>
  <button class="chunky big" id="go" style="--c:var(--p);--cd:var(--pd)">돌려요!</button>`);
  const wh=tab.querySelector('#wh'),sy=tab.querySelector('#sy');
- const redraw=()=>{rot=0;wh.style.transition='none';wh.style.transform='rotate(0deg)';wh.innerHTML=wheel();tab.querySelector('#nv').textContent=n+'칸';sy.textContent='돌려 볼까요?'};
+ const redraw=()=>{rot=0;wh.style.setProperty('transition','none','important');wh.style.transform='rotate(0deg)';wh.innerHTML=wheel();tab.querySelector('#nv').textContent=n+'칸';sy.textContent='돌려 볼까요?'};
  tab.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(busy)return;kind=b.dataset.k;tick();tab.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));tab.querySelector('#nr').style.display=kind==='번호'?'flex':'none';redraw()});
  tab.querySelector('#nm').onclick=()=>{if(busy||n<=2)return;n--;tick();redraw()};tab.querySelector('#np').onclick=()=>{if(busy||n>=12)return;n++;tick();redraw()};
  tab.querySelector('#go').onclick=()=>{if(busy)return;busy=true;const L=SL(),N=L.length,a=360/N,pick=Math.floor(Math.random()*N);
   const target=rot-(rot%360)+360*5+(360-(pick+.5)*a)+(Math.random()-.5)*a*.6;const dur=CFG.calm?1200:4200;
-  wh.style.transition=`transform ${dur}ms cubic-bezier(.12,.75,.18,1)`;void wh.offsetWidth;wh.style.transform=`rotate(${target}deg)`;rot=target;sy.textContent='빙글빙글…';
+  wh.style.setProperty('transition',`transform ${dur}ms cubic-bezier(.12,.75,.18,1)`,'important');/* 12/4 «애니메이션 제거» 켠 태블릿에서도 돌아가게 */void wh.offsetWidth;wh.style.transform=`rotate(${target}deg)`;rot=target;sy.textContent='빙글빙글…';
   let t=0,gap=45;const tk=()=>{if(t>dur-250)return;tone(1400,.03,'square',.05);t+=gap;gap*=1.09;later(tk,gap)};tk();
   later(()=>{busy=false;const x=L[pick];good();sy.innerHTML=`<b style="color:${x.c}">${x.t}</b> 먼저!`;
    if(x.id){S.turn=x.j;speak(`${x.t} 먼저!`,x.id)}else speak(`${x.t} 먼저!`)},dur+80)}}
