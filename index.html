@@ -18,6 +18,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .note{color:#C9D3F0;max-width:240px;font-size:14px;line-height:1.6}.note b{color:#fff;font-family:GM;font-size:20px;display:block;margin-bottom:6px}
 .tab{height:min(92vh,960px);aspect-ratio:600/960;border-radius:30px;outline:14px solid #0B0F1C;container-type:size;position:relative;overflow:hidden;background:var(--bg)}
 @media(max-width:900px),(max-height:620px){.desk{display:block}.note{display:none}.tab{height:100vh;width:100vw;aspect-ratio:auto;border-radius:0;outline:0}}
+@media(pointer:coarse){.note{display:none}}   /* 12/4 태블릿을 가로로 들면 세로 틀은 그대로 · 시안 설명 글만 숨김 */
 .ts{position:absolute;inset:0;display:flex;flex-direction:column;padding:4cqmin 4.5cqmin 5cqmin;gap:3cqmin}
 .head{display:flex;align-items:center;gap:3cqmin}
 .back{width:10cqmin;height:10cqmin;border-radius:3cqmin;background:#fff;box-shadow:0 1cqmin 0 var(--line);font-family:GM;font-size:5cqmin;color:var(--sub)}
@@ -1622,7 +1623,7 @@ const TOOLS=[
  {id:'claw',ic:'',n:'사탕 뽑기',d:'',c:'--r',for:[],end:1}];
 const S={game:'짝꿍',stars:0,stickers:[],turn:0};
 /* 선생님 설정 — 이 태블릿에만 저장(학생 정보 없음) */
-const CFG=Object.assign({per:3,reward:'사탕',vol:.7,voice:true,calm:false,cam:'user'},(()=>{try{const c=JSON.parse(localStorage.getItem('kk_cfg')||'{}');const r=localStorage.getItem('kk_reward');if(r&&!c.reward)c.reward=r;return c}catch(e){return {}}})());
+const CFG=Object.assign({per:3,reward:'사탕',vol:.7,voice:true,calm:false,cam:'environment'},(()=>{try{const c=JSON.parse(localStorage.getItem('kk_cfg')||'{}');if(!c.cam2){c.cam='environment';c.cam2=1}/* 12/4 처음 설정 = 뒤 카메라(전에 저장된 «앞»도 한 번만 뒤로) */const r=localStorage.getItem('kk_reward');if(r&&!c.reward)c.reward=r;return c}catch(e){return {}}})());
 const saveCfg=()=>{try{localStorage.setItem('kk_cfg',JSON.stringify(CFG))}catch(e){}document.documentElement.classList.toggle('calm',!!CFG.calm)};document.documentElement.classList.toggle('calm',!!CFG.calm);
 const tab=document.getElementById('tab');
 let AC=null,audio=null,voice=null,timers=[];
@@ -1722,7 +1723,7 @@ function readMarks(img,k){const det=ARD();CV.grayscale(img,det.grey);CV.adaptive
  let c=det.findCandidates(det.contours,img.width*.01,.05,10);c=det.clockwiseCorners(c);c=det.notTooNear(c,10);
  return det.findMarkers(det.grey,c,49).filter(m=>CARDS[m.id]).map(m=>({id:m.id,x:m.corners.reduce((a,p)=>a+p.x,0)/4/img.width,y:m.corners.reduce((a,p)=>a+p.y,0)/4/img.height}))}
 const ALLINST=()=>[...PLAY,...(typeof KOR!=='undefined'?KOR:[])];
-function scan(){let mode='한 장',again=null,stream=null,tmo=0,paused=false,hist=[],shown='',step=0;const facing=CFG.cam||'user';
+function scan(){let mode='한 장',again=null,stream=null,tmo=0,paused=false,hist=[],shown='',step=0;const facing=CFG.cam||'environment';
  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof AR==='undefined')return scanDemo(mode,'카메라가 없어 연습 모드예요');
  frame('비추면 읽어 줘요','카드를 네모 안에 비춰요',`<div class="seg">${['한 장','짝 확인','문장','악기'].map(m=>`<button data-m="${m}" aria-pressed="${m===mode}">${m}</button>`).join('')}</div>
  <div class="cam live" id="cam"><video id="vd" playsinline muted autoplay style="${facing==='user'?'transform:scaleX(-1)':''}"></video><div class="frame"></div><div class="got" id="got"></div><span class="hint" id="hn">카메라를 켜는 중…</span></div>
@@ -1817,7 +1818,7 @@ function popup(){const PAGES=[['🎭','① 악기 무대','stage'],['🌈','② 
  popCam()}
 function popupShow(k){return show(k)}
 /* 팝업 페이지 표식(901~904) 읽기 — 장면이 떠 있는 동안은 쉼 · 같은 페이지가 4장 중 2번이면 */
-function popCam(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof AR==='undefined')return;const facing=CFG.cam||'user';
+function popCam(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof AR==='undefined')return;const facing=CFG.cam||'environment';
  navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false}).then(st=>{const cam=tab.querySelector('#cam');if(!cam){st.getTracks().forEach(t=>t.stop());return}
   cam.classList.add('live');cam.insertAdjacentHTML('afterbegin',`<video playsinline muted autoplay style="${facing==='user'?'transform:scaleX(-1)':''}"></video>`);const v=cam.querySelector('video');v.srcObject=st;v.play().catch(()=>{});
   const cvs=document.createElement('canvas'),cx=cvs.getContext('2d',{willReadFrequently:true});let tmo=0,step=0,hist=[],last='';
@@ -2179,7 +2180,7 @@ function settings(){
   ${row('vol','소리 크기',[.35,.7,1],v=>({.35:'작게',.7:'보통',1:'크게'}[v]))}
   ${row('voice','콩콩 말소리',[true,false],v=>v?'켜기':'끄기')}
   ${row('calm','움직임',[false,true],v=>v?'줄이기':'보통')}
-  ${row('cam','카드 비출 카메라',['user','environment'],v=>v==='user'?'앞(화면 쪽)':'뒤')}
+  ${row('cam','카드 비출 카메라',['environment','user'],v=>v==='user'?'앞(화면 쪽)':'뒤(기본)')}
   <div class="setrow"><b>오늘 기록</b><div class="today"><span>별 <em>${S.stars}</em> · 뽑기 <em>${S.used}</em>번</span><button class="ghost" id="clr">지우기 <small>길게</small></button></div></div>
   <div class="setrow"><b>설치</b><div class="today"><span id="ofl">${off}</span>${instP?'<button class="chunky" id="ins" style="--c:var(--b);--cd:var(--bd);font-size:4cqmin;padding:2cqmin 3.4cqmin">홈 화면에 설치</button>':''}</div></div>
   <div class="setrow"><b>만든 것 · 출처</b><p class="setnote" style="margin:0">${KOR_CREDIT}<br>카드 읽기: js-aruco2 (MIT 라이선스) · 목소리: 타입캐스트 · 글꼴: G마켓 산스 · 페이퍼로지 · 그림 · 앱: 새날에듀</p></div>
