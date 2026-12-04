@@ -140,7 +140,7 @@ input[type=text]{font-family:inherit;font-size:calc(2.6*var(--u));padding:calc(1
 'use strict';
 const SEND_URL=new URL('send.html',location.href).href.split('?')[0];
 const NTFY='https://ntfy.sh',topicOf=c=>'kk-popup-'+c;
-const PAGE={stage:'🎭 악기 무대',rain:'🌈 쌍무지개',body:'🤸 몸판',train:'🚂 이야기 기차'};
+const PAGE={kong:'🌳 콩콩 친구 세우기',stage:'🎭 악기 무대',rain:'🌈 쌍무지개',body:'🤸 몸판',train:'🚂 이야기 기차'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&"<>']/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;',"'":'&#39;'}[c]));
 let tT=0;const toast=(m,ms=3200)=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),ms)};
