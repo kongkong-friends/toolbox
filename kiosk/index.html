@@ -286,6 +286,44 @@ img.kpost{width:3.2rem;height:4.4rem;object-fit:cover;border-radius:.4rem;displa
 /* 12/3 글자만(한글 읽기 연습) */
 .nop{display:none!important}
 .kz.nopic .it{min-height:4.4rem;justify-content:center}.kz.nopic .it b{font-size:1.15rem}
+
+/* 12/4 점검: 낱말 중간 줄바꿈 X · 숫자 묶음 붙이기 · 화면에 안 들어가면 단추 작게(fit1 → fit2) */
+.kb b,.kb small,.tabs button,.kq,.mt{word-break:keep-all}
+.nw{white-space:nowrap}
+.kz-ks.fit1 .cg{gap:.35rem;padding:.35rem .5rem}
+.kz-ks.fit1 .kb{padding:.35rem .3rem;min-height:2.6rem;gap:.05rem}
+.kz-ks.fit1 .kb .ki{font-size:1.25rem}
+.kz-ks.fit1 .ki img.kp{width:2rem;height:2rem}
+.kz-ks.fit1 .kq{padding:.35rem .5rem .1rem}
+.kz-ks.fit1 .st{width:1.85rem;height:1.85rem}
+.kz-ks.fit1 .seats{gap:.15rem}
+.kz-ks.fit2 .kb{padding:.25rem .3rem;min-height:2.2rem;font-size:.85rem}
+.kz-ks.fit2 .kb small{font-size:.66rem}
+.kz-ks.fit2 .kb .ki{font-size:1rem}
+.kz-ks.fit2 .ki img.kp{width:1.6rem;height:1.6rem}
+.kz-ks.fit2 .st{width:1.6rem;height:1.6rem}
+/* 12/4 키오스크 연습 화면(주문서 · 기계 · 안내 글)은 글자 설정과 상관없이 늘 같은 크기(진짜 키오스크처럼) — 8인치에서 «더 크게»면 메뉴 · 넘김 점이 잘렸음. 홈 · 배우기 · 설정 화면은 고른 크기대로 */
+.kz{zoom:var(--kz,1)}
+.kz-order li{word-break:keep-all}
+.kz-ks.t-flav .grid{grid-template-columns:repeat(4,1fr)}   /* 12/4 맛 12가지가 한 화면에 */
+.kz-ks.t-flav .it img.ie{width:3.4rem;height:3.4rem}
+.kz-ks.fit1 .it img.ie{width:3rem;height:3rem}.kz-ks.fit1 .it{padding:.25rem .15rem}
+.kz-ks.fit2 .it img.ie{width:2.4rem;height:2.4rem}.kz-ks.fit2 .it b{font-size:.78rem}
+.kz-ks.fit1 img.kpost{width:2.6rem;height:3.6rem}.kz-ks.fit2 img.kpost{width:2.2rem;height:3rem}
+.kz-ks.fit1 .screen{margin-bottom:.15rem}.kz-ks.fit1 .sel{margin:.1rem 0;font-size:.8rem}
+.st{position:relative}   /* 12/4 반짝이는 자리 옆에 손가락이 붙게(전엔 화면 구석에 떴음) */
+.tapall.glow::after{right:.6rem;bottom:.4rem}   /* 12/4 시작 화면 손가락이 화면 밖으로 나가 살짝 스크롤되던 것 */
+/* 12/4 모국어를 켜면 화면이 길어져서 — 맞춤 단계에 숫자판 · 메뉴 칸 · 번역 줄도 같이 줄임 */
+.kz-ks.fit1 .kpad{gap:.3rem;padding:.25rem .8rem}.kz-ks.fit1 .kpad button{padding:.35rem 0}
+.kz-ks.fit2 .kpad button{padding:.2rem 0;font-size:1rem}
+.kz-ks.fit1 .ml{line-height:1.05}.kz-ks.fit2 .ml{font-size:.62em}
+.kz-ks.fit2 .kq{font-size:.92rem;padding:.25rem .5rem .05rem}
+.kz-ks.fit2 .pin span{height:1.7rem}
+.kz-bub .ml{font-size:.62em}
+.kz-ks.t-flav.fit2 .grid{grid-template-columns:repeat(6,1fr);gap:.25rem}.kz-ks.t-flav.fit2 .it b{font-size:.7rem}   /* 12/4 모국어 켠 맛 고르기 */
+.kz-ks.t-flav.fit2 .it b{font-size:.5rem;letter-spacing:-.02em}
+.mrows{flex-shrink:0}   /* 12/4 찍은 물건 칸이 찌그러져 글자가 잘리던 것 */
+.dots .pgb,.tabs button{position:relative}   /* 12/4 «▶» · 탭이 반짝일 때 손가락이 그 단추 옆에 붙게 */
 </style>
 </head><body>
 <div id="app"></div>
@@ -309,6 +347,7 @@ const KZ = (() => {
   const hon = ko => HONOR && HONMAP[ko] ? HONMAP[ko] : ko;
   const tr = ko => (ko = hon(ko), L && L[ko]) ? `${esc(ko)}<span class="ml">${esc(L[ko])}</span>` : esc(ko);
   const won = n => n.toLocaleString('ko-KR') + '원';
+  const nw = h => h.replace(/\d[\d-]*-\d+/g, m => `<span class="nw">${m}</span>`);   // 12/4 주문서 전화번호 · 주민번호가 «-» 에서 줄 바뀌지 않게
 
   /* ── 소리 ── */
   let au = null, q = [], AC = null;
@@ -469,7 +508,7 @@ const KZ = (() => {
     movie(s, m, lv) {
       const a = [START(lv)], n = Object.values(s.ppl).reduce((x, y) => x + y, 0);
       if (lv >= 3) a.push({ t: 'choice', say: 'k_t_menu', title: '무엇을 하시겠어요?', tgt: '구매', cols: 1, ch: [['구매', '티켓 구매', '지금 볼 영화 표 사기', '🎟️'], ['출력', '예매 티켓 출력', '미리 산 표 뽑기', '🖨️']] });
-      a.push({ t: 'choice', say: 'k_v_movie', title: '영화를 골라 주세요', key: 'mv', tgt: s.mv, cols: 2, ch: MOVIES.map(([t, r]) => [t, t, r, pic(t, '🎬', 'kpost')]) });
+      a.push({ t: 'choice', say: 'k_v_movie', title: '영화를 골라 주세요', key: 'mv', tgt: s.mv, cols: 3, ch: MOVIES.map(([t, r]) => [t, t, r, pic(t, '🎬', 'kpost')]) });
       if (lv >= 2) a.push({ t: 'choice', say: 'k_v_time', title: '시간을 골라 주세요', key: 'time', tgt: s.time, cols: 2, ch: MTIMES.map(([t, r]) => [t, t, `남은 자리 ${r}석`, '🕘']) });
       if (lv >= 2) a.push({ t: 'people', say: 'k_v_ppl', title: '몇 명이 보세요?', ppl: MPPL, want: s.ppl });
       a.push({ t: 'seat', say: 'k_v_seat', want: s.seats });
@@ -479,7 +518,7 @@ const KZ = (() => {
       return a
     },
     civil(s, m, lv) {
-      const a = [START(lv), { t: 'choice', say: 'k_g_doc', title: '어떤 서류를 뗄까요?', key: 'doc', tgt: s.doc, cols: 1, ch: DOCS.map(([d, sub, p, e]) => [d, d, sub ? `${sub} · ${won(p)}` : won(p), e]) },
+      const a = [START(lv), { t: 'choice', say: 'k_g_doc', title: '어떤 서류를 뗄까요?', key: 'doc', tgt: s.doc, cols: 2, ch: DOCS.map(([d, sub, p, e]) => [d, d, sub ? `${sub} · ${won(p)}` : won(p), e]) },
         { t: 'keypad', say: 'k_g_id1', title: '주민등록번호 앞 6자리를 눌러 주세요', seq: [...s.id1, '확인'] },
         { t: 'keypad', say: 'k_g_id2', title: '주민등록번호 뒤 7자리를 눌러 주세요', n: 7, mask: 1, seq: [...s.id2, '확인'] },
         { t: 'finger', say: 'k_g_finger', tgt: 'finger' }];
@@ -721,7 +760,7 @@ const KZ = (() => {
     const oid = (o.oprefix || 'o_') + key + si;
     root.innerHTML = `<div class="kz${NOPIC ? ' nopic' : ''}">
       <div class="kz-top"><button class="kz-back" data-exit>← ${tr('그만하기')}</button><button class="kz-back" data-apphome>🏠 ${tr('홈')}</button><b>${tr(m.name)}</b><span class="kz-mode ${mode}">${tr(mode === 'f' ? '따라 하기' : '혼자 하기')}</span></div>
-      <div class="kz-order${innerHeight < 960 && L ? ' fold' : ''}" id="od"><div class="oh"><b data-of>${tr(mode === 'f' ? '오늘 할 것' : '주문서')} <i class="ofi"></i></b><button class="mini" data-oa>🔊</button></div><ul>${(() => { const need = new Set(orderLines(m, s, lv).map(x => x.ko)); return orderLines(m, s, 5).map((x, i) => { const au = i && !need.has(x.ko); return `<li${au ? ' class="auto"' : ''}>${esc(hon(NOPIC && !i ? x.ko.replace(/^[^\s가-힣]+\s/, '') : x.ko))}${L && x.ml && x.ml !== x.ko ? `<span class="ml">${esc(x.ml)}</span>` : ''}${au ? `<em>${tr('자동')}</em>` : ''}</li>` }).join('') })()}</ul></div>
+      <div class="kz-order${L ? ' fold' : ''}" id="od"><div class="oh"><b data-of>${tr(mode === 'f' ? '오늘 할 것' : '주문서')} <i class="ofi"></i></b><button class="mini" data-oa>🔊</button></div><ul>${(() => { const need = new Set(orderLines(m, s, lv).map(x => x.ko)); return orderLines(m, s, 5).map((x, i) => { const au = i && !need.has(x.ko); return `<li${au ? ' class="auto"' : ''}>${nw(esc(hon(NOPIC && !i ? x.ko.replace(/^[^\s가-힣]+\s/, '') : x.ko)))}${L && x.ml && x.ml !== x.ko ? `<span class="ml">${nw(esc(x.ml))}</span>` : ''}${au ? `<em>${tr('자동')}</em>` : ''}</li>` }).join('') })()}</ul></div>
       <div class="kz-dev" style="--hc:${D.color}"><div class="kz-ks" id="ks"></div>
         <div class="kz-hw"><button class="bell" data-bell>🔔<span>${tr('직원 호출')}</span></button><div class="slot" id="slot"><i></i><span>${tr('카드')}</span><div class="cardx" id="cardx"></div></div><div class="prn"><i></i><span>${tr('표 · 영수증')}</span></div></div></div>
       <div class="kz-bub"><p id="bt"></p><button class="mini" data-ag>🔊 ${tr('다시 듣기')}</button></div></div>`;
@@ -746,6 +785,11 @@ const KZ = (() => {
     };
     function draw() {
       const p = cur(); ks.className = 'kz-ks t-' + p.t; ks.innerHTML = D.R[p.t](p); ks.scrollTop = 0;
+      if (p.t !== 'menu') {   // 12/4 화면에 안 들어가면 단추를 한두 단계 작게(스크롤 없이) · 사진이 늦게 뜨면 그때 한 번 더
+        const fit = () => { for (const f of ['fit1', 'fit2']) { if (ks.scrollHeight <= ks.clientHeight + 2) break; ks.classList.add(f) } };
+        fit(); ks.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', fit, { once: true })); ks._fit = fit
+      } else ks._fit = null;
+      if (!ks._ro && window.ResizeObserver) { ks._ro = new ResizeObserver(() => ks._fit && ks._fit()); ks._ro.observe(ks) }   // 주문서 높이가 바뀌어 화면이 줄면 다시
       if (p.t === 'menu') {   // 12/3 화면에 들어가는 줄 수만큼만 한 쪽에(작은 태블릿) — 한 번 재고 한 번 다시 그림
         const w = ks.querySelector('.mwrap'), g = ks.querySelector('.grid'), it = g && g.querySelector('.it');
         if (w && it) {
@@ -896,7 +940,7 @@ const guest=()=>Object.assign({id:null,name:'손님',lang:'',ml:'both',hc:false}
 const me=()=>S.students.find(x=>x.id===S.cur)||guest();
 function applyMe(){const u=me();
  KZ.CFG.snd=S.cfg.snd;KZ.CFG.vol=S.cfg.vol;KZ.CFG.rate=S.cfg.rate;
- document.documentElement.style.setProperty('--fs',u.fs||1);document.body.classList.toggle('hc',!!u.hc);
+ document.documentElement.style.setProperty('--fs',u.fs||1);document.documentElement.style.setProperty('--kz',(1/(u.fs||1)).toFixed(3));document.body.classList.toggle('hc',!!u.hc);
  const L=u.lang&&u.ml!=='off'?D.langs[u.lang]:null;KZ.lang(L&&Object.keys(L.t).length?L.t:null);
  document.body.classList.toggle('ml-tap',!!L&&u.ml==='tap');document.documentElement.lang=u.lang&&L?u.lang:'ko'}
 document.getElementById('glb').onclick=()=>{KZ.beep();document.body.classList.add('ml-show');clearTimeout(window._mlt);window._mlt=setTimeout(()=>document.body.classList.remove('ml-show'),6000)};
