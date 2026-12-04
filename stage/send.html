@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>팝업북 무대에 보내기 · 콩콩 도구 상자</title>
+<meta name="theme-color" content="#2A1A4A">
+<style>
+@font-face{font-family:GM;src:url(../font/GmarketSans-Bold.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:linear-gradient(#22143F,#3A2569 55%,#5B3E95);color:#1F2A44}
+main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+h1{font-family:GM,sans-serif;color:#FFE9A8;font-size:26px;text-align:center;margin:6px 0 2px}
+.room{color:#E8DAFF;text-align:center;font-size:16px;margin-bottom:14px}
+.card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px}
+.btn{border:0;border-radius:18px;padding:15px 20px;font-size:21px;font-weight:800;font-family:inherit;cursor:pointer;background:#F1EDFF;color:#1F2A44;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;width:100%;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn.go{background:#8B6CF6;color:#fff}.btn.y{background:#FFC53D}
+.btn:disabled{opacity:.5}
+.tip{font-size:16px;color:#6B7590;margin:0;line-height:1.55}
+.tip b{color:#1F2A44}
+canvas#pv{width:100%;height:auto;aspect-ratio:640/520;border-radius:16px}
+.lbl{font-size:18px;font-weight:800}
+.lbl small{display:block;font-size:14px;color:#6B7590;font-weight:500}
+input[type=text]{font-size:21px;padding:12px 14px;border:2px solid #D5CCF5;border-radius:14px;font-family:inherit;width:100%}
+input[type=range]{width:100%;height:40px;accent-color:#8B6CF6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #D5CCF5;background:#fff;border-radius:999px;padding:9px 14px;font-size:18px;font-weight:800;font-family:inherit;color:#1F2A44;cursor:pointer}
+.chip.on{background:#8B6CF6;border-color:#8B6CF6;color:#fff}
+.note{min-height:22px;font-size:16px;font-weight:700;color:#E8473C;text-align:center}
+.done{text-align:center;font-family:GM,sans-serif;font-size:26px;color:#8B6CF6;margin:6px 0}
+.linked{background:#E9FBF1;color:#1E9A61;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:700}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎭 팝업북 무대에 보내기</h1>
+  <div class="room" id="roomLine"></div>
+
+  <div class="card hide" id="sCode">
+    <div class="lbl">반 코드<small>선생님 TV 화면 «보내는 법 · QR»에 보이는 여섯 글자를 적어 주세요.</small></div>
+    <input type="text" id="codeIn" maxlength="6" autocapitalize="characters" autocomplete="off">
+    <button class="btn go" id="codeOk">확인</button>
+  </div>
+
+  <div class="card hide" id="sPick">
+    <div class="linked" id="linked">✓ 이 기기의 «콩콩 도구 상자»도 이 반 무대와 이어졌어요. 팝업북 살아나기에서 «📺 선생님께 보내기»를 쓸 수 있어요.</div>
+    <button class="btn go" id="bShot">📷 팝업북 찍기</button>
+    <button class="btn" id="bAlbum">🖼 앨범에서 고르기</button>
+    <p class="tip">· 팝업북을 책상에 펼쳐 놓고 <b>위에서</b> 찍어요.<br>· 흰 종이가 화면에 꽉 차게, 그림자 없이 찍으면 잘 오려져요.</p>
+  </div>
+
+  <div class="card hide" id="sCheck">
+    <canvas id="pv" width="640" height="520"></canvas>
+    <div class="note" id="note"></div>
+    <div class="chips" id="mode"><button class="chip on" data-m="cut">✂ 그림만 오리기</button><button class="chip" data-m="photo">🖼 사진 그대로</button></div>
+    <div id="sensBox"><div class="lbl">오리기 세기<small>그림이 잘리면 ▶ 오른쪽 · 책상이 남으면 ◀ 왼쪽</small></div>
+    <input type="range" id="sens" min="0" max="1" step="0.05" value="0.55"></div>
+    <button class="btn" id="bRot">↻ 사진 돌리기</button>
+    <div class="lbl">이름<small>무대에 이름표로 나와요 (안 써도 돼요)</small></div>
+    <input type="text" id="name" maxlength="12" placeholder="이름">
+    <div class="lbl">어느 페이지예요?</div>
+    <div class="chips" id="page"></div>
+    <button class="btn go" id="bSend">🚀 무대로 보내기</button>
+    <button class="btn" id="bAgain">다시 찍기</button>
+  </div>
+
+  <div class="card hide" id="sDone">
+    <div class="done">보냈어요! 🎉</div>
+    <p class="tip" style="text-align:center">TV 화면을 보세요. 팝업북이 무대에 올라와요!</p>
+    <button class="btn go" id="bMore">다음 친구 팝업북 찍기</button>
+  </div>
+</main>
+<input type="file" id="fShot" accept="image/*" capture="environment" hidden>
+<input type="file" id="fAlbum" accept="image/*" hidden>
+
+<script src="kk_cut.js"></script>
+<script>
+(()=>{
+'use strict';
+const{extract,makeSticker,rotateCanvas,fileToCanvas,mk}=window.XV,{NTFY,topicOf,pageCrop}=window.KKST;
+const PAGE={stage:'🎭 악기 무대',rain:'🌈 쌍무지개',body:'🤸 몸판',train:'🚂 이야기 기차','':'✨ 그냥'};
+const $=s=>document.querySelector(s);
+const show=id=>['#sCode','#sPick','#sCheck','#sDone'].forEach(s=>$(s).classList.toggle('hide',s!==id));
+const okCode=c=>/^[A-Z0-9]{6}$/.test(c);
+let room=(new URLSearchParams(location.search).get('r')||'').toUpperCase().trim();
+if(!okCode(room))room=(localStorage.getItem('kk_stage_room')||'').toUpperCase();
+const P={src:null,rot:0,sens:.55,mode:'cut',page:'',out:null};
+
+function start(){if(!okCode(room)){show('#sCode');return}
+ /* 같은 주소(kongkong-friends.github.io)의 콩콩 도구 상자 앱이 이 반 코드를 같이 씀 */
+ let had='';try{had=localStorage.getItem('kk_stage_room')||'';localStorage.setItem('kk_stage_room',room)}catch(e){}
+ $('#linked').classList.toggle('hide',had===room&&!new URLSearchParams(location.search).get('r'));
+ $('#roomLine').textContent=`반 코드 ${room}`;show('#sPick')}
+$('#codeOk').onclick=()=>{const c=$('#codeIn').value.toUpperCase().trim();if(!okCode(c)){alert('여섯 글자 코드를 다시 확인해 주세요.');return}room=c;start()};
+$('#bShot').onclick=()=>$('#fShot').click();$('#bAlbum').onclick=()=>$('#fAlbum').click();
+async function onFile(e){const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{P.src=await fileToCanvas(f,1800)}catch(_){alert('이 사진은 열 수 없어요. 다시 찍어 주세요.');return}
+ P.rot=0;P.sens=.55;P.mode='cut';$('#sens').value=P.sens;paintMode();show('#sCheck');render()}
+$('#fShot').onchange=onFile;$('#fAlbum').onchange=onFile;
+
+/* 미리보기 — 무대 색 바탕 위에 */
+function paint(c){const pv=$('#pv'),g=pv.getContext('2d'),gr=g.createRadialGradient(320,230,20,320,230,420);gr.addColorStop(0,'#5B3E95');gr.addColorStop(1,'#22143F');g.fillStyle=gr;g.fillRect(0,0,640,520);
+ g.fillStyle='#7A4B24';g.fillRect(0,440,640,80);if(!c)return;const s=Math.min(560/c.width,420/c.height);g.drawImage(c,(640-c.width*s)/2,(470-c.height*s)/2,c.width*s,c.height*s)}
+function photoOf(src){const s=Math.min(1,560/Math.max(src.width,src.height)),c=mk(src.width*s,src.height*s),g=c.getContext('2d');g.drawImage(src,0,0,c.width,c.height);return c}
+function render(){const src=rotateCanvas(P.src,P.rot);let note='';
+ if(P.mode==='cut'){let r=null;try{r=extract(pageCrop(src),P.sens,true,true)}catch(e){}
+  if(r&&r.coverage>.02){P.out=makeSticker(r.cut);P.kind='cut';if(r.coverage>.8)note='책상이 같이 남았어요. ◀ 왼쪽으로 옮기거나 «사진 그대로»를 골라요.'}
+  else{P.out=photoOf(src);P.kind='photo';note='그림을 오려 내지 못했어요. ▶ 오른쪽으로 옮기거나 사진 그대로 보내요.'}}
+ else{P.out=photoOf(src);P.kind='photo'}
+ paint(P.kind==='photo'?framed(P.out):P.out);$('#note').textContent=note}
+const framed=c=>{const p=14,f=mk(c.width+p*2,c.height+p*2),g=f.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,f.width,f.height);g.drawImage(c,p,p);return f};
+let t=0;$('#sens').addEventListener('input',e=>{P.sens=+e.target.value;clearTimeout(t);t=setTimeout(render,150)});
+$('#bRot').onclick=()=>{P.rot=(P.rot+1)%4;render()};
+const paintMode=()=>{$('#mode').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.m===P.mode));$('#sensBox').classList.toggle('hide',P.mode!=='cut')};
+$('#mode').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;P.mode=b.dataset.m;paintMode();render()};
+$('#page').innerHTML=Object.entries(PAGE).map(([k,v])=>`<button class="chip" data-p="${k}">${v}</button>`).join('');
+const paintPage=()=>$('#page').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.p===P.page));paintPage();
+$('#page').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;P.page=b.dataset.p;paintPage()};
+$('#bAgain').onclick=()=>show('#sPick');$('#bMore').onclick=()=>{$('#name').value='';show('#sPick')};
+
+$('#bSend').onclick=async()=>{if(!P.out)return;const btn=$('#bSend');btn.disabled=true;btn.textContent='보내는 중…';
+ try{const blob=await new Promise(r=>P.out.toBlob(r,P.kind==='photo'?'image/jpeg':'image/png',.88));
+  const meta=JSON.stringify({n:$('#name').value.trim().slice(0,12),p:P.page,k:P.kind,v:1});
+  const res=await fetch(`${NTFY}/${topicOf(room)}?filename=popup.${P.kind==='photo'?'jpg':'png'}&message=${encodeURIComponent(meta)}`,{method:'PUT',body:blob});
+  if(res.status===429)throw new Error('잠시 뒤에 다시 보내 주세요. (한꺼번에 너무 많이 보냈어요)');
+  if(!res.ok)throw new Error('보내지 못했어요. 다시 눌러 주세요.');show('#sDone')}
+ catch(e){alert(e.message&&/[가-힣]/.test(e.message)?e.message:'인터넷 연결을 확인하고 다시 눌러 주세요.')}
+ finally{btn.disabled=false;btn.textContent='🚀 무대로 보내기'}};
+start();
+})();
+</script>
+</body>
+</html>

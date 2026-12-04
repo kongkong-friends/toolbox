@@ -93,6 +93,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .cdown{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;font-family:GM;font-size:22cqmin;color:#fff;text-shadow:0 .8cqmin 2cqmin rgba(0,0,0,.45)}
 .cdown.flash{background:rgba(255,255,255,.85);color:var(--r);font-size:14cqmin}
 .show .kidpop{position:absolute;left:50%;top:42%;width:68cqmin;max-height:56%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 1.6cqmin 2cqmin rgba(0,0,0,.35));z-index:2}
+.show .tosend{position:absolute;top:2.5%;left:50%;transform:translateX(-50%);z-index:5;font-size:4.4cqmin;padding:2.6cqmin 5cqmin;white-space:nowrap}
+.show .tosend:disabled{filter:saturate(.6)}
+.show .tosend:active{transform:translate(-50%,1cqmin)}
+.setin{font:inherit;font-size:4.2cqmin;padding:2cqmin 3cqmin;border:.5cqmin solid var(--line);border-radius:2.4cqmin;flex:1;min-width:0}
 .show .kidpop.photo{border:2cqmin solid #fff;border-radius:3cqmin;background:#fff}
 .show .kidpop.go{animation:kpIn .9s cubic-bezier(.2,1.6,.4,1) both,kpSw 2.6s .9s ease-in-out infinite alternate}
 @keyframes kpIn{from{transform:translate(-50%,-50%) scale(0) rotate(-18deg)}to{transform:translate(-50%,-50%) scale(1)}}
@@ -1783,6 +1787,9 @@ const TOOLS=[
 const S={game:'짝꿍',stars:0,stickers:[],turn:0};
 /* 선생님 설정 — 이 태블릿에만 저장(학생 정보 없음) */
 const CFG=Object.assign({per:3,reward:'사탕',vol:.7,voice:true,calm:false,cam:'environment'},(()=>{try{const c=JSON.parse(localStorage.getItem('kk_cfg')||'{}');if(!c.cam2){c.cam='environment';c.cam2=1}/* 12/4 처음 설정 = 뒤 카메라(전에 저장된 «앞»도 한 번만 뒤로) */const r=localStorage.getItem('kk_reward');if(r&&!c.reward)c.reward=r;return c}catch(e){return {}}})());
+/* 12/4 팝업북 무대 반 코드 — 무대 보내기 화면(stage/send.html)과 같은 칸을 씀 */
+const stageRoom=()=>{try{const v=(localStorage.getItem('kk_stage_room')||'').toUpperCase();return /^[A-Z0-9]{6}$/.test(v)?v:''}catch(e){return ''}};
+try{const r=(new URLSearchParams(location.search).get('r')||'').toUpperCase();if(/^[A-Z0-9]{6}$/.test(r))localStorage.setItem('kk_stage_room',r)}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem('kk_cfg',JSON.stringify(CFG))}catch(e){}document.documentElement.classList.toggle('calm',!!CFG.calm)};document.documentElement.classList.toggle('calm',!!CFG.calm);
 const tab=document.getElementById('tab');
 let AC=null,audio=null,voice=null,timers=[];
@@ -2021,7 +2028,14 @@ function show(k,kid){const sc=document.createElement('div');sc.className='show';
  const fan=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.18,i*.16));
  const play=()=>{sc.querySelectorAll('.pk,.stamp').forEach(e=>e.classList.remove('in'));const kp=sc.querySelector('.kidpop');kp.classList.remove('go');void kp.offsetWidth;kp.classList.add('go');conf();ttl.textContent=s.t;
   chain([{id:'pu_'+k},...PK.map((p,i)=>({id:p[1],on:()=>{sc.querySelector('.p'+i).classList.add('in');ttl.textContent=p[2];tone(880+i*110,.15,'sine',.15)}})),{id:'pp_good',on:()=>{sc.querySelector('.stamp').classList.add('in');ttl.textContent='참 잘했어요!';fan();conf()}}])};
- sc.querySelector('#again').onclick=()=>{tick();play()};play()}
+ sc.querySelector('#again').onclick=()=>{tick();play()};
+ const room=stageRoom();if(room){sc.insertAdjacentHTML('beforeend','<button class="chunky tosend" style="--c:var(--b);--cd:var(--bd)">📺 선생님께 보내기</button>');const sb=sc.querySelector('.tosend');
+  sb.onclick=async()=>{if(sb.disabled)return;tick();sb.disabled=true;sb.textContent='보내는 중…';
+   try{const blob=await (await fetch(kid.url)).blob(),meta=JSON.stringify({n:CFG.tname||'',p:k,k:kid.kind,v:1});
+    const res=await fetch(`https://ntfy.sh/kk-popup-${room}?filename=popup.${kid.kind==='cut'?'png':'jpg'}&message=${encodeURIComponent(meta)}`,{method:'PUT',body:blob});if(!res.ok)throw 0;
+    sb.textContent='보냈어요! TV를 봐요 ✓';tone(784,.2,'sine',.16);tone(1047,.3,'sine',.16,.15)}
+   catch(e){sb.disabled=false;sb.textContent='다시 보내기 (인터넷 확인)';soft()}}}
+ play()}
 /* 12/4 사진에서 흰 종이(팝업 판)만 찾아 자르기 — 책상 · 손이 같이 오려지지 않게(못 찾으면 그대로) */
 function pageCrop(c){const sc=Math.min(1,320/Math.max(c.width,c.height)),w=Math.max(8,Math.round(c.width*sc)),h=Math.max(8,Math.round(c.height*sc)),N=w*h;
  const t=document.createElement('canvas');t.width=w;t.height=h;const g=t.getContext('2d',{willReadFrequently:true});g.drawImage(c,0,0,w,h);const d=g.getImageData(0,0,w,h).data;
@@ -2385,12 +2399,15 @@ function settings(){
   ${row('voice','콩콩 말소리',[true,false],v=>v?'켜기':'끄기')}
   ${row('calm','움직임',[false,true],v=>v?'줄이기':'보통')}
   ${row('cam','카드 비출 카메라',['environment','user'],v=>v==='user'?'앞(화면 쪽)':'뒤(기본)')}
+  <div class="setrow"><b>팝업북 무대</b><div class="today" style="flex-wrap:wrap;gap:2cqmin"><input class="setin" id="room" maxlength="6" placeholder="반 코드 6글자" value="${stageRoom()}" autocapitalize="characters" autocomplete="off"><input class="setin" id="tname" maxlength="10" placeholder="이 태블릿 이름 (예: 1모둠)" value="${(CFG.tname||'').replace(/[&"<>]/g,'')}"><span class="setnote" style="margin:0;flex-basis:100%">선생님 TV에서 …/toolbox/stage/ 를 열면 반 코드가 보여요. 비워 두면 «선생님께 보내기» 단추가 안 나와요.</span></div></div>
   <div class="setrow"><b>오늘 기록</b><div class="today"><span>별 <em>${S.stars}</em> · 뽑기 <em>${S.used}</em>번</span><button class="ghost" id="clr">지우기 <small>길게</small></button></div></div>
   <div class="setrow"><b>설치</b><div class="today"><span id="ofl">${off}</span>${instP?'<button class="chunky" id="ins" style="--c:var(--b);--cd:var(--bd);font-size:4cqmin;padding:2cqmin 3.4cqmin">홈 화면에 설치</button>':''}</div></div>
   <div class="setrow"><b>만든 것 · 출처</b><p class="setnote" style="margin:0">${KOR_CREDIT}<br>카드 읽기: js-aruco2 (MIT 라이선스) · 목소리: 타입캐스트 · 글꼴: G마켓 산스 · 페이퍼로지 · 그림 · 앱: 새날에듀</p></div>
   <p class="setnote">별과 남은 뽑기는 앱을 닫아도 이 태블릿에 남아요. 새 수업을 시작할 때 «오늘 기록 지우기»를 하면 0부터 시작해요. 설치가 안 보이면 브라우저 메뉴에서 «홈 화면에 추가»를 눌러요.</p></div>`);
  tab.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,raw=b.dataset.v;CFG[k]=(k==='reward'||k==='cam')?raw:(raw==='true'?true:raw==='false'?false:+raw);saveCfg();tick();
   tab.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(k==='vol')tone(660,.25,'triangle',.2);if(k==='voice'&&CFG.voice)speak('안녕! 같이 놀자!')});
+ const rm=tab.querySelector('#room');rm.onchange=()=>{const v=rm.value.toUpperCase().trim();rm.value=v;try{if(/^[A-Z0-9]{6}$/.test(v))localStorage.setItem('kk_stage_room',v);else if(!v)localStorage.removeItem('kk_stage_room');else{soft();return}}catch(e){}tone(660,.2,'sine',.15)};
+ tab.querySelector('#tname').onchange=e=>{CFG.tname=e.target.value.trim().slice(0,10);saveCfg()};
  holdT(tab.querySelector('#clr'),1200,()=>{S.stars=0;S.stickers=[];S.used=0;S.bonus=0;GOT.clear();saveToday();tone(523,.2,'sine',.15);settings()});
  const ins=tab.querySelector('#ins');if(ins)ins.onclick=async()=>{try{instP.prompt();await instP.userChoice}catch(e){}instP=null;settings()}}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._rl){window._rl=1;location.reload()}})}/* 12/4 새 판이 오면 한 번 저절로 새로고침 */
