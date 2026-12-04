@@ -1891,6 +1891,8 @@ const ARD=(()=>{let d=null;return ()=>d||(d=new AR.Detector({dictionaryName:'ARU
 function readMarks(img,k){const det=ARD();CV.grayscale(img,det.grey);CV.adaptiveThreshold(det.grey,det.thres,k,7);det.contours=CV.findContours(det.thres,det.binary);
  let c=det.findCandidates(det.contours,img.width*.01,.05,10);c=det.clockwiseCorners(c);c=det.notTooNear(c,10);
  return det.findMarkers(det.grey,c,49).filter(m=>CARDS[m.id]).map(m=>({id:m.id,x:m.corners.reduce((a,p)=>a+p.x,0)/4/img.width,y:m.corners.reduce((a,p)=>a+p.y,0)/4/img.height}))}
+/* 12/4 말 기차 카드(학교판 137~160 · 어르신판 이야기 기차 232~251) */
+const TRAIN=i=>!!CARDS[i]&&(CARDS[i][0]==='기차'||(i>=232&&i<=251));
 const ALLINST=()=>[...PLAY,...(typeof KOR!=='undefined'?KOR:[])];
 function scan(){let mode='한 장',again=null,stream=null,tmo=0,paused=false,hist=[],shown='',step=0,train=[],done=false;const facing=CFG.cam||'environment';
  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof AR==='undefined')return scanDemo(mode,'카메라가 없어 연습 모드예요');
@@ -1912,7 +1914,7 @@ function scan(){let mode='한 장',again=null,stream=null,tmo=0,paused=false,his
  /* 한 장마다 결과 한 줄(sig) — 최근 4장 중 2번 같으면 인정 */
  const sigOf=ms=>{if(!ms.length)return '';const fx=m=>facing==='user'?1-m.x:m.x;
   if(mode==='짝 확인'){if(ms.length<2)return '';const t=ms.slice().sort((a,b)=>fx(a)-fx(b)).slice(0,2);return (t[0].id===t[1].id?'S':'D')+':'+t.map(m=>m.id).join(',')}
-  if(mode==='문장'){const t=ms.filter(m=>CARDS[m.id][0]==='기차');return t.length?'T:'+t.sort((a,b)=>fx(a)-fx(b)).map(m=>m.id).join(','):''}
+  if(mode==='문장'){const t=ms.filter(m=>TRAIN(m.id));return t.length?'T:'+t.sort((a,b)=>fx(a)-fx(b)).map(m=>m.id).join(','):''}
   const m=ms.slice().sort((a,b)=>Math.hypot(a.x-.5,a.y-.5)-Math.hypot(b.x-.5,b.y-.5))[0];return '1:'+m.id};
  const show=sig=>{paused=true;shown=sig;nx.style.visibility='visible';hn.textContent='';const[k,list]=sig.split(':');const ids=list.split(',').map(Number);good();
   if(k==='D'&&(MULTI.c[ids[0]]||MULTI.c[ids[1]])){const b=picsOf(ids[1]),key=x=>x[0]||x[1],hit=picsOf(ids[0]).find(x=>b.some(y=>key(y)===key(x)));
@@ -1923,15 +1925,16 @@ function scan(){let mode='한 장',again=null,stream=null,tmo=0,paused=false,his
    sh.innerHTML=`<h3>${same?'똑같아요! '+CARDS[ids[0]][2]:'달라요! 다시 덮어요'}</h3><button class="chunky big" style="--c:${same?'var(--g)':'var(--o)'};--cd:${same?'var(--gd)':'var(--od)'}">${same?'다음 짝':'다시 해 볼게요'}</button>`;
    sh.querySelector('button').onclick=()=>{tick();resume()};tab.querySelector('.ts').appendChild(sh);if(same)award('pair'+ids[0],CARDS[ids[0]][1]||'hC04');else soft();speak('',same?'same':'diff');return}
   /* 12/4 말 기차: 한 장씩 보여 줘도 칸을 이어 붙임(같은 색 칸은 바꿔 끼움) · «해요»가 오면 문장 확인 → 맞으면 한 번만 «칙칙폭폭 출발!» */
-  if(k==='T'){const SL=i=>i<=142?0:i<=153?1:i<=157?2:3,KIND=i=>[146,147,152].includes(i)?159:[148,149,150,153].includes(i)?160:158,W=i=>CARDS[i][2];
+  if(k==='T'){/* 칸 번호: 누가 0 · 어디에서 1(어르신판) · 무엇을 2 · 어떻게 3 · 해요 4 */const SL=i=>i>=232?(i<=236?0:i<=240?1:i<=248?2:4):(i<=142?0:i<=153?2:i<=157?3:4),
+   KIND=i=>[146,147,152,244,245].includes(i)?'d':[148,149,150,153,246,247,248].includes(i)?'r':'e',VERB=i=>({158:'e',159:'d',160:'r',249:'e',250:'d',251:'r'})[i],W=i=>CARDS[i][2];
    if(done){train=[];done=false}
    ids.forEach(i=>{train=train.filter(j=>SL(j)!==SL(i));train.push(i)});train.sort((a,b)=>SL(a)-SL(b));
    got.innerHTML=train.map(i=>`<div class="pc" style="width:${Math.max(14,60/train.length)}cqmin">${CARDS[i][1]?`<img src="${IMG(CARDS[i][1])}" alt="">`:''}${W(i)}</div>`).join('');
-   const has=s=>train.find(i=>SL(i)===s),wi=has(1),di=has(3);let tip='',tid='';nx.textContent='새 문장';
+   const has=s=>train.find(i=>SL(i)===s),wi=has(2),di=has(4);let tip='',tid='';nx.textContent='새 문장';
    if(!di){mp.textContent=train.map(W).join(' ')+' … 다음 칸!';const f=()=>speak(ids.map(W).join(' '));f();sayAgain(f)}
    else if(!wi){tip='무엇을 칸 카드를 보여 줘요';tid='tr_what'}
-   else if(has(2)&&!has(0)){tip='누가 칸 카드를 보여 줘요';tid='tr_who'}
-   else if(KIND(wi)!==di){tip='음… 모양이 같은 카드를 찾아볼까요?';tid='tr_shape'}
+   else if(has(3)&&!has(0)){tip='누가 칸 카드를 보여 줘요';tid='tr_who'}
+   else if(KIND(wi)!==VERB(di)){tip='음… 모양이 같은 카드를 찾아볼까요?';tid='tr_shape'}
    else{done=true;const ws=train.map(W);mp.textContent=ws.join(' ');const f=()=>speak(ws.join(' ')+'. 칙칙폭폭 출발!');f();sayAgain(f);award('sent'+train.join(','),'C01')}
    if(tid){mp.textContent=tip;const f=()=>speak('',tid);f();sayAgain(f)}
    paused=false;hist=[];tmo=setTimeout(loop,1200);return}
@@ -1947,7 +1950,7 @@ function scan(){let mode='한 장',again=null,stream=null,tmo=0,paused=false,his
   if(vw){const half=step%3===2,k=step%3===1?8:2;step++;const sc=Math.min(1,1280/vw)*(half?.5:1);cvs.width=vw*sc|0;cvs.height=vh*sc|0;cx.drawImage(v,0,0,cvs.width,cvs.height);
    let ms=[];try{ms=readMarks(cx.getImageData(0,0,cvs.width,cvs.height),k)}catch(e){}
    const sig=sigOf(ms);hist.push(sig);if(hist.length>4)hist.shift();
-   if(sig&&sig!==shown&&hist.filter(x=>x===sig).length>=2){if(mode==='문장'&&!done&&sig.slice(2).split(',').every(i=>train.includes(+i)))shown=sig;else{show(sig);return}}   /* 말 기차: 이미 붙인 카드는 다시 안 읽음 */
+   if(sig&&sig!==shown&&hist.filter(x=>x===sig).length>=2){if(mode==='문장'&&sig.slice(2).split(',').every(i=>train.includes(+i)))shown=sig;else{show(sig);return}}   /* 말 기차: 이미 붙인 카드는 다시 안 읽음 */
    if(ms.length&&!sig&&mode==='짝 확인')hn.textContent='한 장 더 나란히!';else if(!ms.length){hn.textContent=HINT[mode];if(hist.every(x=>!x))shown=''}}
   tmo=setTimeout(loop,120)};
  navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false}).then(st=>{
