@@ -84,13 +84,14 @@ const PAGE={kong:'🌳 친구 세우기',stage:'🎭 악기 무대',rain:'🌈 �
 const $=s=>document.querySelector(s);
 const show=id=>['#sCode','#sPick','#sCheck','#sDone'].forEach(s=>$(s).classList.toggle('hide',s!==id));
 const okCode=c=>/^[A-Z0-9]{6}$/.test(c);
+const EL=new URLSearchParams(location.search).get('m')==='elder',RK=EL?'kk_elder_room':'kk_stage_room',TP=c=>EL?'kk-elder-'+c:topicOf(c);   /* 12/4 어르신 모드 */
 let room=(new URLSearchParams(location.search).get('r')||'').toUpperCase().trim();
-if(!okCode(room))room=(localStorage.getItem('kk_stage_room')||'').toUpperCase();
+if(!okCode(room))room=(localStorage.getItem(RK)||'').toUpperCase();
 const P={src:null,rot:0,sens:.55,mode:'cut',page:'',out:null};
 
 function start(){if(!okCode(room)){show('#sCode');return}
  /* 같은 주소(kongkong-friends.github.io)의 콩콩 도구 상자 앱이 이 반 코드를 같이 씀 */
- let had='';try{had=localStorage.getItem('kk_stage_room')||'';localStorage.setItem('kk_stage_room',room)}catch(e){}
+ let had='';try{had=localStorage.getItem(RK)||'';localStorage.setItem(RK,room)}catch(e){}
  $('#linked').classList.toggle('hide',had===room&&!new URLSearchParams(location.search).get('r'));
  $('#roomLine').textContent=`반 코드 ${room}`;show('#sPick')}
 $('#codeOk').onclick=()=>{const c=$('#codeIn').value.toUpperCase().trim();if(!okCode(c)){alert('여섯 글자 코드를 다시 확인해 주세요.');return}room=c;start()};
@@ -123,11 +124,16 @@ $('#bAgain').onclick=()=>show('#sPick');$('#bMore').onclick=()=>{$('#name').valu
 $('#bSend').onclick=async()=>{if(!P.out)return;const btn=$('#bSend');btn.disabled=true;btn.textContent='보내는 중…';
  try{const blob=await new Promise(r=>P.out.toBlob(r,P.kind==='photo'?'image/jpeg':'image/png',.88));
   const meta=JSON.stringify({n:$('#name').value.trim().slice(0,12),p:P.page,k:P.kind,v:1});
-  const res=await fetch(`${NTFY}/${topicOf(room)}?filename=popup.${P.kind==='photo'?'jpg':'png'}&message=${encodeURIComponent(meta)}`,{method:'PUT',body:blob});
+  const res=await fetch(`${NTFY}/${TP(room)}?filename=popup.${P.kind==='photo'?'jpg':'png'}&message=${encodeURIComponent(meta)}`,{method:'PUT',body:blob});
   if(res.status===429)throw new Error('잠시 뒤에 다시 보내 주세요. (한꺼번에 너무 많이 보냈어요)');
   if(!res.ok)throw new Error('보내지 못했어요. 다시 눌러 주세요.');show('#sDone')}
  catch(e){alert(e.message&&/[가-힣]/.test(e.message)?e.message:'인터넷 연결을 확인하고 다시 눌러 주세요.')}
- finally{btn.disabled=false;btn.textContent='🚀 무대로 보내기'}};
+ finally{btn.disabled=false;btn.textContent=EL?'🖼 전시회로 보내기':'🚀 무대로 보내기'}};
+if(EL){document.title='전시회에 작품 보내기 · 어르신판';document.head.insertAdjacentHTML('beforeend','<style>html,body{background:linear-gradient(#4A3127,#7A4A36 55%,#B98A62)}h1{color:#FFE9C8}.room{color:#F4E3CF}.btn.go,.chip.on{background:#A2432F;border-color:#A2432F}.btn{background:#FBF1E6}input[type=range]{accent-color:#A2432F}</style>');document.querySelector('h1').textContent='🖼 전시회에 작품 보내기';$('#bShot').textContent='📷 작품 찍기';
+ $('#linked').textContent='✓ 이 기기는 이 전시회와 이어졌어요. 다음부터는 «어르신판 도우미 → 작품 찍어 보내기»만 누르면 돼요.';
+ $('#page').previousElementSibling.style.display='none';$('#page').style.display='none';$('#name').previousElementSibling.innerHTML='성함<small>전시회에 «○○ 어르신»으로 나와요 (안 써도 돼요)</small>';$('#name').placeholder='성함';
+ $('#bSend').textContent='🖼 전시회로 보내기';document.querySelector('#sDone .tip').textContent='TV 화면을 보세요. 작품이 전시회에 올라와요!';$('#bMore').textContent='다음 작품 찍기';
+ document.querySelector('#sCode .lbl').innerHTML='반 코드<small>TV 전시회 화면 «보내는 법 · QR»의 여섯 글자를 적어 주세요.</small>';document.querySelector('#sPick .tip').innerHTML='· 작품을 책상에 놓고 <b>위에서</b> 찍어요.<br>· 흰 종이가 화면에 꽉 차게, 그림자 없이 찍으면 잘 오려져요.'}
 start();
 })();
 </script>

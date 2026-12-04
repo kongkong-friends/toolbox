@@ -85,6 +85,8 @@ input[type=text]{font-family:inherit;font-size:calc(2.6*var(--u));padding:calc(1
 #open h1{margin:0;font-size:calc(6*var(--u));color:#FFE9A8}
 #open p{margin:0;font-size:calc(2.6*var(--u));color:#E8DAFF;font-family:"Malgun Gothic",sans-serif}
 #open .b{font-size:calc(3.6*var(--u));padding:calc(2*var(--u)) calc(5*var(--u))}
+.elder .kk,.elder .el-hide{display:none!important}.el-only{display:none}.elder .el-only{display:block}
+.elder #stage{background:radial-gradient(ellipse 60% 55% at 50% 38%,#6B4A3A 0%,#4A3127 45%,#2B1C16 100%)}
 @media (prefers-reduced-motion:reduce){.pop img,.kk,#open img,#spot img.big{animation:none!important}}
 </style>
 </head>
@@ -107,14 +109,15 @@ input[type=text]{font-family:inherit;font-size:calc(2.6*var(--u));padding:calc(1
 </div>
 
 <div class="modal" id="mLink"><div class="box">
-  <h2>팝업북 보내는 법</h2>
+  <h2 id="linkH">팝업북 보내는 법</h2>
   <div class="link">
     <canvas id="qr" width="880" height="880"></canvas>
     <div>
       <div class="tip">반 코드</div>
       <div class="code" id="code">------</div>
-      <p class="tip"><b>태블릿이 있는 반</b> — 태블릿 카메라로 이 QR을 한 번 찍으면 그 태블릿이 이 무대와 이어져요.<br>콩콩 도구 상자 «팝업북 살아나기»에서 찍은 뒤 <b>«📺 선생님께 보내기»</b>를 눌러요.<br>(또는 선생님 설정 → «팝업북 무대 반 코드»에 위 여섯 글자를 넣어요)</p>
-      <p class="tip"><b>태블릿이 없는 반</b> — 선생님 휴대폰으로 이 QR을 찍어 «보내기 화면»을 열고, 아이 팝업북을 한 장씩 찍어 보내요.</p>
+      <p class="tip el-only"><b>태블릿이 있는 반</b> — 어르신 태블릿 카메라로 이 QR을 한 번 찍으면 «어르신판 도우미 → 작품 찍어 보내기»가 이 전시회와 이어져요.<br><b>태블릿이 없는 반</b> — 진행자 휴대폰으로 QR을 찍어, 작품을 한 점씩 찍어 보내요. 성함은 안 써도 돼요.</p>
+      <p class="tip el-hide"><b>태블릿이 있는 반</b> — 태블릿 카메라로 이 QR을 한 번 찍으면 그 태블릿이 이 무대와 이어져요.<br>콩콩 도구 상자 «팝업북 살아나기»에서 찍은 뒤 <b>«📺 선생님께 보내기»</b>를 눌러요.<br>(또는 선생님 설정 → «팝업북 무대 반 코드»에 위 여섯 글자를 넣어요)</p>
+      <p class="tip el-hide"><b>태블릿이 없는 반</b> — 선생님 휴대폰으로 이 QR을 찍어 «보내기 화면»을 열고, 아이 팝업북을 한 장씩 찍어 보내요.</p>
       <div class="url" id="url"></div>
       <p class="tip"><i class="dot" id="dot2" style="display:inline-block;vertical-align:middle"></i> <span id="lst">연결하는 중…</span></p>
     </div>
@@ -131,15 +134,17 @@ input[type=text]{font-family:inherit;font-size:calc(2.6*var(--u));padding:calc(1
   <div class="row"><button class="b r" id="clsClear">이 반 팝업 모두 빼기</button><span style="flex:1"></span><button class="b y" id="clsX">닫기</button></div>
 </div></div>
 
-<div id="open"><img src="../img/hC02.png" alt=""><h1>우리 반 팝업북 무대</h1><p>아이들이 만든 팝업북이 무대에 하나씩 올라와요.<br>소리를 켜려면 아래 단추를 한 번 눌러 주세요.</p><button class="b y" id="go">무대 열기</button></div>
+<div id="open"><img class="el-hide" src="../img/hC02.png" alt=""><img class="el-only" src="../elder/img/X30.webp" alt="" style="width:calc(40*var(--u));animation:none"><h1 id="openTtl">우리 반 팝업북 무대</h1><p id="openTxt">아이들이 만든 팝업북이 무대에 하나씩 올라와요.<br>소리를 켜려면 아래 단추를 한 번 눌러 주세요.</p><button class="b y" id="go">무대 열기</button></div>
 <div id="toast"></div>
 
 <script src="qr.js"></script>
 <script>
 (()=>{
 'use strict';
-const SEND_URL=new URL('send.html',location.href).href.split('?')[0];
-const NTFY='https://ntfy.sh',topicOf=c=>'kk-popup-'+c;
+const EL=new URLSearchParams(location.search).get('m')==='elder',KEY=EL?'kk-elder-stage':'kk-stage';   /* 12/4 어르신 모드 — 저장 · 주제 따로 */
+const SEND_URL=new URL('send.html',location.href).href.split('?')[0]+(EL?'?m=elder&':'?');
+const NTFY='https://ntfy.sh',topicOf=c=>(EL?'kk-elder-':'kk-popup-')+c;
+if(EL){document.documentElement.classList.add('elder');document.title='우리 전시회 · 어르신판'}
 const PAGE={kong:'🌳 콩콩 친구 세우기',stage:'🎭 악기 무대',rain:'🌈 쌍무지개',body:'🤸 몸판',train:'🚂 이야기 기차'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&"<>']/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;',"'":'&#39;'}[c]));
@@ -147,16 +152,16 @@ let tT=0;const toast=(m,ms=3200)=>{const t=$('#toast');t.textContent=m;t.classLi
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 
 /* 설정 — 이 브라우저에만 */
-const S={title:'우리 반 팝업북 무대',classes:['1반'],cls:'1반',room:'',lastId:'',sound:true};
-try{Object.assign(S,JSON.parse(localStorage.getItem('kk-stage')||'{}'))}catch(e){}
+const S={title:EL?'우리 전시회':'우리 반 팝업북 무대',classes:['1반'],cls:'1반',room:'',lastId:'',sound:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!Array.isArray(S.classes)||!S.classes.length)S.classes=['1반'];if(!S.classes.includes(S.cls))S.cls=S.classes[0];
-const save=()=>{try{localStorage.setItem('kk-stage',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=new Uint32Array(6);crypto.getRandomValues(r);return Array.from(r,x=>A[x%A.length]).join('')};
 if(!/^[A-Z0-9]{6}$/.test(S.room)){S.room=newCode();S.lastId='';save()}
 
 /* 저장(IndexedDB) — 반마다 */
 const DB={db:null,
- open(){return new Promise(res=>{try{const r=indexedDB.open('kk-stage',1);r.onupgradeneeded=()=>r.result.createObjectStore('pops',{keyPath:'id'});r.onsuccess=()=>{DB.db=r.result;res()};r.onerror=()=>res()}catch(e){res()}})},
+ open(){return new Promise(res=>{try{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('pops',{keyPath:'id'});r.onsuccess=()=>{DB.db=r.result;res()};r.onerror=()=>res()}catch(e){res()}})},
  st(m){return DB.db.transaction('pops',m).objectStore('pops')},
  put(o){if(!DB.db)return;try{const r=DB.st('readwrite').put(o);r.onerror=()=>toast('저장 공간이 모자라 이 팝업은 저장하지 못했어요.')}catch(e){}},
  del(id){if(DB.db)try{DB.st('readwrite').delete(id)}catch(e){}},
@@ -169,7 +174,7 @@ function tone(f,d,type='triangle',v=.16,at=0){const a=ac();if(!a)return;const o=
 const fan=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.18,i*.16));
 let au=null;
 function voice(id,next){if(!S.sound){setTimeout(next,1100);return}let done=false;const go=ms=>{if(done)return;done=true;setTimeout(next,ms)};
- try{au&&au.pause()}catch(e){}au=new Audio(`../voice/${id}.mp3`);au.onended=()=>go(150);au.onerror=()=>go(700);au.play().catch(()=>go(1100));setTimeout(()=>go(0),4500)}
+ try{au&&au.pause()}catch(e){}au=new Audio(`${EL?'../elder/voice':'../voice'}/${id}.mp3`);au.onended=()=>go(150);au.onerror=()=>go(700);au.play().catch(()=>go(1100));setTimeout(()=>go(0),4500)}
 
 /* 무대에 놓기 — 칸 크기가 가장 크게 되는 줄 수 */
 function layout(){const box=$('#pops'),list=mine(),n=list.length,W=box.clientWidth,H=box.clientHeight;
@@ -180,7 +185,7 @@ function layout(){const box=$('#pops'),list=mine(),n=list.length,W=box.clientWid
  list.forEach((p,i)=>{const row=Math.floor(i/c),inRow=row<r-1?c:n-c*(r-1),col=i-row*c,ox=(W-inRow*cw)/2;
   const d=document.createElement('div');d.className='pop'+(p.kind==='photo'?' photo':'')+(p.fresh?' new':'');d.dataset.id=p.id;
   d.style.cssText=`left:${ox+col*cw}px;top:${row*ch}px;width:${cw}px;height:${ch}px`;
-  d.innerHTML=`<img src="${p.url}" alt="" style="animation-delay:${(i*.37)%2.8}s"><b>${esc(p.name||'')}</b>`;
+  d.innerHTML=`<img src="${p.url}" alt="" style="animation-delay:${(i*.37)%2.8}s"><b>${esc(p.name?(EL?p.name+' 어르신':p.name):'')}</b>`;
   d.onclick=()=>spotlight(p,true);box.appendChild(d);p.fresh=false})}
 addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(layout,150)});
 
@@ -189,21 +194,21 @@ const Q=[];let busy=false;
 function conf(){const C=['#FF6B5B','#FFC53D','#3B9BFF','#2EC27E','#8B6CF6','#FF9F43'];for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=C[i%6];c.style.animationDelay=Math.random()*.7+'s';$('#stage').appendChild(c);setTimeout(()=>c.remove(),3600)}}
 function spotlight(p,manual){const sp=$('#spot'),im=sp.querySelector('.big');busy=true;const em=$('#pops .empty');if(em)em.remove();
  im.className='big'+(p.kind==='photo'?' photo':'');im.src=p.url;void im.offsetWidth;
- sp.querySelector('.who').textContent=p.name||'';sp.querySelector('.pg').textContent=PAGE[p.page]||'';
+ sp.querySelector('.who').textContent=p.name?(EL?p.name+' 어르신 작품':p.name):'';sp.querySelector('.pg').textContent=PAGE[p.page]||'';
  const stp=sp.querySelector('.stamp');stp.classList.remove('in');const acts=sp.querySelector('.acts');acts.innerHTML='';
  sp.classList.add('on');$('#stage').classList.add('cheer');conf();tone(880,.18,'sine',.16);
- const praise=['pp_r','pp_y','pp_b','pp_g'][Math.floor(Math.random()*4)];
+ const praise=(EL?['ex_1','ex_2','ex_3']:['pp_r','pp_y','pp_b','pp_g'])[Math.floor(Math.random()*(EL?3:4))];
  const end=()=>{$('#stage').classList.remove('cheer');if(manual){acts.innerHTML='<button class="b r" id="spDel">무대에서 빼기</button><button class="b y" id="spX">닫기</button>';
-   $('#spDel').onclick=()=>{if(!confirm('이 팝업을 무대에서 뺄까요?'))return;ALL=ALL.filter(x=>x.id!==p.id);DB.del(p.id);close()};$('#spX').onclick=close}else setTimeout(close,1600)};
+   $('#spDel').onclick=()=>{if(!confirm(EL?'이 작품을 전시회에서 뺄까요?':'이 팝업을 무대에서 뺄까요?'))return;ALL=ALL.filter(x=>x.id!==p.id);DB.del(p.id);close()};$('#spX').onclick=close}else setTimeout(close,1600)};
  const close=()=>{sp.classList.remove('on');busy=false;layout();next()};
- voice(praise,()=>{stp.classList.add('in');fan();conf();voice('pp_good',end)})}
+ voice(praise,()=>{if(!EL)stp.classList.add('in');fan();conf();voice(EL?'ex_clap':'pp_good',end)})}
 function next(){if(busy||!Q.length||!$('#open').hidden)return;const p=Q.shift();spotlight(p,false)}
 function add(p){ALL.push(p);DB.put({id:p.id,cls:p.cls,name:p.name,page:p.page,kind:p.kind,url:p.url,t:p.t});p.fresh=true;Q.push(p);next()}
 
 /* ntfy 받기 — 끊기면 3번까지만 다시 잇기 */
 let es=null,retry=0,rT=0;
-const seenA=(()=>{try{return JSON.parse(localStorage.getItem('kk-stage-seen')||'[]')}catch(e){return[]}})(),seen=new Set(seenA);
-function mark(id){seen.add(id);seenA.push(id);if(seenA.length>300)seen.delete(seenA.shift());try{localStorage.setItem('kk-stage-seen',JSON.stringify(seenA))}catch(e){}}
+const seenA=(()=>{try{return JSON.parse(localStorage.getItem(KEY+'-seen')||'[]')}catch(e){return[]}})(),seen=new Set(seenA);
+function mark(id){seen.add(id);seenA.push(id);if(seenA.length>300)seen.delete(seenA.shift());try{localStorage.setItem(KEY+'-seen',JSON.stringify(seenA))}catch(e){}}
 function setLink(st){['#dot','#dot2'].forEach(s=>$(s).className='dot '+st);$('#lst').textContent={on:'연결됨 — 팝업북을 기다리는 중',wait:'연결하는 중…',off:'연결이 끊겼어요. «다시 연결»을 눌러 주세요.'}[st]}
 function connect(){if(es){es.close();es=null}clearTimeout(rT);setLink('wait');
  const q=S.lastId?`?since=${encodeURIComponent(S.lastId)}`:'';let src;try{src=new EventSource(`${NTFY}/${topicOf(S.room)}/sse${q}`)}catch(e){setLink('off');return}
@@ -219,7 +224,7 @@ async function receive(m){if(!m.id||seen.has(m.id))return;mark(m.id);S.lastId=m.
  catch(e){toast('팝업 하나를 받지 못했어요. (3시간이 지났거나 인터넷 문제) 다시 보내 달라고 해 주세요.',5000)}}
 
 /* 창들 */
-function openLink(){$('#code').textContent=S.room;const full=`${SEND_URL}?r=${S.room}`;$('#url').textContent=full;
+function openLink(){$('#code').textContent=S.room;const full=`${SEND_URL}r=${S.room}`;$('#url').textContent=full;
  const qr=$('#qr');try{XVQR.drawQR(qr,full)}catch(e){const g=qr.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,qr.width,qr.height)}
  $('#mLink').classList.add('show')}
 $('#bLink').onclick=openLink;$('#linkX').onclick=()=>$('#mLink').classList.remove('show');
@@ -252,6 +257,7 @@ $('#bShot').onclick=async()=>{const W=1920,H=1080,c=document.createElement('canv
 
 $('#go').onclick=()=>{ac();tone(784,.2);$('#open').hidden=true;$('#open').style.display='none';
  if(!mine().length)openLink();next()};
+if(EL){$('#linkH').textContent='작품 보내는 법';$('#openTtl').textContent='우리 전시회';$('#openTxt').innerHTML='어르신들이 만든 작품이 하나씩 전시돼요.<br>소리를 켜려면 아래 단추를 한 번 눌러 주세요.';$('#go').textContent='전시회 열기';$('#bLink').lastChild.textContent='보내는 법 · QR'}
 $('#ttl').textContent=S.title;$('#bSnd').textContent=S.sound?'🔊 소리':'🔇 소리 꺼짐';
 DB.open().then(DB.all).then(a=>{ALL=a.map(p=>({...p,fresh:false}));layout();connect()});
 })();
