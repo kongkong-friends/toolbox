@@ -63,10 +63,10 @@ function extract(src,sens,keepBorder,keepAll){   /* 12/4 앱: keepAll = 팝업 �
       const lr=(A)=>(A[k00]*(1-u)+A[k01]*u)*(1-wy)+(A[k10]*(1-u)+A[k11]*u)*wy;
       const r=lr(bR),g=lr(bG),bb=lr(bB);QR[i]=r;QG[i]=g;QB[i]=bb;QL[i]=(r*77+g*150+bb*29)>>8;QC[i]=Math.max(r,g,bb)-Math.min(r,g,bb);}}
   // 선 찾기
-  const tL=70-50*sens,tC=70-45*sens,ink=new Uint8Array(N);
+  const tL=70-50*sens,tC=(70-45*sens)*(keepAll?.6:1),ink=new Uint8Array(N);   /* 12/4 팝업: 옅은 색도 그림으로 */
   for(let i=0;i<N;i++)if(QL[i]-L[i]>tL||C[i]-QC[i]>tC)ink[i]=1;
   const r=Math.max(2,Math.round(Math.max(w,h)/240)),q=new Int32Array(N);
-  const dil=dilate(ink,w,h,r);
+  const R=keepAll?Math.max(r,Math.round(Math.max(w,h)/80)):r,dil=dilate(ink,w,h,R);   /* 12/4 팝업: 옅게 칠한 빗금 사이 빈틈을 메워 한 덩어리로(얼룩덜룩 방지) */
   // 사진 가장자리에 닿은 얼룩(책상·종이 끝)과 도안의 테두리 상자 빼기
   {const{lab:dl,comps:dc}=label(dil,w,h,q);
     const isFrame=c=>{const bw=c.x1-c.x0+1,bh=c.y1-c.y0+1;if(bw<w*.45||bh<h*.45||c.area>bw*bh*.25)return false;
@@ -85,7 +85,7 @@ function extract(src,sens,keepBorder,keepAll){   /* 12/4 앱: keepAll = 팝업 �
   for(let x=0;x<w;x++){seed(x);seed((h-1)*w+x);}for(let y=0;y<h;y++){seed(y*w);seed(y*w+w-1);}
   while(qh<qt){const i=q[qh++],x=i%w;
     if(x>0)seed(i-1);if(x<w-1)seed(i+1);if(i>=w)seed(i-w);if(i<N-w)seed(i+w);}
-  const outD=dilate(out,w,h,r),fg=new Uint8Array(N);
+  const outD=dilate(out,w,h,R),fg=new Uint8Array(N);
   for(let i=0;i<N;i++)if(ink[i]||!outD[i])fg[i]=1;
   const{lab:fl,comps:fc}=label(fg,w,h,q);
   const minA=Math.max(30,N*.0004);let kept=fc.filter(c=>c.area>=minA);
@@ -102,8 +102,9 @@ function extract(src,sens,keepBorder,keepAll){   /* 12/4 앱: keepAll = 팝업 �
   const cw=X1-X0+1,ch=Y1-Y0+1,oc=mk(cw,ch),ox=oc.getContext('2d'),od=ox.createImageData(cw,ch),o=od.data;
   const K=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&keep[fl[y*w+x]];
   for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const i=y*w+x;if(!keep[fl[i]])continue;const p=i*4;
-    let rr=d[p]*255/Math.max(60,QR[i]),gg=d[p+1]*255/Math.max(60,QG[i]),bb=d[p+2]*255/Math.max(60,QB[i]);
-    const m=(rr+gg+bb)/3;rr=m+(rr-m)*1.25;gg=m+(gg-m)*1.25;bb=m+(bb-m)*1.25;
+    let rr,gg,bb;if(keepAll){const k=Math.min(1.6,255/Math.max(120,QL[i]));rr=d[p]*k;gg=d[p+1]*k;bb=d[p+2]*k}   /* 12/4 팝업: 밝기만 고르게 · 칠한 색은 그대로 */
+    else{rr=d[p]*255/Math.max(60,QR[i]);gg=d[p+1]*255/Math.max(60,QG[i]);bb=d[p+2]*255/Math.max(60,QB[i])}
+    const m=(rr+gg+bb)/3,sat=keepAll?1.45:1.25;rr=m+(rr-m)*sat;gg=m+(gg-m)*sat;bb=m+(bb-m)*sat;
     const t=((y-Y0)*cw+(x-X0))*4;o[t]=clamp(rr,0,255);o[t+1]=clamp(gg,0,255);o[t+2]=clamp(bb,0,255);
     o[t+3]=(K(x-1,y)&&K(x+1,y)&&K(x,y-1)&&K(x,y+1))?255:200;}
   ox.putImageData(od,0,0);
