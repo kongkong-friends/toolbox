@@ -1944,7 +1944,7 @@ function scan(){let mode='한 장',again=null,stream=null,tmo=0,paused=false,his
   if(MULTI.c[id]){const M=MULTI.c[id];got.innerHTML=pc(id);mp.textContent=M.map(x=>x[1]).join(' · ');const f=()=>clips(M.map(x=>MULTI.v[x[1]]));f();sayAgain(f);award('card'+id,M[0][0]||'hC04');return}
   got.innerHTML=pc(id);mp.textContent=w;
   const ins=ALLINST().find(x=>x[0]===code);
-  if(ins&&(mode==='악기'||deck==='악기')){const f=()=>{speak(ins[1]);later(()=>ins[2](),900)};f();sayAgain(f);award('inst'+code,code);return}
+  if(ins&&(mode==='악기'||deck==='악기')){const tu=TUNE[code];if(tu)mp.textContent=`${w||ins[1]} · ♪ ${tu[0]}`;const f=()=>{speak(ins[1]);later(()=>tu?tu[1]():ins[2](),900)};f();sayAgain(f);award('inst'+code,code);return}
   const f=()=>speak(`${w}!`);f();sayAgain(f);award('card'+id,code||'hC04')};
  const loop=()=>{clearTimeout(tmo);if(paused||!stream)return;const vw=v.videoWidth,vh=v.videoHeight;
   if(vw){const half=step%3===2,k=step%3===1?8:2;step++;const sc=Math.min(1,1280/vw)*(half?.5:1);cvs.width=vw*sc|0;cvs.height=vh*sc|0;cx.drawImage(v,0,0,cvs.width,cvs.height);
@@ -2176,10 +2176,10 @@ function train(){const CARS=[['누가','빨',[['C01','빨간콩이'],['C02','노
 /* ── 11 악기 연주 — 누르면 그 악기 소리(웹 오디오로 간단히 · 음 있는 악기는 누를 때마다 도레미) ── */
 const DO=[523,587,659,698,784,880,988,1047],DON=['도','레','미','파','솔','라','시','도'];let noteI=0;
 const nx=()=>{const i=noteI++%8;return [DO[i],DON[i]]};
-const blow=f=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain(),lp=AC.createBiquadFilter();
+const blow=(f,d=.9)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain(),lp=AC.createBiquadFilter();
  o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;lfo.frequency.value=5.2;lg.gain.value=f*.012;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
- lp.type='lowpass';lp.frequency.value=f*3;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.12);g.gain.setValueAtTime(.22,t+.6);g.gain.linearRampToValueAtTime(.0001,t+.85);
- const g2=AC.createGain();g2.gain.value=.25;o.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(OUT());[o,o2,lfo].forEach(x=>{x.start(t);x.stop(t+.9)});noise(.5,.05,0,1800)}catch(e){}};
+ lp.type='lowpass';lp.frequency.value=f*3;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.12);g.gain.setValueAtTime(.22,t+Math.max(.14,d-.3));g.gain.linearRampToValueAtTime(.0001,t+d-.05);
+ const g2=AC.createGain();g2.gain.value=.25;o.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(OUT());[o,o2,lfo].forEach(x=>{x.start(t);x.stop(t+d)});noise(Math.min(.5,d*.6),.05,0,1800)}catch(e){}};
 /* 종: 바탕음 + 종 특유의 어긋난 배음(2.0 · 2.76 · 5.4배)이 길게 울림 — 핸드벨 */
 const bell=f=>{tone(f,1.8,'sine',.26);tone(f*2,1.2,'sine',.08);tone(f*2.76,.9,'sine',.06);tone(f*5.4,.4,'sine',.03);bn(.02,.15,0,f*4,3)};
 /* 띠 잡음(밴드패스): 금속·나무·쌀알 소리의 바탕 */
@@ -2192,11 +2192,11 @@ const ks=(f,at,dur,decay,vol)=>{try{AC=AC||new (window.AudioContext||window.webk
  for(let i=0;i<P;i++)ring[i]=Math.random()*2-1;let ix=0;const tail=n*.85;for(let i=0;i<n;i++){const nx2=ix+1===P?0:ix+1,v=ring[ix];d[i]=i>tail?v*(n-i)/(n-tail):v;ring[ix]=decay*.5*(v+ring[nx2]);ix=nx2}
  const src=AC.createBufferSource(),g=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(7000,f*10);g.gain.value=vol;src.buffer=b;src.connect(lp).connect(g).connect(OUT());src.start(AC.currentTime+at)}catch(e){}};
 /* 활로 긋기: 톱니파 + 천천히 커짐 + 늦게 들어오는 떨림 + 활 소리 — 바이올린 */
-const bow=f=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),lp=AC.createBiquadFilter(),pk=AC.createBiquadFilter(),g=AC.createGain();
+const bow=(f,d=1.35)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),lp=AC.createBiquadFilter(),pk=AC.createBiquadFilter(),g=AC.createGain();
  o.type='sawtooth';o.frequency.value=f;lfo.frequency.value=5.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(0,t+.25);lg.gain.linearRampToValueAtTime(f*.012,t+.55);lfo.connect(lg).connect(o.frequency);
  lp.type='lowpass';lp.frequency.value=Math.min(5000,f*7);pk.type='peaking';pk.frequency.value=2600;pk.gain.value=5;pk.Q.value=1.2;
- g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.14,t+.22);g.gain.setValueAtTime(.14,t+.95);g.gain.linearRampToValueAtTime(.0001,t+1.3);
- o.connect(lp).connect(pk).connect(g).connect(OUT());[o,lfo].forEach(x=>{x.start(t);x.stop(t+1.35)});noise(.35,.025,0,2600)}catch(e){}};
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.14,t+.22);g.gain.setValueAtTime(.14,t+Math.max(.24,d-.4));g.gain.linearRampToValueAtTime(.0001,t+d-.05);
+ o.connect(lp).connect(pk).connect(g).connect(OUT());[o,lfo].forEach(x=>{x.start(t);x.stop(t+d)});noise(.35,.025,0,2600)}catch(e){}};
 /* 리드 화음: 네모파+톱니파 + 숨 떨림(트레몰로) — 하모니카(내쉬면 도미솔 · 들이쉬면 레파라) */
 let hmI=0;const reed=fs=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,g=AC.createGain(),lp=AC.createBiquadFilter(),tr=AC.createOscillator(),tg=AC.createGain();
  lp.type='lowpass';lp.frequency.value=2400;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12,t+.07);g.gain.setValueAtTime(.12,t+.7);g.gain.linearRampToValueAtTime(.0001,t+.9);
@@ -2220,6 +2220,15 @@ const PLAY=[['M02','작은 북',()=>INST.M02[1]()],
  ['M29','하모니카',()=>{const dr=hmI++%2;reed(dr?[587,698,880]:[523,659,784]);return dr?'들이쉬기':'내쉬기'}],
  ['M12','핸드벨',()=>{const[f,n]=nx();bell(f);return n}],
  ['M11','마라카스',()=>{[0,.2].forEach(a=>{bn(.07,.55,a,8800,2.2);bn(.05,.3,a+.025,5600,2.5);bn(.03,.25,a+.05,10500,3)})}]];
+/* 12/4 카드를 카메라로 찍었을 때만 — 음 있는 악기는 짧은 한 소절(누르는 «악기 연주» 화면은 그대로 한 음씩 도레미)
+   곡은 모두 오래된 외국 민요·고전(저작권 끝남): 작은 별(프랑스 민요) · 나비야(독일 민요) · 떴다 떴다 비행기(미국 민요) · 환희의 송가(베토벤) */
+const pno=(f,at,v=.3)=>{tone(f,1.6,'triangle',v,at);tone(f*2,.9,'sine',v*.28,at);tone(f*3,.45,'sine',v*.12,at);tone(f*4.01,.25,'sine',v*.06,at);noise(.02,v*.15,at,2500)};
+const xyl=(f,at)=>{noise(.025,.35,at,3500);tone(f,.7,'sine',.32,at);tone(f*3.98,.14,'sine',.07,at);tone(f*9.1,.05,'sine',.03,at)};
+const TUNE={M15:['작은 별',()=>{[262,262,392,392,440,440,392].forEach((f,i)=>pno(f,i*.34,i===6?.34:.3));[[0,131],[0,196],[1.36,175],[1.36,220],[2.04,131],[2.04,165]].forEach(([a,f])=>pno(f,a,.14))}],
+ M06:['나비야',()=>{[[0,392],[1,330],[2,330],[4,349],[5,294],[6,294],[8,262],[9,294],[10,330],[11,349],[12,392],[13,392],[14,392]].forEach(([b,f])=>xyl(f*2,b*.24))}],
+ M13:['떴다 떴다 비행기',()=>{[659,587,523,587,659,659,659].forEach((f,i)=>later(()=>blow(f,i===6?.9:.34),i*360))}],
+ M27:['환희의 송가',()=>{[330,330,349,392,392,349,330,294].forEach((f,i)=>later(()=>bow(f,i===7?1:.5),i*450))}],
+ M29:['도미솔 · 레파라',()=>{[[523,659,784],[587,698,880],[523,659,784]].forEach((c,i)=>later(()=>reed(c),i*900))}]};
 /* 우리 악기(사물놀이) — 장구 덩·쿵·덕 / 북 둥 / 꽹과리 갱 / 징 지잉 */
 let jgI=0;const KOR=[
  ['M30','장구',()=>{const k=jgI++%3;const kung=()=>{const o=tone(150,.55,'sine',.6);try{o.frequency.exponentialRampToValueAtTime(70,AC.currentTime+.35)}catch(e){}noise(.06,.25,0,300)};
